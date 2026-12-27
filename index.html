@@ -5,51 +5,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rocky Sticker Ghar — RSG</title>
   <style>
-    :root { --bg:#ffffff; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; }
+    :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --accent:#7c3aed; --wa:#16a34a; --line:#e2e8f0; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
-    header { background:#fff; border-bottom:1px solid var(--line); padding:14px 16px; position:sticky; top:0; z-index:10; }
-    .wrap { max-width:960px; margin:0 auto; }
-    .brand { display:flex; align-items:center; gap:12px; }
-    .brand img { width:48px; height:48px; object-fit:cover; border-radius:10px; border:1px solid var(--line); display:none; }
-    h1 { margin:0; font-size:18px; }
-    .sub { font-size:13px; color:var(--muted); }
-    .banner { margin:14px auto; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#fff; display:none; }
-    .banner img { width:100%; max-height:260px; object-fit:cover; display:block; }
-    .banner-txt { padding:10px 14px; font-weight:600; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; padding:12px 0 36px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; }
-    .card img { width:100%; height:160px; object-fit:cover; border-radius:8px; display:block; }
-    .name { font-size:14px; font-weight:600; text-align:center; }
-    .status { font-size:13px; color:var(--muted); padding:8px 0; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:76px; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:12px 14px; position:sticky; top:0; z-index:20; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .brand h1 { margin:0; font-size:17px; }
+    .brand .sub { font-size:12px; color:var(--muted); }
+    .pill-btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+    .search-row { margin-top:10px; display:flex; gap:8px; }
+    .search-row input { flex:1; padding:10px 12px; border:1.5px solid var(--accent); border-radius:12px; font-size:14px; background:#fff; }
+    .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; }
+    .chip { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer; }
+    .chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .banner { margin:12px 0; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff; display:none; }
+    .banner img { width:100%; max-height:220px; object-fit:cover; display:block; }
+    .banner-txt { padding:10px 14px; font-weight:700; font-size:14px; }
+    .section-title { display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px; font-size:15px; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:7px; }
+    .card img { width:100%; height:135px; object-fit:cover; border-radius:8px; display:block; }
+    .name { font-size:13px; font-weight:700; }
+    .cat { font-size:11px; color:var(--muted); }
+    .row { display:flex; gap:6px; margin-top:auto; }
+    .action-bar { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+    .btn-link { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:700; color:#fff; background:var(--accent); }
+    .btn-wa { background:var(--wa); }
+    button.primary { flex:1; border:0; border-radius:8px; padding:8px; background:var(--accent); color:#fff; font-weight:600; font-size:12px; cursor:pointer; }
+    button.ghost { border:1px solid var(--line); border-radius:8px; padding:8px; background:#fff; color:var(--ink); font-weight:600; font-size:12px; cursor:pointer; }
+    .panel { display:none; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin:12px 0; }
+    .panel.active { display:block; }
+    .field { margin-bottom:10px; }
+    .field label { display:block; font-size:12px; font-weight:600; margin-bottom:4px; color:var(--muted); }
+    .field input, .field textarea { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:14px; }
+    .nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(5,1fr); z-index:30; }
+    .nav button { border:0; background:none; padding:8px 4px; font-size:11px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .nav button.active { color:var(--accent); }
+    .status { font-size:12px; color:var(--muted); margin:6px 0; }
+    .tour-card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .tour-card img { width:100%; height:170px; object-fit:cover; display:block; }
+    .tour-cap { padding:8px 10px; font-size:13px; font-weight:600; }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap brand">
-      <img id="shopLogo" alt="Shop logo" />
-      <div>
-        <h1 id="shopName">Rocky Sticker Ghar</h1>
-        <div class="sub" id="shopSub">RSG • শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</div>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <h1 id="shopName">Rocky Sticker Ghar</h1>
+          <div class="sub" id="shopSub">RSG • শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ</div>
+        </div>
+        <button class="pill-btn" id="savedTopBtn">পছন্দ (<span id="savedCount">0</span>)</button>
       </div>
+      <div class="search-row">
+        <input id="searchInput" placeholder="হেলমেট, নাম্বার প্লেট, ডিক্যাল বা পার্টস খুঁজুন..." />
+        <button class="pill-btn" id="clearSearchBtn">সাফ</button>
+      </div>
+      <div class="chips" id="categoryChips"></div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="banner" id="promoBanner">
-      <img id="bannerImg" alt="Banner" />
-      <div class="banner-txt" id="bannerText"></div>
-    </div>
-    <div class="status" id="statusMsg">ছবি লোড হচ্ছে...</div>
-    <div class="grid" id="catalogGrid"></div>
+    <div class="status" id="statusMsg">লাইভ ক্যাটালগ লোড হচ্ছে...</div>
+
+    <section id="tab-home" class="panel active">
+      <div class="banner" id="promoBanner">
+        <img id="bannerImg" alt="Banner" />
+        <div class="banner-txt" id="bannerText"></div>
+      </div>
+      <div class="section-title"><span>দোকানের ক্যাটালগ</span><span id="itemCountTxt" class="sub"></span></div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="tab-shop" class="panel">
+      <div class="section-title"><span>দোকান চিনুন (ভুল দোকানে যাবেন না)</span></div>
+      <p class="sub" style="margin-top:0;">রামনগর ঘাট থেকে চাঁদপাড়ার মোড় রাস্তায় শক্তিপুর হাই স্কুল মোড়ের কাছে আমাদের দোকান। নিচের ছবি দেখে চিনে নিন।</p>
+      <div class="action-bar">
+        <a id="mapsLinkBtn" class="btn-link" target="_blank" rel="noopener">Google Maps-এ দোকান দেখুন</a>
+        <a id="waLinkBtn" class="btn-link btn-wa" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
+      </div>
+      <div class="grid" id="shopTourGrid"></div>
+    </section>
+
+    <section id="tab-saved" class="panel">
+      <div class="section-title"><span>আপনার পছন্দ / চুজ করা লিস্ট</span></div>
+      <div class="grid" id="savedGrid"></div>
+      <div style="margin-top:14px;">
+        <div class="field">
+          <label>কাস্টম নোট / অর্ডারের নির্দেশনা</label>
+          <textarea id="orderNote" rows="2" placeholder="যেমন: বাইকের নম্বর, রঙ বা ডেলিভারি/দোকানে লাগানোর নোট"></textarea>
+        </div>
+        <button class="primary" id="submitOrderBtn" style="width:100%;padding:12px;">প্রোফাইলসহ অর্ডার পাঠান</button>
+      </div>
+    </section>
+
+    <section id="tab-order" class="panel">
+      <div class="section-title"><span>দ্রুত অর্ডার / বুকিং রিকোয়েস্ট</span></div>
+      <div class="field"><label>কী কাজ বা পার্টস লাগবে?</label><input id="quickItem" placeholder="যেমন: কাস্টম নাম্বার প্লেট / হেলমেট ভাইজার" /></div>
+      <div class="field"><label>অতিরিক্ত তথ্য</label><textarea id="quickNote" rows="3" placeholder="বাইক মডেল, রঙ বা সময়"></textarea></div>
+      <button class="primary" id="quickSubmitBtn" style="width:100%;padding:12px;">রিকোয়েস্ট পাঠান</button>
+    </section>
+
+    <section id="tab-profile" class="panel">
+      <div class="section-title"><span>আমার প্রোফাইল ও সেটিংস</span></div>
+      <div class="field"><label>পুরো নাম *</label><input id="pName" placeholder="আপনার নাম" /></div>
+      <div class="field"><label>মোবাইল নম্বর *</label><input id="pPhone" placeholder="10 ডিজিট নম্বর" /></div>
+      <div class="field"><label>গ্রাম / পাড়া / এলাকা *</label><input id="pArea" placeholder="যেমন: শক্তিপুর / রামনগর ঘাট" /></div>
+      <div class="field"><label>বিস্তারিত ঠিকানা ও ল্যান্ডমার্ক</label><input id="pAddr" placeholder="বাড়ি/দোকানের কাছের চেনা জায়গা" /></div>
+      <div class="field"><label>বাইক / গাড়ির নম্বর (ঐচ্ছিক)</label><input id="pVehicle" placeholder="যেমন: WB-57..." /></div>
+      <button class="primary" id="saveProfileBtn" style="width:100%;padding:12px;">প্রোফাইল সেভ করুন</button>
+    </section>
   </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="home">Home</button>
+    <button data-tab="shop">দোকান চিনুন</button>
+    <button data-tab="saved">Saved</button>
+    <button data-tab="order">Order</button>
+    <button data-tab="profile">Profile</button>
+  </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, getDocs }
+    import { getFirestore, collection, doc, getDoc, getDocs, addDoc, serverTimestamp }
       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const SHOP_ID = "rocky-sticker-ghar-v4";
+    const DEFAULT_MAPS_URL = "https://maps.google.com/?q=Rocky+Sticker+Ghor+Saktipur+Murshidabad";
+    const DEFAULT_WHATSAPP = "910000000000"; // দেশ কোডসহ আপনার WhatsApp নম্বর বসান
+
     const firebaseConfig = {
       apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "rocky-sticker-ghar.firebaseapp.com",
@@ -59,8 +144,37 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const statusEl = document.getElementById("statusMsg");
-    const gridEl = document.getElementById("catalogGrid");
+    const PROFILE_KEY = "rsg_customer_profile_v1";
+    const SAVED_KEY = "rsg_saved_items_v1";
+
+    let allItems = [];
+    let activeCategory = "সব";
+    let savedIds = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
+
+    function loadProfile() {
+      const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      document.getElementById("pName").value = p.name || "";
+      document.getElementById("pPhone").value = p.phone || "";
+      document.getElementById("pArea").value = p.area || "";
+      document.getElementById("pAddr").value = p.address || "";
+      document.getElementById("pVehicle").value = p.vehicle || "";
+    }
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const p = {
+        name: document.getElementById("pName").value.trim(),
+        phone: document.getElementById("pPhone").value.trim(),
+        area: document.getElementById("pArea").value.trim(),
+        address: document.getElementById("pAddr").value.trim(),
+        vehicle: document.getElementById("pVehicle").value.trim()
+      };
+      if (!p.name || !p.phone || !p.area) {
+        alert("নাম, মোবাইল নম্বর ও এলাকা/গ্রাম অবশ্যই দিন।");
+        return;
+      }
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+      alert("প্রোফাইল সেভ হয়েছে।");
+    });
 
     function bindCleanImage(imgEl, url) {
       if (!url) { imgEl.style.display = "none"; return; }
@@ -69,56 +183,229 @@
       imgEl.src = url;
     }
 
-    async function loadStoreConfig() {
-      const snap = await getDoc(doc(db, "shops", SHOP_ID, "store_config", "main"));
-      if (!snap.exists()) return;
-      const cfg = snap.data();
-      if (cfg.shop_name) document.getElementById("shopName").textContent = cfg.shop_name;
-      if (cfg.subtitle) document.getElementById("shopSub").textContent = cfg.subtitle;
-      bindCleanImage(document.getElementById("shopLogo"), cfg.logo_url);
-      if (cfg.banner_url || cfg.banner_text) {
-        const box = document.getElementById("promoBanner");
-        box.style.display = "block";
-        bindCleanImage(document.getElementById("bannerImg"), cfg.banner_url);
-        if (cfg.banner_text) document.getElementById("bannerText").textContent = cfg.banner_text;
-      }
+    function applyContactLinks(cfg) {
+      const mapsUrl = (cfg.maps_url || DEFAULT_MAPS_URL).trim();
+      const rawPhone = String(cfg.whatsapp_number || DEFAULT_WHATSAPP).replace(/\D/g, "");
+      const msg = encodeURIComponent("নমস্কার Rocky Sticker Ghar, দোকান/অর্ডার সম্পর্কে জানতে চাই।");
+      document.getElementById("mapsLinkBtn").href = mapsUrl;
+      document.getElementById("waLinkBtn").href = `https://wa.me/${rawPhone}?text=${msg}`;
     }
 
-    async function loadGallery() {
-      try {
-        await loadStoreConfig();
-        const snap = await getDocs(collection(db, "shops", SHOP_ID, "public_catalog"));
-        const items = [];
-        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    function switchTab(tab) {
+      document.querySelectorAll(".panel").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav button").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
+      document.getElementById("tab-" + tab).classList.add("active");
+      if (tab === "saved") renderSaved();
+    }
 
-        const visible = items.filter(item => item.active !== false);
-        if (!visible.length) {
-          statusEl.textContent = "কোনো ছবি পাওয়া যায়নি।";
-          return;
-        }
-        statusEl.textContent = `মোট ${visible.length}টি ছবি`;
-        gridEl.innerHTML = "";
+    document.querySelectorAll(".nav button").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("savedTopBtn").addEventListener("click", () => switchTab("saved"));
 
-        visible.forEach(item => {
-          const card = document.createElement("div");
-          card.className = "card";
-          const img = document.createElement("img");
-          img.alt = item.name || "ছবি";
-          bindCleanImage(img, item.image_url);
-          const title = document.createElement("div");
-          title.className = "name";
-          title.textContent = item.name || "";
-          card.appendChild(img);
-          card.appendChild(title);
-          gridEl.appendChild(card);
+    function updateSavedCount() {
+      document.getElementById("savedCount").textContent = savedIds.size;
+      localStorage.setItem(SAVED_KEY, JSON.stringify([...savedIds]));
+    }
+
+    function renderChips(items) {
+      const cats = ["সব", ...new Set(items.map(i => (i.category || "").trim()).filter(Boolean))];
+      const chipsEl = document.getElementById("categoryChips");
+      chipsEl.innerHTML = "";
+      cats.forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "chip" + (cat === activeCategory ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          activeCategory = cat;
+          renderChips(items);
+          renderCatalog();
         });
-      } catch (err) {
-        statusEl.textContent = "ছবি লোড করা যায়নি।";
-        console.error(err);
+        chipsEl.appendChild(b);
+      });
+    }
+
+    function createCard(item, isSavedView = false) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const img = document.createElement("img");
+      img.alt = item.name || "ছবি";
+      bindCleanImage(img, item.image_url);
+      card.appendChild(img);
+
+      const title = document.createElement("div");
+      title.className = "name";
+      title.textContent = item.name || "আইটেম";
+      card.appendChild(title);
+
+      if (item.category) {
+        const cat = document.createElement("div");
+        cat.className = "cat";
+        cat.textContent = item.category;
+        card.appendChild(cat);
+      }
+
+      const row = document.createElement("div");
+      row.className = "row";
+      const saveBtn = document.createElement("button");
+      saveBtn.className = "ghost";
+      saveBtn.textContent = savedIds.has(item.id) ? "সেভড" : "চুজ";
+      saveBtn.addEventListener("click", () => {
+        if (savedIds.has(item.id)) savedIds.delete(item.id);
+        else savedIds.add(item.id);
+        updateSavedCount();
+        renderCatalog();
+        if (isSavedView) renderSaved();
+      });
+
+      const pickBtn = document.createElement("button");
+      pickBtn.className = "primary";
+      pickBtn.textContent = "অর্ডার";
+      pickBtn.addEventListener("click", () => {
+        savedIds.add(item.id);
+        updateSavedCount();
+        switchTab("saved");
+      });
+
+      row.appendChild(saveBtn);
+      row.appendChild(pickBtn);
+      card.appendChild(row);
+      return card;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = allItems.filter(item => {
+        const okCat = activeCategory === "সব" || (item.category || "") === activeCategory;
+        const okQ = !q || (item.name || "").toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = "";
+      filtered.forEach(item => grid.appendChild(createCard(item, false)));
+      document.getElementById("itemCountTxt").textContent = `${filtered.length}টি আইটেম`;
+    }
+
+    function renderSaved() {
+      const grid = document.getElementById("savedGrid");
+      grid.innerHTML = "";
+      const chosen = allItems.filter(i => savedIds.has(i.id));
+      if (!chosen.length) {
+        grid.innerHTML = `<div class="sub">এখনো কোনো আইটেম চুজ করা হয়নি।</div>`;
+        return;
+      }
+      chosen.forEach(item => grid.appendChild(createCard(item, true)));
+    }
+
+    function renderShopTour(cfg) {
+      const grid = document.getElementById("shopTourGrid");
+      grid.innerHTML = "";
+      const photos = Array.isArray(cfg.shop_photos) ? cfg.shop_photos : [];
+      if (!photos.length) {
+        grid.innerHTML = `<div class="sub">দোকানের ছবি POS / store_config থেকে যুক্ত করলে এখানে দেখাবে।</div>`;
+        return;
+      }
+      photos.forEach(p => {
+        const box = document.createElement("div");
+        box.className = "tour-card";
+        const img = document.createElement("img");
+        img.alt = p.caption || "দোকানের ছবি";
+        bindCleanImage(img, p.url || p.image_url);
+        const cap = document.createElement("div");
+        cap.className = "tour-cap";
+        cap.textContent = p.caption || "Rocky Sticker Ghar";
+        box.appendChild(img);
+        box.appendChild(cap);
+        grid.appendChild(box);
+      });
+    }
+
+    async function sendOrderPayload(payload) {
+      const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      if (!profile.name || !profile.phone || !profile.area) {
+        alert("আগে Profile ট্যাবে গিয়ে নাম, মোবাইল নম্বর ও এলাকা/গ্রাম সেভ করুন।");
+        switchTab("profile");
+        return false;
+      }
+      await addDoc(collection(db, "shops", SHOP_ID, "orders"), {
+        customer_name: profile.name,
+        phone: profile.phone,
+        area: profile.area,
+        address: profile.address || "",
+        vehicle: profile.vehicle || "",
+        ...payload,
+        status: "pending",
+        created_at: serverTimestamp()
+      });
+      return true;
+    }
+
+    document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+      const items = allItems.filter(i => savedIds.has(i.id)).map(i => ({ id: i.id, name: i.name }));
+      const note = document.getElementById("orderNote").value.trim();
+      if (!items.length && !note) { alert("আগে আইটেম চুজ করুন বা নোট লিখুন।"); return; }
+      const ok = await sendOrderPayload({ items, note, type: "catalog_order" });
+      if (ok) {
+        savedIds.clear();
+        updateSavedCount();
+        document.getElementById("orderNote").value = "";
+        renderSaved();
+        alert("আপনার প্রোফাইলসহ অর্ডার জমা হয়েছে।");
+      }
+    });
+
+    document.getElementById("quickSubmitBtn").addEventListener("click", async () => {
+      const item = document.getElementById("quickItem").value.trim();
+      const note = document.getElementById("quickNote").value.trim();
+      if (!item) { alert("কী পার্টস বা কাজ লাগবে তা লিখুন।"); return; }
+      const ok = await sendOrderPayload({ custom_request: item, note, type: "custom_request" });
+      if (ok) {
+        document.getElementById("quickItem").value = "";
+        document.getElementById("quickNote").value = "";
+        alert("রিকোয়েস্ট পাঠানো হয়েছে।");
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderCatalog();
+    });
+
+    async function init() {
+      loadProfile();
+      updateSavedCount();
+      const statusEl = document.getElementById("statusMsg");
+      try {
+        const cfgSnap = await getDoc(doc(db, "shops", SHOP_ID, "store_config", "main"));
+        const cfg = cfgSnap.exists() ? cfgSnap.data() : {};
+        applyContactLinks(cfg);
+        if (cfg.shop_name) document.getElementById("shopName").textContent = cfg.shop_name;
+        if (cfg.subtitle) document.getElementById("shopSub").textContent = cfg.subtitle;
+        if (cfg.banner_url || cfg.banner_text) {
+          const box = document.getElementById("promoBanner");
+          box.style.display = "block";
+          bindCleanImage(document.getElementById("bannerImg"), cfg.banner_url);
+          if (cfg.banner_text) document.getElementById("bannerText").textContent = cfg.banner_text;
+        }
+        renderShopTour(cfg);
+
+        const snap = await getDocs(collection(db, "shops", SHOP_ID, "public_catalog"));
+        allItems = [];
+        snap.forEach(d => {
+          const data = d.data();
+          if (data.active !== false) allItems.push({ id: d.id, ...data });
+        });
+        renderChips(allItems);
+        renderCatalog();
+        statusEl.textContent = allItems.length ? "লাইভ ক্যাটালগ আপডেট আছে" : "এখনো কোনো আইটেম সিঙ্ক হয়নি";
+      } catch (e) {
+        statusEl.textContent = "ডেটা লোড করা যায়নি";
+        console.error(e);
       }
     }
 
-    loadGallery();
+    init();
   </script>
 </body>
 </html>
