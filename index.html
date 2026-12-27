@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>RSG — Rocky Sticker Ghar</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --brand: #0f766e;
+      --accent: #d97706;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 84px; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    header.top { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--surface-2); }
+    .brand strong { display: block; font-size: 1.15rem; }
+    .brand small { color: var(--muted); font-size: .82rem; display: block; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: .88rem; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .banner-box { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; border-left: 6px solid var(--brand); }
+    .banner-controls { display: flex; gap: 6px; margin-top: 10px; }
+    .banner-dot { width: 28px; height: 6px; border-radius: 999px; border: none; background: var(--line); cursor: pointer; padding: 0; }
+    .banner-dot.active { background: var(--brand); }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .cat-btn { flex: 0 0 auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .cat-btn.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .prod { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .prod img { width: 100%; height: 150px; object-fit: cover; background: var(--surface-2); display: block; cursor: pointer; }
+    .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .prod-title { font-weight: 700; font-size: .95rem; }
+    .inflow-banner { grid-column: 1 / -1; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button { border: none; border-radius: 10px; padding: 9px 12px; font-weight: 700; cursor: pointer; background: var(--brand); color: #ffffff; font-size: .9rem; }
+    button.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    button.amber { background: var(--accent); color: #ffffff; }
+    button.sm { padding: 6px 10px; font-size: .82rem; }
+    label { display: block; font-size: .86rem; color: var(--muted); margin-top: 8px; font-weight: 700; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #ffffff; color: var(--ink); margin-top: 4px; font-size: .95rem; }
+    .spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .spot-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+    .spot-card img { width: 100%; height: 150px; object-fit: cover; background: var(--surface-2); display: block; }
+    .spot-card div { padding: 10px; }
+    nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #ffffff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; }
+    nav.bottom button { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 9px 4px; font-size: .84rem; }
+    nav.bottom button.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .modal { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: #ffffff; border-radius: 14px; padding: 16px; border: 1px solid var(--line); }
+    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); z-index: 80; background: #0f172a; color: #ffffff; padding: 9px 16px; border-radius: 999px; font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img id="shopLogo" src="./logo.png" alt="RSG" />
+      <div>
+        <strong>RSG</strong>
+        <small>Rocky Sticker Ghar • শক্তিপুর, মুর্শিদাবাদ</small>
+      </div>
+    </div>
+    <button type="button" class="ghost sm" onclick="switchTab('pickup')">পিকআপ (<span id="pickupCount">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <section class="banner-box">
+      <div class="between">
+        <div>
+          <span class="badge badge-ok">স্টোর পিকআপ</span>
+          <h2 id="bannerTitle" style="margin:6px 0 2px;font-size:1.15rem;">নতুন বাইক ডিক্যাল ও রেডিয়াম কাটিং</h2>
+          <div class="muted" id="bannerSub">দাম অনলাইনে দেখানো হয় না—পছন্দের আইটেম লিস্টে রেখে দোকানে এসে ভিজিট করুন।</div>
+        </div>
+      </div>
+      <div class="banner-controls" id="bannerDots"></div>
+    </section>
+
+    <section id="tab-catalog">
+      <div class="between" style="margin-bottom:8px;">
+        <div class="cats" id="catBar" style="margin-bottom:0;">
+          <button type="button" class="cat-btn active" data-cat="ALL" onclick="setCat('ALL')">সব স্টক</button>
+          <button type="button" class="cat-btn" data-cat="radiyam" onclick="setCat('radiyam')">রেডিয়াম</button>
+          <button type="button" class="cat-btn" data-cat="helmet" onclick="setCat('helmet')">হেলমেট</button>
+          <button type="button" class="cat-btn" data-cat="key" onclick="setCat('key')">চাবি</button>
+          <button type="button" class="cat-btn" data-cat="sticker" onclick="setCat('sticker')">স্টিকার</button>
+          <button type="button" class="cat-btn" data-cat="xerox" onclick="setCat('xerox')">প্রিন্ট</button>
+        </div>
+        <button type="button" class="ghost sm" onclick="syncPublicCatalog(true)">রিফ্রেশ</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">স্টক লাইভ সিঙ্কে চলে—স্টক শেষ হলে আইটেমটি অটো তালিকা থেকে সরে যায়।</div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="tab-pickup" hidden>
+      <div class="card">
+        <div class="between">
+          <div>
+            <h3 style="margin:0;">পিকআপ লিস্ট (৩ দিন / ৭২ ঘণ্টা মেয়াদ)</h3>
+            <div class="muted">নির্ধারিত সময়ের মধ্যে দোকানে গিয়ে নিতে হবে; মেয়াদ শেষ হলে অটো রিমুভ হবে।</div>
+          </div>
+          <button type="button" class="ghost sm" onclick="clearExpiredPickup(true)">মেয়াদোত্তীর্ণ সাফ</button>
+        </div>
+        <div id="pickupList" style="margin-top:10px;"></div>
+      </div>
+
+      <form class="card" onsubmit="submitPickupRequest(event)">
+        <h3 style="margin:0 0 6px;">দোকানে পিকআপের জন্য রিকোয়েস্ট পাঠান</h3>
+        <div class="muted">অনলাইন পেমেন্ট নেই। আপনার নাম ও এলাকা/নোট পাঠালে দোকানে গেলে চিনতে সুবিধা হবে।</div>
+        <label>আপনার নাম *</label>
+        <input id="reqName" required placeholder="যেমন: সুমন মণ্ডল" />
+        <label>ফোন নম্বর (ঐচ্ছিক)</label>
+        <input id="reqPhone" placeholder="মোবাইল নম্বর" />
+        <label>এলাকা / গাড়ির মডেল বা নোট</label>
+        <textarea id="reqNote" rows="2" placeholder="যেমন: শক্তিপুর, বাইক গ্রাফিক্স বিষয়ে কথা বলব"></textarea>
+        <button class="amber" style="margin-top:12px;" type="submit">পিকআপ রিকোয়েস্ট পাঠান</button>
+      </form>
+    </section>
+
+    <section id="tab-shop" hidden>
+      <div class="card">
+        <h3 style="margin:0 0 4px;">দোকান চেনার উপায়</h3>
+        <div class="muted">রামনগর ঘাট থেকে চাঁদপাড়ার মোড় যাওয়ার পথে শক্তিপুর হাই স্কুল মোড়।</div>
+        <div class="spot-grid" id="shopSpotGrid" style="margin-top:12px;"></div>
+        <div class="between" style="margin-top:14px;">
+          <div class="muted">Rocky Sticker Ghar • স্টক অনুযায়ী খোলা</div>
+          <a href="https://maps.google.com/?q=Saktipur+High+School+More+Murshidabad" target="_blank" rel="noopener" style="text-decoration:none;">
+            <button type="button" class="sm">Google Maps-এ দেখুন</button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-inbox" hidden>
+      <div class="card">
+        <div class="between">
+          <div>
+            <h3 style="margin:0;">পিকআপ রিকোয়েস্ট ইনবক্স</h3>
+            <div class="muted">কাস্টমারদের পাঠানো পিকআপ লিস্ট (POS ব্যালেন্সে সরাসরি প্রভাব ফেলে না)</div>
+          </div>
+          <button type="button" class="ghost sm" onclick="loadOrdersInbox(true)">আপডেট</button>
+        </div>
+        <div id="inboxList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-card">
+      <div class="between">
+        <strong id="dTitle">আইটেম</strong>
+        <button type="button" class="ghost sm" onclick="closeDetail()">বন্ধ</button>
+      </div>
+      <img id="dImg" src="./logo.png" alt="Item" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-top:10px;background:var(--surface-2);" />
+      <div class="card" style="margin-top:10px;background:var(--surface-2);">
+        <span class="badge badge-ok">স্টকে আছে</span>
+        <div style="margin-top:6px;font-weight:700;">দোকানে এসে ভিজিট করুন</div>
+        <div class="muted">অনলাইনে দাম বা পেমেন্ট নেই। এই পণ্যটি দোকানে গিয়ে নিতে হবে।</div>
+      </div>
+      <button type="button" class="amber" style="width:100%;" id="dAddBtn">পিকআপ লিস্টে অ্যাড করুন (৩ দিন)</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <nav class="bottom">
+    <button type="button" class="active" data-t="catalog" onclick="switchTab('catalog')">ক্যাটালগ</button>
+    <button type="button" data-t="pickup" onclick="switchTab('pickup')">পিকআপ</button>
+    <button type="button" data-t="shop" onclick="switchTab('shop')">দোকান চিনুন</button>
+    <button type="button" data-t="inbox" onclick="switchTab('inbox')">রিকোয়েস্ট</button>
+  </nav>
+
+  <script>
+    const SHOP_ID = 'rocky-sticker-ghar-v4';
+    const FIREBASE_PROJECT = 'rocky-sticker-ghar';
+    const PICKUP_KEY = 'rsg_cust_pickup_v1';
+    const TTL_MS = 72 * 60 * 60 * 1000;
+    const BANNERS = [
+      { title: 'নতুন বাইক ডিক্যাল ও রেডিয়াম কাটিং', sub: 'দাম অনলাইনে দেখানো হয় না—পছন্দের আইটেম লিস্টে রেখে দোকানে এসে ভিজিট করুন।' },
+      { title: 'হেলমেট, চাবি ও মোবাইল স্কিন কালেকশন', sub: 'যে আইটেমগুলো বর্তমানে স্টকে আছে, শুধু সেগুলোই এখানে দেখা যায়।' },
+      { title: '৩ দিনের পিকআপ লিস্ট', sub: 'লিস্টে অ্যাড করা আইটেম ৭২ ঘণ্টা পর অটো রিমুভ হয়—সময়মতো দোকানে আসুন।' }
+    ];
+    const SHOP_SPOTS = [
+      { label: 'সামনে থেকে (Front)', note: 'রাস্তার ঠিক পাশেই মূল সাইনবোর্ড', img: './shop-front.jpg' },
+      { label: 'ডান দিক থেকে (Right)', note: 'চাঁদপাড়ার মোড় দিক থেকে আসলে', img: './shop-right.jpg' },
+      { label: 'বাঁ দিক থেকে (Left)', note: 'রামনগর ঘাট দিক থেকে আসলে', img: './shop-left.jpg' },
+      { label: 'দূর থেকে (Landmark)', note: 'শক্তিপুর হাই স্কুল মোড়ের কাছে', img: './shop-far.jpg' }
+    ];
+    let catalog = [], activeCat = 'ALL', bannerIdx = 0;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.hidden = false;
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.hidden = true; }, 2200);
+    }
+    function switchTab(tab) {
+      ['catalog', 'pickup', 'shop', 'inbox'].forEach(t => { document.getElementById('tab-' + t).hidden = t !== tab; });
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.toggle('active', b.dataset.t === tab));
+      if (tab === 'pickup') renderPickup();
+      if (tab === 'inbox') loadOrdersInbox(false);
+    }
+    function renderBanners() {
+      const b = BANNERS[bannerIdx % BANNERS.length];
+      document.getElementById('bannerTitle').textContent = b.title;
+      document.getElementById('bannerSub').textContent = b.sub;
+      document.getElementById('bannerDots').innerHTML = BANNERS.map((_, i) => `<button type="button" class="banner-dot ${i === bannerIdx ? 'active' : ''}" onclick="bannerIdx=${i};renderBanners();"></button>`).join('');
+    }
+    function renderShopSpots() {
+      document.getElementById('shopSpotGrid').innerHTML = SHOP_SPOTS.map(s => `<div class="spot-card"><img src="${s.img}" alt="${s.label}" onerror="this.src='./logo.png'" /><div><strong>${s.label}</strong><div class="muted">${s.note}</div></div></div>`).join('');
+    }
+    function loadPickup() { try { const a = JSON.parse(localStorage.getItem(PICKUP_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function savePickup(a) { try { localStorage.setItem(PICKUP_KEY, JSON.stringify(a)); } catch (e) {} updatePickupBadge(); }
+    function clearExpiredPickup(showToast = false) {
+      const now = Date.now(), cur = loadPickup(), kept = cur.filter(x => Number(x.expiresAt || 0) > now);
+      savePickup(kept); renderPickup();
+      if (showToast) toast(cur.length - kept.length > 0 ? 'মেয়াদোত্তীর্ণ আইটেম রিমুভ হয়েছে' : 'সব আইটেম বৈধ আছে');
+    }
+    function updatePickupBadge() {
+      const now = Date.now();
+      document.getElementById('pickupCount').textContent = String(loadPickup().filter(x => Number(x.expiresAt || 0) > now).length);
+    }
+    function addToPickup(itemId) {
+      const it = catalog.find(x => x.id === itemId && x.inStock);
+      if (!it) return toast('এই আইটেমটি বর্তমানে স্টকে নেই');
+      const list = loadPickup().filter(x => Number(x.expiresAt || 0) > Date.now());
+      if (list.some(x => x.id === it.id)) return toast('ইতিমধ্যেই পিকআপ লিস্টে আছে');
+      list.unshift({ id: it.id, name: it.name, cat: it.cat, photo: it.photo || './logo.png', addedAt: Date.now(), expiresAt: Date.now() + TTL_MS });
+      savePickup(list); toast('পিকআপ লিস্টে অ্যাড হয়েছে (৩ দিন মেয়াদ)');
+    }
+    function renderPickup() {
+      const now = Date.now(), list = loadPickup().filter(x => Number(x.expiresAt || 0) > now);
+      savePickup(list);
+      const el = document.getElementById('pickupList');
+      if (!list.length) { el.innerHTML = '<div class="muted">আপনার পিকআপ লিস্ট খালি। ক্যাটালগ থেকে আইটেম অ্যাড করুন।</div>'; return; }
+      el.innerHTML = list.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:10px;"><img src="${x.photo || './logo.png'}" alt="" style="width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--surface-2);" /><div><strong>${x.name}</strong><div class="muted">বাকি সময়: ~${Math.max(1, Math.ceil((x.expiresAt - now) / 3600000))} ঘণ্টা • দোকানে গিয়ে নিতে হবে</div></div></div><button type="button" class="ghost sm" onclick="removePickup('${x.id}')">বাদ দিন</button></div>`).join('');
+    }
+    function removePickup(id) { savePickup(loadPickup().filter(x => x.id !== id)); renderPickup(); }
+    function openDetail(id) {
+      const it = catalog.find(x => x.id === id); if (!it) return;
+      document.getElementById('dTitle').textContent = it.name;
+      document.getElementById('dImg').src = it.photo || './logo.png';
+      document.getElementById('dAddBtn').onclick = () => { addToPickup(it.id); closeDetail(); };
+      document.getElementById('detailModal').hidden = false;
+    }
+    function closeDetail() { document.getElementById('detailModal').hidden = true; }
+    function setCat(cat) { activeCat = cat; document.querySelectorAll('#catBar .cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat)); renderCatalog(); }
+    function renderCatalog() {
+      const list = catalog.filter(x => x.inStock && (activeCat === 'ALL' || x.cat === activeCat));
+      const grid = document.getElementById('catalogGrid');
+      if (!list.length) { grid.innerHTML = '<div class="card" style="grid-column:1/-1;">এই ক্যাটাগরিতে বর্তমানে কোনো স্টক নেই।</div>'; return; }
+      const html = [];
+      list.forEach((it, idx) => {
+        html.push(`<div class="prod"><img src="${it.photo || './logo.png'}" alt="${it.name}" onclick="openDetail('${it.id}')" /><div class="prod-body"><span class="badge badge-ok">স্টকে আছে</span><div class="prod-title">${it.name}</div><div class="muted">দোকানে এসে ভিজিট করুন</div><button type="button" class="sm" onclick="addToPickup('${it.id}')">পিকআপ লিস্টে অ্যাড</button></div></div>`);
+        if ((idx + 1) % 4 === 0 && idx + 1 < list.length) html.push(`<div class="inflow-banner"><div><strong>RSG • Rocky Sticker Ghar</strong><div class="muted">অনলাইন পেমেন্ট নেই—পছন্দের আইটেম লিস্টে রেখে দোকানে আসুন।</div></div><button type="button" class="ghost sm" onclick="switchTab('shop')">দোকান চিনুন</button></div>`);
+      });
+      grid.innerHTML = html.join('');
+    }
+    async function syncPublicCatalog(showToast = false) {
+      if (!navigator.onLine) return;
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}/public_catalog`;
+        const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) return;
+        const data = await res.json();
+        catalog = (Array.isArray(data.documents) ? data.documents : []).map(d => {
+          const f = d.fields || {};
+          return { id: f.id?.stringValue || d.name.split('/').pop(), name: f.name?.stringValue || 'আইটেম', cat: f.cat?.stringValue || 'main', photo: f.photo?.stringValue || './logo.png', inStock: !!f.inStock?.booleanValue };
+        }).filter(x => x.inStock);
+        renderCatalog();
+        if (showToast) toast('ক্যাটালগ আপডেট হয়েছে');
+      } catch (e) {}
+    }
+    async function submitPickupRequest(e) {
+      e.preventDefault();
+      const now = Date.now(), items = loadPickup().filter(x => Number(x.expiresAt || 0) > now);
+      if (!items.length) return toast('আগে পিকআপ লিস্টে অন্তত ১টি আইটেম অ্যাড করুন');
+      const payload = { fields: { customerName: { stringValue: document.getElementById('reqName').value.trim() }, phone: { stringValue: document.getElementById('reqPhone').value.trim() }, note: { stringValue: document.getElementById('reqNote').value.trim() }, itemsJson: { stringValue: JSON.stringify(items.map(x => ({ id: x.id, name: x.name, expiresAt: x.expiresAt }))) }, pickupOnly: { booleanValue: true }, expiresAtMs: { integerValue: String(now + TTL_MS) }, createdAtMs: { integerValue: String(now) } } };
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}/orders`;
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('ERR');
+        e.target.reset(); toast('পিকআপ রিকোয়েস্ট পাঠানো হয়েছে। ৩ দিনের মধ্যে দোকানে আসুন।');
+      } catch (err) { toast('ইন্টারনেট সংযোগ চেক করুন'); }
+    }
+    async function loadOrdersInbox(showToast = false) {
+      const el = document.getElementById('inboxList');
+      if (!navigator.onLine) { el.innerHTML = '<div class="muted">অফলাইন</div>'; return; }
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}/orders`;
+        const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) return;
+        const data = await res.json(), docs = Array.isArray(data.documents) ? data.documents : [];
+        if (!docs.length) { el.innerHTML = '<div class="muted">এখনও কোনো পিকআপ রিকোয়েস্ট নেই।</div>'; return; }
+        el.innerHTML = docs.map(d => {
+          const f = d.fields || {}, name = f.customerName?.stringValue || 'কাস্টমার', phone = f.phone?.stringValue || '', note = f.note?.stringValue || '';
+          let items = []; try { items = JSON.parse(f.itemsJson?.stringValue || '[]'); } catch (e) {}
+          return `<div style="padding:10px 0;border-bottom:1px solid var(--line);"><strong>${name}</strong> ${phone ? `<span class="muted">• ${phone}</span>` : ''}<div class="muted">${items.map(i => i.name).join(', ') || '-'}</div>${note ? `<div style="font-size:.88rem;margin-top:4px;">নোট: ${note}</div>` : ''}</div>`;
+        }).join('');
+        if (showToast) toast('ইনবক্স আপডেট হয়েছে');
+      } catch (e) {}
+    }
+    renderBanners(); renderShopSpots(); clearExpiredPickup(false); renderCatalog(); syncPublicCatalog(false);
+  </script>
+</body>
+</html>
