@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#b91c1c" />
-  <title>রকি স্টিকার ঘর (RSG)</title>
+  <title>রকি স্টিকার ঘর</title>
   <style>
     :root {
       --primary: #b91c1c;
@@ -25,19 +25,23 @@
     html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-x: none; }
     html.ultra-font { --fs-base: 22px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 168px; line-height: 1.55; }
+    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 176px; line-height: 1.55; }
     button, input, textarea, select { font-size: 16px; }
+    .svg-ico { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .svg-ico.fill { fill: currentColor; stroke: none; }
 
+    /* Splash */
     .splash { position: fixed; inset: 0; z-index: 220; background: linear-gradient(160deg, var(--primary-2), var(--primary)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: opacity .3s ease, visibility .3s ease; }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-badge { width: 92px; height: 92px; border-radius: 26px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2.1rem; font-weight: 900; }
+    .splash-badge { width: 92px; height: 92px; border-radius: 26px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2rem; font-weight: 900; }
 
+    /* App Bar */
     .appbar { position: sticky; top: 0; z-index: 40; background: var(--primary); color: #fff; padding: 12px 14px; box-shadow: var(--shadow); }
     .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .icon-btn { width: 50px; height: 50px; border-radius: 14px; border: none; background: rgba(255,255,255,.18); color: #fff; font-size: 1.35rem; font-weight: 900; cursor: pointer; flex: 0 0 auto; }
+    .icon-btn { width: 50px; height: 50px; border-radius: 14px; border: none; background: rgba(255,255,255,.18); color: #fff; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
     .app-title { font-size: 1.18rem; font-weight: 900; line-height: 1.2; white-space: nowrap; }
-    .app-sub { font-size: 0.84rem; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
+    .app-sub { font-size: 0.84rem; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     .status-chip { font-size: 0.82rem; font-weight: 900; padding: 8px 12px; border-radius: 999px; background: rgba(15,23,42,.42); border: 1px solid rgba(255,255,255,.28); white-space: nowrap; cursor: pointer; color: #fff; }
     .search-pill { margin-top: 10px; background: #fff; border-radius: 14px; padding: 5px 7px 5px 14px; display: flex; align-items: center; gap: 8px; }
     .search-pill input { flex: 1; border: none; outline: none; min-height: 46px; color: var(--ink); font-weight: 700; background: transparent; }
@@ -47,20 +51,23 @@
     .recent-bar.show { display: flex; }
     .recent-chip { border: 1px solid var(--line); background: #f8fafc; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
 
+    /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.58); display: none; z-index: 80; }
     .drawer-backdrop.open { display: block; }
     .drawer { position: fixed; top: 0; left: 0; width: 88%; max-width: 360px; height: 100%; background: #fff; z-index: 85; transform: translateX(-100%); transition: .22s; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
     .drawer.open { transform: translateX(0); }
-    .d-item { padding: 15px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafc; text-align: left; font-weight: 900; font-size: 1rem; color: var(--ink); cursor: pointer; }
+    .d-item { padding: 15px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafc; text-align: left; font-weight: 900; font-size: 1rem; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .d-item.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* Story Strip */
     .story-strip { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; background: var(--surface); border-bottom: 1.5px solid var(--line); }
-    .story { min-width: 92px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .story { min-width: 94px; text-align: center; cursor: pointer; flex-shrink: 0; }
     .story-ring { width: 68px; height: 68px; margin: 0 auto 6px; border-radius: 20px; padding: 2.5px; background: linear-gradient(135deg, var(--primary), var(--amber)); }
     .story.active .story-ring { background: var(--teal); transform: scale(1.03); }
-    .story-inner { width: 100%; height: 100%; border-radius: 17px; background: #fff; display: grid; place-items: center; font-size: 1.6rem; }
-    .story span { font-size: 0.84rem; font-weight: 900; color: var(--ink); display: block; }
+    .story-inner { width: 100%; height: 100%; border-radius: 17px; background: #fff; color: var(--primary); display: grid; place-items: center; }
+    .story span { font-size: 0.85rem; font-weight: 900; color: var(--ink); display: block; }
 
+    /* Hero & Trust */
     .hero-rail { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; }
     .hero-card { min-width: 88%; height: 188px; border-radius: var(--r-lg); padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; background: linear-gradient(135deg, #0f172a, var(--primary)); background-size: cover; background-position: center; box-shadow: var(--shadow); cursor: pointer; }
     .hero-card.alt { background: linear-gradient(135deg, #0f172a, var(--teal)); }
@@ -68,6 +75,7 @@
     .hero-cta { background: #fff; color: var(--ink); border: none; padding: 9px 16px; border-radius: 11px; font-weight: 900; font-size: 0.92rem; width: fit-content; cursor: pointer; min-height: 44px; }
     .trust-bar { margin: 0 14px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 0.9rem; font-weight: 900; }
 
+    /* Sections & Cards */
     .section { background: var(--surface); margin-top: 12px; padding: 16px 14px; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .sec-head h3 { font-size: 1.18rem; font-weight: 900; }
@@ -79,7 +87,7 @@
     .card { border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
     .card-img-wrap { position: relative; background: #0f172a; }
     .card-img-wrap img { width: 100%; height: 198px; object-fit: cover; display: block; cursor: zoom-in; }
-    .wish-fab { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); color: var(--primary); font-size: 1.35rem; font-weight: 900; cursor: pointer; }
+    .wish-fab { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 999px; border: none; background: rgba(255,255,255,.95); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
     .ribbon { position: absolute; top: 10px; left: 10px; background: #0f172a; color: #fde047; font-size: 0.82rem; font-weight: 900; padding: 4px 10px; border-radius: 9px; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-size: 1.06rem; font-weight: 900; line-height: 1.3; cursor: pointer; }
@@ -92,6 +100,7 @@
     .btn-buy { background: var(--primary); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; }
 
+    /* Panels & Profile */
     .panel { display: none; margin: 14px; background: #fff; border-radius: var(--r-lg); padding: 18px; border: 1.5px solid var(--line); }
     .panel.open { display: block; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 1.02rem; }
@@ -101,11 +110,12 @@
     .step { padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: var(--ok); }
     .step.cancel { background: #fee2e2; color: #991b1b; }
     .qty-box { display: inline-flex; align-items: center; gap: 8px; }
-    .qty-btn { min-width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: #f8fafc; font-weight: 900; cursor: pointer; }
+    .qty-btn { min-width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: #f8fafc; font-weight: 900; cursor: pointer; display: grid; place-items: center; }
 
     .profile-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .profile-quick-btn { min-height: 54px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafc; color: var(--ink); font-size: 1rem; font-weight: 900; cursor: pointer; }
 
+    /* Bottom Sheet */
     .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; z-index: 90; }
     .sheet-backdrop.open { display: block; }
     .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px 28px; max-height: 88vh; overflow-y: auto; transform: translateY(100%); transition: transform .22s ease; }
@@ -114,13 +124,14 @@
     .choice-chip { padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-weight: 800; font-size: 0.94rem; cursor: pointer; min-height: 44px; }
     .choice-chip.active { border-color: var(--primary); background: #fef2f2; color: var(--primary); }
 
+    /* Sticky Bag + Crisp SVG Bottom Nav */
     .sticky-bag { position: fixed; left: 12px; right: 12px; bottom: 98px; z-index: 55; background: #0f172a; color: #fff; border-radius: 15px; padding: 11px 14px; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
     .sticky-bag.show { display: flex; }
     .sticky-bag button { background: var(--amber); color: #0f172a; border: none; padding: 10px 14px; border-radius: 11px; font-weight: 900; cursor: pointer; min-height: 44px; }
 
     .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 14px; gap: 2px; }
-    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.92rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; cursor: pointer; }
-    .bnav button span:first-child { font-size: 1.75rem; line-height: 1; }
+    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.95rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; cursor: pointer; }
+    .bnav button .svg-ico { width: 30px; height: 30px; }
     .bnav button.active { color: var(--primary); }
     .bnav-badge { position: absolute; top: 4px; right: 14%; background: var(--primary); color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; display: none; }
     .bnav-badge.show { display: inline-block; }
@@ -150,30 +161,32 @@
       <button class="qty-btn" id="drawerCloseBtn">✕</button>
     </div>
     <small style="color:var(--muted);font-weight:800;margin-bottom:6px;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</small>
-    <button class="d-item active" data-tab="home">🏠 হোম ও লাইভ স্টক</button>
-    <button class="d-item" data-tab="looks">✨ ডিজাইন গ্যালারি</button>
-    <button class="d-item" data-tab="wishlist">❤️ আমার পছন্দ</button>
-    <button class="d-item" data-cat="গাড়ির ডিজাইন">🚗 গাড়ির ডিজাইন</button>
-    <button class="d-item" data-cat="স্টিকার">✂️ স্টিকার ও ডিক্যাল</button>
-    <button class="d-item" data-cat="হেডলাইট ও লাইট">💡 হেডলাইট ও লাইট মডিফাই</button>
-    <button class="d-item" data-cat="হেলমেট">🪖 হেলমেট ও ভাইজার</button>
-    <button class="d-item" data-cat="নম্বর প্লেট">🔢 নম্বর প্লেট</button>
-    <button class="d-item" data-cat="চাবি ও প্রিন্ট">🔑 চাবি ও প্রিন্ট</button>
-    <button class="d-item" data-tab="shop360">🧭 দোকান ৩৬০°</button>
-    <button class="d-item" data-tab="orders">📦 অর্ডার ও কাস্টম</button>
-    <button class="d-item" data-tab="profile">👤 প্রোফাইল ও সেটিংস</button>
+    <button class="d-item active" data-tab="home">হোম ও স্টক</button>
+    <button class="d-item" data-tab="looks">ডিজাইন গ্যালারি</button>
+    <button class="d-item" data-tab="wishlist">সেভড ডিজাইন</button>
+    <button class="d-item" data-cat="গাড়ির ডিজাইন">গাড়ির ডিজাইন</button>
+    <button class="d-item" data-cat="স্টিকার">স্টিকার ও ডিক্যাল</button>
+    <button class="d-item" data-cat="হেডলাইট ও লাইট">হেডলাইট ও লাইট মডিফাই</button>
+    <button class="d-item" data-cat="হেলমেট">হেলমেট ও ভাইজার</button>
+    <button class="d-item" data-cat="নম্বর প্লেট">নম্বর প্লেট</button>
+    <button class="d-item" data-cat="চাবি ও প্রিন্ট">চাবি ও প্রিন্ট</button>
+    <button class="d-item" data-tab="shop360">দোকান ৩৬০°</button>
+    <button class="d-item" data-tab="orders">অর্ডার ও কাস্টম</button>
+    <button class="d-item" data-tab="profile">প্রোফাইল ও সেটিংস</button>
   </aside>
 
   <header class="appbar">
     <div class="appbar-top">
       <div class="appbar-left">
-        <button class="icon-btn" id="drawerOpenBtn" aria-label="মেনু">☰</button>
+        <button class="icon-btn" id="drawerOpenBtn" aria-label="মেনু">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
         <div>
           <div class="app-title">রকি স্টিকার ঘর</div>
-          <div class="app-sub">শক্তিপুর হাই স্কুল মোড় • ৭২h পিকআপ</div>
+          <div class="app-sub">শক্তিপুর হাই স্কুল মোড় • পিকআপ</div>
         </div>
       </div>
-      <button class="status-chip" id="syncStatus" title="রিফ্রেশ করুন">সিঙ্ক...</button>
+      <button class="status-chip" id="syncStatus" title="রিফ্রেশ করুন">স্টক আপডেট</button>
     </div>
     <div class="search-pill">
       <input id="q" type="search" placeholder="গাড়ির ডিজাইন, স্টিকার, হেডলাইট, চাবি খুঁজুন..." autocomplete="off" />
@@ -187,14 +200,14 @@
   <main id="homeView">
     <div class="hero-rail" id="posterRail"></div>
     <div class="trust-bar">
-      <div>⚡ লাইভ স্টক</div>
-      <div>❤️ পছন্দ সেভ</div>
-      <div>🏷️ ৭২h পিকআপ</div>
+      <div>দোকানের স্টক</div>
+      <div>ডিজাইন সেভ</div>
+      <div>৭২ ঘণ্টা পিকআপ</div>
     </div>
 
     <section class="section">
       <div class="sec-head">
-        <h3 id="stockHeading">আপনার পছন্দের ও লাইভ স্টক</h3>
+        <h3 id="stockHeading">আপনার পছন্দের ও চালু স্টক</h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <span id="totalItems" style="font-size:0.94rem;color:var(--muted);font-weight:900;"></span>
           <button class="link-btn" id="refreshBtn">রিফ্রেশ</button>
@@ -215,7 +228,7 @@
   </main>
 
   <section class="panel" id="looksView">
-    <h3>✨ ডিজাইন গ্যালারি</h3>
+    <h3>ডিজাইন গ্যালারি</h3>
     <div class="chip-row" id="designFilterChips">
       <button class="choice-chip active" data-design-cat="সব">সব ডিজাইন</button>
       <button class="choice-chip" data-design-cat="গাড়ির ডিজাইন">গাড়ির ডিজাইন</button>
@@ -227,13 +240,13 @@
   </section>
 
   <section class="panel" id="wishlistView">
-    <h3>❤️ আমার পছন্দের তালিকা</h3>
+    <h3>সেভড ডিজাইন</h3>
     <p style="color:var(--muted);font-weight:800;margin:6px 0 12px;">দোকানে এলে এখান থেকেই সরাসরি দেখাতে ও পিকআপ করতে পারবেন।</p>
     <div id="wishlistBox">কোনো ডিজাইন বা আইটেম সেভ করা হয়নি।</div>
   </section>
 
   <section class="panel" id="shop360View">
-    <h3>🧭 দোকান চিনুন (৩৬০°)</h3>
+    <h3>দোকান ৩৬০°</h3>
     <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f8fafc;border:1.5px solid var(--line);font-weight:800;">
       রকি স্টিকার ঘর • শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ
     </div>
@@ -241,7 +254,7 @@
   </section>
 
   <section class="panel" id="bagView">
-    <h3>🛍️ আমার ব্যাগ ও পিকআপ চেকআউট</h3>
+    <h3>ব্যাগ ও পিকআপ টোকেন</h3>
     <div id="bagBox" style="margin-top:10px;">ব্যাগ খালি আছে।</div>
     <div id="checkoutForm" style="display:none;margin-top:12px;">
       <input class="field" id="chkName" placeholder="আপনার নাম লিখুন" />
@@ -250,13 +263,13 @@
       <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:0.94rem;font-weight:800;">
         দোকানে পিকআপের সময় (৭২ ঘণ্টা) সরাসরি হিসাব ও পরিশোধ হবে।
       </div>
-      <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="checkoutBtn">পিকআপ টোকেন তৈরি করুন</button>
+      <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="checkoutBtn">পিকআপ টোকেন নিন</button>
     </div>
   </section>
 
   <section class="panel" id="ordersView">
     <div class="sec-head">
-      <h3>📦 অর্ডার ট্র্যাকার (৭২ ঘণ্টা)</h3>
+      <h3>অর্ডার ট্র্যাকার</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="choice-chip active" data-order-filter="all">সব</button>
         <button class="choice-chip" data-order-filter="active">সক্রিয়</button>
@@ -265,20 +278,20 @@
     </div>
     <div id="ordersBox" style="margin-top:8px;">এখনও কোনো অর্ডার নেই।</div>
 
-    <h3 style="margin-top:22px;">🎨 কাস্টম ডিজাইন রিকোয়েস্ট</h3>
+    <h3 style="margin-top:22px;">কাস্টম ডিজাইন অনুরোধ</h3>
     <input class="field" id="reqName" placeholder="আপনার নাম লিখুন" />
     <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
-    <textarea class="field" id="reqNote" rows="2" placeholder="কী বানাতে চান?"></textarea>
-    <button class="btn-sm btn-teal" style="width:100%;min-height:50px;margin-top:10px;" id="reqSubmitBtn">রিকোয়েস্ট পাঠান</button>
+    <textarea class="field" id="reqNote" rows="2" placeholder="কী ডিজাইন বা কাজ করাতে চান?"></textarea>
+    <button class="btn-sm btn-teal" style="width:100%;min-height:50px;margin-top:10px;" id="reqSubmitBtn">অনুরোধ পাঠান</button>
     <div id="reqMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
   </section>
 
   <section class="panel" id="profileView">
-    <h3>👤 প্রোফাইল ও সেটিংস</h3>
+    <h3>প্রোফাইল ও সেটিংস</h3>
     <div id="profileSummary" style="margin:10px 0;padding:13px;border-radius:13px;background:#f8fafc;border:1.5px solid var(--line);font-size:1rem;font-weight:800;"></div>
     <div class="profile-quick-actions">
-      <button class="profile-quick-btn" data-tab="wishlist">❤️ আমার পছন্দ</button>
-      <button class="profile-quick-btn" data-tab="orders">📦 আমার অর্ডার</button>
+      <button class="profile-quick-btn" data-tab="wishlist">সেভড ডিজাইন</button>
+      <button class="profile-quick-btn" data-tab="orders">আমার অর্ডার</button>
     </div>
     <input class="field" id="custName" placeholder="আপনার পুরো নাম লিখুন" />
     <input class="field" id="custPhone" placeholder="মোবাইল নম্বর" />
@@ -288,10 +301,10 @@
     <input class="field" id="custOfferCode" placeholder="অফার কোড (থাকলে দিন)" />
     <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
     <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
-    <div class="row" style="margin-top:16px;"><span>আরও বড় লেখা (22px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
+    <div class="row" style="margin-top:16px;"><span>বড় লেখা (22px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
     <div class="row"><span>দোকান</span><strong>রকি স্টিকার ঘর</strong></div>
     <div class="row"><span>ঠিকানা</span><span>শক্তিপুর হাই স্কুল মোড়</span></div>
-    <div class="row"><span>কন্ট্রোল সোর্স</span><span>Billing Software Sync</span></div>
+    <div class="row"><span>কন্ট্রোল সোর্স</span><span>বিলিং সফটওয়্যার সিঙ্ক</span></div>
     <div class="row"><span>প্রোফাইল রিসেট</span><button class="qty-btn" style="padding:0 14px;color:#991b1b;" id="clearProfileBtn">মুছুন</button></div>
   </section>
 
@@ -326,46 +339,71 @@
   <div class="toast" id="toast"></div>
 
   <div class="sticky-bag" id="stickyBag">
-    <span id="stickyBagText" style="font-size:0.96rem;font-weight:900;">0 আইটেম ব্যাগে</span>
-    <button data-tab="bag">ব্যাগ দেখুন →</button>
+    <span id="stickyBagText" style="font-size:0.96rem;font-weight:900;">0টি আইটেম ব্যাগে</span>
+    <button data-tab="bag">ব্যাগ দেখুন</button>
   </div>
 
   <nav class="bnav">
-    <button class="active" id="n-home" data-tab="home"><span>🏠</span><span>হোম</span></button>
-    <button id="n-looks" data-tab="looks"><span>✨</span><span>ডিজাইন</span></button>
-    <button id="n-wishlist" data-tab="wishlist"><span>❤️</span><span>পছন্দ</span><i class="bnav-badge" id="wishBadge">0</i></button>
-    <button id="n-bag" data-tab="bag"><span>🛍️</span><span>ব্যাগ</span><i class="bnav-badge" id="bagBadge">0</i></button>
-    <button id="n-orders" data-tab="orders"><span>📦</span><span>অর্ডার</span></button>
+    <button class="active" id="n-home" data-tab="home">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+      <span>হোম</span>
+    </button>
+    <button id="n-looks" data-tab="looks">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="m12 3 2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4z"/></svg>
+      <span>ডিজাইন</span>
+    </button>
+    <button id="n-wishlist" data-tab="wishlist">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg>
+      <span>সেভড</span><i class="bnav-badge" id="wishBadge">0</i>
+    </button>
+    <button id="n-bag" data-tab="bag">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7zm3-2a3 3 0 0 1 6 0v2H9V5z"/></svg>
+      <span>ব্যাগ</span><i class="bnav-badge" id="bagBadge">0</i>
+    </button>
+    <button id="n-orders" data-tab="orders">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9zm0 0 8 4.5 8-4.5M12 12v9"/></svg>
+      <span>অর্ডার</span>
+    </button>
   </nav>
 
   <script>
     const FIREBASE_PROJECT = "rocky-sticker-ghar";
     const SHOP_ID = "rocky-sticker-ghar-v4";
+    const ICONS = {
+      grid: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      car: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16M3 16h18v3h-2v-1H5v1H3v-3zm4-1h.01M17 15h.01"/></svg>',
+      scissors: '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 16.2 19 5M15.8 16.2 5 5"/></svg>',
+      light: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.7-1.5 1.8-1.5 2.5h-4c0-.7-.7-1.8-1.5-2.5z"/></svg>',
+      helmet: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0v3H4v-3zm8-8v5m-8 6h16"/></svg>',
+      plate: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 12h11"/></svg>',
+      key: '<svg class="svg-ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-4 0v3m3-3v2.5"/></svg>'
+    };
     const STORIES = [
-      { l: "সব", c: "সব", i: "🔥" },
-      { l: "গাড়ির ডিজাইন", c: "গাড়ির ডিজাইন", i: "🚗" },
-      { l: "স্টিকার", c: "স্টিকার", i: "✂️" },
-      { l: "হেডলাইট/লাইট", c: "হেডলাইট ও লাইট", i: "💡" },
-      { l: "হেলমেট", c: "হেলমেট", i: "🪖" },
-      { l: "নম্বর প্লেট", c: "নম্বর প্লেট", i: "🔢" },
-      { l: "চাবি ও প্রিন্ট", c: "চাবি ও প্রিন্ট", i: "🔑" }
+      { l: "সব", c: "সব", ico: ICONS.grid },
+      { l: "গাড়ির ডিজাইন", c: "গাড়ির ডিজাইন", ico: ICONS.car },
+      { l: "স্টিকার", c: "স্টিকার", ico: ICONS.scissors },
+      { l: "হেডলাইট/লাইট", c: "হেডলাইট ও লাইট", ico: ICONS.light },
+      { l: "হেলমেট", c: "হেলমেট", ico: ICONS.helmet },
+      { l: "নম্বর প্লেট", c: "নম্বর প্লেট", ico: ICONS.plate },
+      { l: "চাবি ও প্রিন্ট", c: "চাবি ও প্রিন্ট", ico: ICONS.key }
     ];
-    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%23facc15' font-size='22' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'%3ERSG%3C/text%3E%3C/svg%3E";
+    const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='480' height='280'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#7f1d1d'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='24' y='24' width='140' height='34' rx='10' fill='#f59e0b'/><text x='94' y='47' fill='#0f172a' font-size='16' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='240' y='155' fill='#ffffff' font-size='26' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
+    const FALLBACK_IMG = makeThumb("RSG", "রকি স্টিকার ঘর");
 
     const STARTER_PRODUCTS = [
-      { id: "rsg-car-1", name: "কাস্টম গাড়ির ডিজাইন ও বনেট র‍্যাপ", cat: "গাড়ির ডিজাইন", ribbon: "নতুন ডিজাইন", photo: FALLBACK_IMG, inStock: true },
-      { id: "rsg-light-1", name: "বাইক হেডলাইট ডিজাইন ও ফগ লাইট", cat: "হেডলাইট ও লাইট", ribbon: "লাইট মডিফাই", photo: FALLBACK_IMG, inStock: true },
-      { id: "rsg-decal-1", name: "বাইক স্টিকার ও ভিনাইল গ্রাফিক্স", cat: "স্টিকার", ribbon: "কাস্টম ফিট", photo: FALLBACK_IMG, inStock: true },
-      { id: "rsg-helmet-1", name: "স্পোর্টস হেলমেট ও স্মোক ভাইজার", cat: "হেলমেট", ribbon: "স্টকে আছে", photo: FALLBACK_IMG, inStock: true }
+      { id: "rsg-car-1", name: "কাস্টম গাড়ির ডিজাইন ও বনেট র‍্যাপ", cat: "গাড়ির ডিজাইন", ribbon: "নতুন ডিজাইন", photo: makeThumb("ডিজাইন", "গাড়ির র‍্যাপ"), inStock: true },
+      { id: "rsg-light-1", name: "বাইক হেডলাইট ডিজাইন ও ফগ লাইট", cat: "হেডলাইট ও লাইট", ribbon: "লাইট মডিফাই", photo: makeThumb("লাইট", "হেডলাইট ফিট"), inStock: true },
+      { id: "rsg-decal-1", name: "বাইক স্টিকার ও ভিনাইল গ্রাফিক্স", cat: "স্টিকার", ribbon: "কাস্টম ফিট", photo: makeThumb("স্টিকার", "ভিনাইল কিট"), inStock: true },
+      { id: "rsg-helmet-1", name: "স্পোর্টস হেলমেট ও স্মোক ভাইজার", cat: "হেলমেট", ribbon: "পাওয়া যাবে", photo: makeThumb("হেলমেট", "ভাইজার সেট"), inStock: true }
     ];
     const STARTER_LOOKS = [
-      { title: "গাড়ির সাইড ও বনেট ডিজাইন", sub: "গাড়ির ডিজাইন", photo: FALLBACK_IMG },
-      { title: "প্রজেক্টর হেডলাইট ফিট", sub: "হেডলাইট ও লাইট", photo: FALLBACK_IMG },
-      { title: "বাইক ডিক্যাল স্টিকার", sub: "স্টিকার", photo: FALLBACK_IMG }
+      { title: "গাড়ির সাইড ও বনেট ডিজাইন", sub: "গাড়ির ডিজাইন", photo: makeThumb("গাড়ি", "সাইড গ্রাফিক্স") },
+      { title: "প্রজেক্টর হেডলাইট ফিট", sub: "হেডলাইট ও লাইট", photo: makeThumb("লাইট", "প্রজেক্টর") },
+      { title: "বাইক ডিক্যাল স্টিকার", sub: "স্টিকার", photo: makeThumb("স্টিকার", "ডিক্যাল ফিট") }
     ];
     const STARTER_360 = [
-      { label: "রকি স্টিকার ঘর — ফ্রন্ট ভিউ", photo: FALLBACK_IMG },
-      { label: "ফিটিং ও কাটিং জোন", photo: FALLBACK_IMG }
+      { label: "রকি স্টিকার ঘর — সামনের ভিউ", photo: makeThumb("৩৬০°", "দোকানের ফ্রন্ট") },
+      { label: "ফিটিং ও কাটিং জোন", photo: makeThumb("৩৬০°", "কাটিং জোন") }
     ];
 
     let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {};
@@ -393,7 +431,6 @@
       interests[c] = (Number(interests[c]) || 0) + 1;
       localStorage.setItem("rsg_interest", JSON.stringify(interests));
     }
-
     function topInterestCat() {
       const entries = Object.entries(interests).sort((a, b) => b[1] - a[1]);
       return entries[0]?.[0] || "";
@@ -405,13 +442,13 @@
       bagBadge.classList.toggle("show", qty > 0);
       wishBadge.textContent = String(saved.length);
       wishBadge.classList.toggle("show", saved.length > 0);
-      stickyBagText.textContent = `${qty}টি আইটেম ব্যাগে • ৭২h পিকআপ`;
+      stickyBagText.textContent = `${qty}টি আইটেম ব্যাগে`;
       stickyBag.classList.toggle("show", qty > 0 && homeView.style.display !== "none");
     }
 
     function renderProfileSummary() {
-      const parts = [profile.name, profile.phone, profile.address, profile.pin ? "PIN " + profile.pin : "", profile.bike].filter(Boolean);
-      profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি — নিচে আপনার নিজের নাম ও তথ্য লিখুন।";
+      const parts = [profile.name, profile.phone, profile.address, profile.pin ? "পিন " + profile.pin : "", profile.bike].filter(Boolean);
+      profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি — নিচে আপনার নিজের নাম লিখুন।";
     }
 
     function goTab(tab) {
@@ -435,7 +472,7 @@
 
     function renderRecentSearches() {
       if (!recentSearches.length) { recentBar.classList.remove("show"); return; }
-      recentBar.innerHTML = recentSearches.map(term => `<button class="recent-chip" data-recent="${escAttr(term)}">🔎 ${escapeHtml(term)}</button>`).join("");
+      recentBar.innerHTML = recentSearches.map(term => `<button class="recent-chip" data-recent="${escAttr(term)}">${escapeHtml(term)}</button>`).join("");
       recentBar.classList.add("show");
     }
 
@@ -448,7 +485,7 @@
     }
 
     function renderStories() {
-      storyStrip.innerHTML = STORIES.map(s => `<div class="story ${activeCat === s.c ? "active" : ""}" data-cat="${escAttr(s.c)}"><div class="story-ring"><div class="story-inner">${s.i}</div></div><span>${escapeHtml(s.l)}</span></div>`).join("");
+      storyStrip.innerHTML = STORIES.map(s => `<div class="story ${activeCat === s.c ? "active" : ""}" data-cat="${escAttr(s.c)}"><div class="story-ring"><div class="story-inner">${s.ico}</div></div><span>${escapeHtml(s.l)}</span></div>`).join("");
     }
 
     function renderPosters() {
@@ -461,7 +498,7 @@
       const ordered = fav ? [...use].sort((a, b) => (b.targetCategory === fav ? 1 : 0) - (a.targetCategory === fav ? 1 : 0)) : use;
       posterRail.innerHTML = ordered.map((b, i) => {
         const bg = b.photo ? `background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.78)),url('${escAttr(b.photo)}')` : "";
-        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(b.targetCategory || "সব")}"><span class="hero-tag">${escapeHtml(b.tag || "RSG")}</span><div><div style="font-size:1.3rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.94rem;opacity:.95;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">এখনই দেখুন</button></div>`;
+        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(b.targetCategory || "সব")}"><span class="hero-tag">${escapeHtml(b.tag || "নতুন")}</span><div><div style="font-size:1.3rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.94rem;opacity:.95;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
       }).join("");
     }
 
@@ -470,7 +507,7 @@
     function renderProducts() {
       const qVal = q.value.trim().toLowerCase();
       const fav = topInterestCat();
-      stockHeading.textContent = fav && activeCat === "সব" && !qVal ? `আপনার পছন্দের (${fav}) ও লাইভ স্টক` : "জনপ্রিয় স্টক";
+      stockHeading.textContent = fav && activeCat === "সব" && !qVal ? `আপনার পছন্দের (${fav}) ও চালু স্টক` : "জনপ্রিয় স্টক";
       const source = [...getProductsSource()].sort((a, b) => (Number(interests[(b.cat || "").trim()] || 0)) - (Number(interests[(a.cat || "").trim()] || 0)));
       const list = source.filter(p => p && p.inStock !== false).filter(p => {
         const cOk = activeCat === "সব" || (p.cat || "").trim() === activeCat;
@@ -486,9 +523,9 @@
       grid.innerHTML = list.map((p, idx) => {
         const isSaved = saved.includes(String(p.id));
         const photo = p.photo || FALLBACK_IMG;
-        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-zoom-prod="${idx}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}">${isSaved ? "♥" : "♡"}</button></div><div class="card-body"><div class="card-title" data-sheet-idx="${idx}">${escapeHtml(p.name || "RSG আইটেম")}</div><div class="meta-row"><span class="pill-ok">স্টকে আছে</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div><div class="card-actions"><button class="btn-sm btn-bag" data-bag-idx="${idx}">+ ব্যাগ</button><button class="btn-sm btn-buy" data-sheet-idx="${idx}">ফিট দেখুন</button></div></div></div>`;
+        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-zoom-prod="${idx}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}" aria-label="সেভ করুন"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button></div><div class="card-body"><div class="card-title" data-sheet-idx="${idx}">${escapeHtml(p.name || "আইটেম")}</div><div class="meta-row"><span class="pill-ok">পাওয়া যাবে</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div><div class="card-actions"><button class="btn-sm btn-bag" data-bag-idx="${idx}">+ ব্যাগ</button><button class="btn-sm btn-buy" data-sheet-idx="${idx}">বিস্তারিত</button></div></div></div>`;
       }).join("");
-      grid.dataset.rendered = JSON.stringify(list.map(p => ({ id: p.id, name: p.name || "RSG আইটেম", cat: p.cat || "", photo: p.photoHd || p.photo || FALLBACK_IMG })));
+      grid.dataset.rendered = JSON.stringify(list.map(p => ({ id: p.id, name: p.name || "আইটেম", cat: p.cat || "", photo: p.photoHd || p.photo || FALLBACK_IMG })));
       grid.querySelectorAll("img").forEach(setFallbackImg);
     }
 
@@ -502,7 +539,7 @@
 
     function render360() {
       const list = gallery360.length ? gallery360 : STARTER_360;
-      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:255px;height:185px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(g.photo || FALLBACK_IMG)}')" data-zoom-360="${idx}"><span>৩৬০°</span><div style="font-weight:900;font-size:1.05rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
+      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:255px;height:185px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(g.photo || FALLBACK_IMG)}')" data-zoom-360="${idx}"><span>৩৬০° ভিউ</span><div style="font-weight:900;font-size:1.05rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
       g360Home.innerHTML = h; g360Full.innerHTML = h;
     }
 
@@ -510,8 +547,8 @@
       const src = getProductsSource();
       const sItems = src.filter(p => saved.includes(String(p.id)));
       wishlistBox.innerHTML = sItems.length
-        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.86rem;color:var(--muted);font-weight:800;">${escapeHtml(p.cat || "RSG")}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
-        : "কোনো ডিজাইন বা আইটেম সেভ করা হয়নি। কার্ডের ♥ চাপলে এখানে জমা থাকবে।";
+        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.86rem;color:var(--muted);font-weight:800;">${escapeHtml(p.cat || "রকি স্টিকার ঘর")}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
+        : "কোনো ডিজাইন বা আইটেম সেভ করা হয়নি। কার্ডের হার্ট আইকনে চাপলে এখানে জমা থাকবে।";
     }
 
     function addBag(item, fit = "স্ট্যান্ডার্ড ফিট") {
@@ -570,7 +607,7 @@
       });
       ordersBox.innerHTML = active.length ? active.map(o => {
         const cancel = o.status === "cancelled";
-        return `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.9rem;color:var(--muted);font-weight:800;">${escapeHtml(o.token)} • ${escapeHtml(o.time)}</div><div class="stepper"><span class="step">বুকড</span><span class="step ${cancel ? "cancel" : ""}">${cancel ? "বাতিল" : "৭২h পিকআপ"}</span></div></div><div style="display:flex;gap:6px;"><button class="qty-btn" style="padding:0 12px;" data-copy-token="${escAttr(o.token)}">কপি</button>${cancel ? "" : `<button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-cancel="${escAttr(o.token)}">বাতিল</button>`}</div></div>`;
+        return `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.9rem;color:var(--muted);font-weight:800;">${escapeHtml(o.token)} • ${escapeHtml(o.time)}</div><div class="stepper"><span class="step">বুকড</span><span class="step ${cancel ? "cancel" : ""}">${cancel ? "বাতিল" : "৭২ ঘণ্টা পিকআপ"}</span></div></div><div style="display:flex;gap:6px;"><button class="qty-btn" style="padding:0 12px;" data-copy-token="${escAttr(o.token)}">কপি</button>${cancel ? "" : `<button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-cancel="${escAttr(o.token)}">বাতিল</button>`}</div></div>`;
       }).join("") : "এই ফিল্টারে কোনো অর্ডার নেই।";
     }
 
@@ -579,13 +616,13 @@
       boostInterest(item.cat);
       document.querySelectorAll("#fitChips .choice-chip").forEach((c, i) => c.classList.toggle("active", i === 0));
       sheetImg.src = item.photo || FALLBACK_IMG; setFallbackImg(sheetImg);
-      sheetTitle.textContent = item.name; sheetMeta.textContent = `${item.cat || "RSG"} • স্টকে আছে • ৭২h পিকআপ`;
+      sheetTitle.textContent = item.name; sheetMeta.textContent = `${item.cat || "রকি স্টিকার ঘর"} • পাওয়া যাবে • ৭২ ঘণ্টা পিকআপ`;
       sheetBackdrop.classList.add("open"); sheet.classList.add("open");
     }
     function closeSheet() { sheetBackdrop.classList.remove("open"); sheet.classList.remove("open"); }
 
     async function syncPublicCatalog(manual = false) {
-      if (manual) syncStatus.textContent = "রিফ্রেশ...";
+      if (manual) syncStatus.textContent = "রিফ্রেশ হচ্ছে...";
       try {
         const res = await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -596,7 +633,7 @@
         lookbook = JSON.parse(f.lookbookJson?.stringValue || "[]");
         vipOffers = JSON.parse(f.vipOffersJson?.stringValue || "{}");
         localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, gallery360, promoBanners, lookbook, vipOffers }));
-        syncStatus.textContent = "লাইভ";
+        syncStatus.textContent = "স্টক আপডেট";
       } catch (_) {
         const cached = JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null");
         if (cached) ({ liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {} } = cached);
@@ -619,7 +656,7 @@
     clearBtn.onclick = () => { q.value = ""; renderProducts(); };
     q.oninput = renderProducts;
     q.onkeydown = e => { if (e.key === "Enter") saveRecentSearch(q.value); };
-    fontBtn.onclick = () => { document.documentElement.classList.toggle("ultra-font"); showToast("ফন্ট সাইজ বদলেছে"); };
+    fontBtn.onclick = () => { document.documentElement.classList.toggle("ultra-font"); showToast("লেখার সাইজ বদলেছে"); };
     sheetBackdrop.onclick = closeSheet;
     sheetCloseBtn.onclick = closeSheet;
     sheetBagBtn.onclick = () => { if (activeSheetItem) { addBag(activeSheetItem, selectedFit); closeSheet(); } };
@@ -645,7 +682,7 @@
       const token = "REQ-" + String(Date.now()).slice(-6);
       orders.unshift({ token, name: "কাস্টম: " + note.slice(0, 40), time: new Date().toLocaleTimeString("bn-IN"), status: "pending_pickup" });
       localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      reqNote.value = ""; reqMsg.textContent = `টোকেন: ${token}`; renderOrders(); showToast("রিকোয়েস্ট সেভ হয়েছে");
+      reqNote.value = ""; reqMsg.textContent = `টোকেন: ${token}`; renderOrders(); showToast("অনুরোধ সেভ হয়েছে");
     };
 
     document.addEventListener("click", e => {
@@ -657,7 +694,7 @@
       if (recent) { q.value = recent.dataset.recent; saveRecentSearch(q.value); renderProducts(); return; }
       const tab = e.target.closest("[data-tab]"); if (tab) { toggleDrawer(false); goTab(tab.dataset.tab); return; }
       const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false); activeCat = cat.dataset.cat; boostInterest(activeCat); goTab("home"); renderStories(); renderPosters(); renderProducts(); return; }
-      const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderProducts(); renderWishlist(); renderBadges(); showToast("পছন্দের তালিকা আপডেট হয়েছে"); return; }
+      const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderProducts(); renderWishlist(); renderBadges(); showToast("সেভড তালিকা আপডেট হয়েছে"); return; }
       const bagBtn = e.target.closest("[data-bag-idx]"); if (bagBtn) { const list = JSON.parse(grid.dataset.rendered || "[]"); addBag(list[Number(bagBtn.dataset.bagIdx)]); return; }
       const sh = e.target.closest("[data-sheet-idx]"); if (sh) { const list = JSON.parse(grid.dataset.rendered || "[]"); if (list[Number(sh.dataset.sheetIdx)]) openSheet(list[Number(sh.dataset.sheetIdx)]); return; }
       const zp = e.target.closest("[data-zoom-prod]"); if (zp) { const list = JSON.parse(grid.dataset.rendered || "[]"); const it = list[Number(zp.dataset.zoomProd)]; if (it) openZoom(it.photo, it.name); return; }
