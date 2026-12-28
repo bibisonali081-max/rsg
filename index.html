@@ -25,7 +25,7 @@
     html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; -ms-touch-action: pan-y; }
     html.ultra-font { --fs-base: 24px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 122px; line-height: 1.5; touch-action: pan-y; }
+    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 126px; line-height: 1.5; touch-action: pan-y; }
     button, input, textarea, select { font-size: 16px; }
     .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico.fill { fill: currentColor; stroke: none; }
@@ -33,7 +33,7 @@
     /* Splash */
     .splash { position: fixed; inset: 0; z-index: 240; background: linear-gradient(160deg, var(--primary-2), var(--primary)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: opacity .3s ease, visibility .3s ease; }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-badge { width: 90px; height: 90px; border-radius: 24px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2rem; font-weight: 900; }
+    .splash-badge { width: 92px; height: 92px; border-radius: 24px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2rem; font-weight: 900; }
 
     /* App Bar */
     .appbar { position: sticky; top: 0; z-index: 40; background: var(--primary); color: #fff; padding: 10px 12px; box-shadow: var(--shadow); }
@@ -43,9 +43,10 @@
     .app-title { font-size: 1.24rem; font-weight: 900; line-height: 1.15; white-space: nowrap; }
     .app-sub { font-size: 0.88rem; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
     .status-chip { font-size: 0.86rem; font-weight: 900; padding: 8px 13px; border-radius: 999px; background: rgba(15,23,42,.38); border: 1px solid rgba(255,255,255,.28); white-space: nowrap; cursor: pointer; color: #fff; }
-    .search-pill { margin-top: 9px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 6px; }
-    .search-pill input { flex: 1; border: none; outline: none; min-height: 44px; color: var(--ink); font-weight: 700; background: transparent; font-size: 1.02rem; }
-    .search-pill button { border: none; background: var(--teal); color: #fff; font-weight: 900; padding: 9px 15px; border-radius: 10px; font-size: 0.96rem; cursor: pointer; min-height: 42px; }
+    .search-pill { margin-top: 9px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 10px; display: flex; align-items: center; gap: 6px; }
+    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 44px; color: var(--ink); font-weight: 700; background: transparent; font-size: 1.02rem; }
+    .search-pill .btn-search { border: none; background: var(--teal); color: #fff; font-weight: 900; padding: 9px 13px; border-radius: 10px; font-size: 0.94rem; cursor: pointer; min-height: 42px; white-space: nowrap; }
+    .search-pill .btn-clear { border: none; background: #e2e8f0; color: #0f172a; font-weight: 900; padding: 9px 11px; border-radius: 10px; font-size: 0.9rem; cursor: pointer; min-height: 42px; white-space: nowrap; }
 
     /* Recent Searches & Top Category Tabs */
     .recent-bar { display: none; gap: 7px; overflow-x: auto; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
@@ -108,6 +109,7 @@
     .row:last-child { border-bottom: none; }
     .row strong { font-size: 1.12rem; line-height: 1.35; }
     .field { width: 100%; min-height: 54px; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 12px; margin-top: 8px; font-weight: 700; background: #fff; font-size: 1.04rem; }
+    .json-area { width: 100%; min-height: 140px; padding: 12px; border: 1.5px solid #94a3b8; border-radius: 12px; margin-top: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #0f172a; color: #e2e8f0; }
     .stepper { display: flex; gap: 6px; margin-top: 7px; font-size: 0.88rem; font-weight: 900; flex-wrap: wrap; }
     .step { padding: 4px 11px; border-radius: 999px; background: #dcfce7; color: var(--ok); }
     .step.cancel { background: #fee2e2; color: #991b1b; }
@@ -135,7 +137,7 @@
     .choice-chip.active { border-color: var(--primary); background: #fef2f2; color: var(--primary); }
     .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1.5px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 10; }
 
-    /* Sticky Bag + Dock Bar (height kept compact, inner icons & text big) */
+    /* Sticky Bag + Dock Bar (height compact, inner icons & text big) */
     .sticky-bag { position: fixed; left: 10px; right: 10px; bottom: 84px; z-index: 55; background: #0f172a; color: #fff; border-radius: 14px; padding: 10px 12px; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
     .sticky-bag.show { display: flex; }
     .sticky-bag button { background: var(--amber); color: #0f172a; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 900; cursor: pointer; min-height: 40px; }
@@ -169,14 +171,15 @@
     <button class="d-item active" data-tab="home">হোম ও স্টক</button>
     <button class="d-item" data-tab="looks">ডিজাইন গ্যালারি</button>
     <button class="d-item" data-tab="wishlist">সেভড ডিজাইন</button>
-    <button class="d-item" data-cat="গাড়ির ডিজাইন">গাড়ির ডিজাইন</button>
-    <button class="d-item" data-cat="স্টিকার">স্টিকার ও ডিক্যাল</button>
-    <button class="d-item" data-cat="হেডলাইট ও লাইট">হেডলাইট ও লাইট মডিফাই</button>
-    <button class="d-item" data-cat="হেলমেট">হেলমেট ও ভাইজার</button>
-    <button class="d-item" data-cat="নম্বর প্লেট">নম্বর প্লেট</button>
-    <button class="d-item" data-cat="চাবি ও প্রিন্ট">চাবি ও প্রিন্ট</button>
+    <button class="d-item" data-cat="গাড়ির ডিজাইন">গাড়ির ডিজাইন ও র‍্যাপ</button>
+    <button class="d-item" data-cat="স্টিকার">বাইক স্টিকার ও ব্যাক স্কিন</button>
+    <button class="d-item" data-cat="হেডলাইট ও লাইট">LED হেডলাইট ও ফগ লাইট</button>
+    <button class="d-item" data-cat="হেলমেট">হেলমেট ও সিট কভার</button>
+    <button class="d-item" data-cat="নম্বর প্লেট">পাঞ্চিং নম্বর প্লেট</button>
+    <button class="d-item" data-cat="চাবি ও প্রিন্ট">বাইকের চাবি, মগ, গেঞ্জি ও জেরক্স</button>
     <button class="d-item" data-tab="shop360">দোকান ৩৬০°</button>
     <button class="d-item" data-tab="orders">অর্ডার ও কাস্টম</button>
+    <button class="d-item" data-tab="control">বিলিং কন্ট্রোল ও ডক</button>
     <button class="d-item" data-tab="profile">প্রোফাইল ও সেটিংস</button>
   </aside>
 
@@ -194,8 +197,12 @@
       <button class="status-chip" id="syncStatus" title="রিফ্রেশ করুন">স্টক আপডেট</button>
     </div>
     <div class="search-pill">
-      <input id="q" type="search" placeholder="গাড়ির ডিজাইন, স্টিকার, হেডলাইট, চাবি খুঁজুন..." autocomplete="off" />
-      <button id="clearBtn">সাফ</button>
+      <svg class="svg-ico" style="color:var(--muted);width:22px;height:22px;flex:0 0 auto;" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="q" type="search" placeholder="গাড়ির ডিজাইন, স্টিকার, চাবি, নম্বর প্লেট খুঁজুন..." autocomplete="off" />
+      <button class="btn-search" id="searchBtn" type="button">খুঁজুন</button>
+      <button class="btn-clear" id="clearBtn" type="button">সাফ</button>
     </div>
   </header>
 
@@ -241,6 +248,7 @@
       <button class="choice-chip" data-design-cat="স্টিকার">স্টিকার</button>
       <button class="choice-chip" data-design-cat="হেডলাইট ও লাইট">হেডলাইট ও লাইট</button>
       <button class="choice-chip" data-design-cat="হেলমেট">হেলমেট</button>
+      <button class="choice-chip" data-design-cat="চাবি ও প্রিন্ট">চাবি ও প্রিন্ট</button>
     </div>
     <div class="prod-grid" id="looksFull" style="margin-top:10px;"></div>
   </section>
@@ -265,7 +273,7 @@
     <div id="checkoutForm" style="display:none;margin-top:12px;">
       <input class="field" id="chkName" placeholder="আপনার নাম লিখুন" />
       <input class="field" id="chkPhone" placeholder="মোবাইল নম্বর" />
-      <textarea class="field" id="chkNote" rows="2" placeholder="গাড়ি/বাইকের মডেল বা ফিটিং নোট"></textarea>
+      <textarea class="field" id="chkNote" rows="2" placeholder="গাড়ি/বাইকের মডেল, চাবির স্টাইল (চাকু/বন্দুক/ত্রিশূল/ওম) বা ফিটিং নোট"></textarea>
       <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:0.98rem;font-weight:800;">
         দোকানে পিকআপের সময় (৭২ ঘণ্টা) সরাসরি হিসাব ও পরিশোধ হবে।
       </div>
@@ -287,9 +295,32 @@
     <h3 style="margin-top:20px;">কাস্টম ডিজাইন অনুরোধ</h3>
     <input class="field" id="reqName" placeholder="আপনার নাম লিখুন" />
     <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
-    <textarea class="field" id="reqNote" rows="2" placeholder="কী ডিজাইন বা কাজ করাতে চান?"></textarea>
+    <textarea class="field" id="reqNote" rows="2" placeholder="কী ডিজাইন, চাবির স্টাইল, মগ/গেঞ্জি প্রিন্ট বা কাজ করাতে চান?"></textarea>
     <button class="btn-sm btn-teal" style="width:100%;min-height:52px;margin-top:10px;" id="reqSubmitBtn">অনুরোধ পাঠান</button>
     <div id="reqMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
+  </section>
+
+  <!-- Billing Software Live Control & Dock Panel -->
+  <section class="panel" id="controlView">
+    <h3>বিলিং সফটওয়্যার লাইভ কন্ট্রোল</h3>
+    <p style="color:var(--muted);font-weight:800;margin:6px 0 10px;">
+      এখান থেকে বা আপনার বিলিং সফটওয়্যারের ডক/ট্যাব থেকে ছবি, রিবন, স্টক ও ব্যানার আপলোড করলে সরাসরি Firestore-এ লাইভ আপডেট হবে।
+    </p>
+    <div class="profile-quick-actions">
+      <button class="profile-quick-btn" id="loadSampleJsonBtn">নমুনা JSON লোড</button>
+      <button class="profile-quick-btn" id="pushCatalogBtn" style="background:var(--primary);color:#fff;border-color:var(--primary);">লাইভ পুশ করুন</button>
+    </div>
+    <label style="font-weight:900;display:block;margin-top:10px;">itemsJson (ছবি, রিবন, ক্যাটাগরি ও ফিটিং)</label>
+    <textarea class="json-area" id="adminItemsJson"></textarea>
+    <label style="font-weight:900;display:block;margin-top:10px;">promoBannersJson (হোম ব্যানার)</label>
+    <textarea class="json-area" id="adminBannersJson" style="min-height:90px;"></textarea>
+    <label style="font-weight:900;display:block;margin-top:10px;">lookbookJson & shopGallery360Json</label>
+    <textarea class="json-area" id="adminLooksJson" style="min-height:90px;"></textarea>
+    <div id="adminPushMsg" style="margin-top:8px;font-weight:900;color:var(--ok);"></div>
+    <div class="row" style="margin-top:12px;">
+      <span>কাস্টমার ভিউ প্রিভিউ</span>
+      <button class="btn-sm btn-teal" data-tab="home">হোম স্ক্রিন খুলুন</button>
+    </div>
   </section>
 
   <section class="panel" id="profileView">
@@ -303,11 +334,12 @@
     <input class="field" id="custPhone" placeholder="মোবাইল নম্বর" />
     <input class="field" id="custAddress" placeholder="গ্রাম / এলাকা / ঠিকানা" />
     <input class="field" id="custPin" placeholder="পিন কোড" />
-    <input class="field" id="custBike" placeholder="গাড়ির নম্বর (ঐচ্ছিক)" />
+    <input class="field" id="custBike" placeholder="গাড়ির নম্বর বা মডেল (ঐচ্ছিক)" />
     <input class="field" id="custOfferCode" placeholder="অফার কোড (থাকলে দিন)" />
     <button class="btn-sm btn-buy" style="width:100%;min-height:54px;margin-top:12px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
     <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
     <div class="row" style="margin-top:14px;"><span>বড় লেখা (24px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
+    <div class="row"><span>বিলিং কন্ট্রোল প্যানেল</span><button class="btn-sm btn-bag" data-tab="control">খুলুন</button></div>
     <div class="row"><span>দোকান</span><strong>রকি স্টিকার ঘর</strong></div>
     <div class="row"><span>ঠিকানা</span><span>শক্তিপুর হাই স্কুল মোড়</span></div>
     <div class="row"><span>কন্ট্রোল সোর্স</span><span>বিলিং সফটওয়্যার সিঙ্ক</span></div>
@@ -395,19 +427,21 @@
     const FALLBACK_IMG = makeThumb("RSG", "রকি স্টিকার ঘর");
 
     const STARTER_PRODUCTS = [
-      { id: "rsg-car-1", name: "কাস্টম গাড়ির ডিজাইন ও বনেট র‍্যাপ", cat: "গাড়ির ডিজাইন", ribbon: "নতুন ডিজাইন", desc: "গাড়ি ও বাইকের জন্য প্রিমিয়াম ভিনাইল ডিজাইন। দোকানে ফিট করানোর সুবিধা আছে।", photos: [makeThumb("ডিজাইন", "গাড়ির র‍্যাপ"), makeThumb("সাইড ভিউ", "ডোর গ্রাফিক্স")], fitOptions: ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং", "কাস্টম কাট"], inStock: true },
-      { id: "rsg-light-1", name: "বাইক হেডলাইট ডিজাইন ও ফগ লাইট", cat: "হেডলাইট ও লাইট", ribbon: "লাইট মডিফাই", desc: "হাই-বিম LED ও ফগ লাইট সেটআপ, কাস্টম ওয়্যারিংসহ।", photos: [makeThumb("লাইট", "হেডলাইট ফিট"), makeThumb("ফগ", "ডুয়াল বিম")], fitOptions: ["দোকানে ফিটিং", "স্ট্যান্ডার্ড ফিট"], inStock: true },
-      { id: "rsg-decal-1", name: "বাইক স্টিকার ও ভিনাইল গ্রাফিক্স", cat: "স্টিকার", ribbon: "কাস্টম ফিট", desc: "ট্যাঙ্ক, ফেন্ডার ও সাইড প্যানেলের কাটিং স্টিকার।", photos: [makeThumb("স্টিকার", "ভিনাইল কিট")], fitOptions: ["স্ট্যান্ডার্ড ফিট", "কাস্টম কাট"], inStock: true },
-      { id: "rsg-helmet-1", name: "স্পোর্টস হেলমেট ও স্মোক ভাইজার", cat: "হেলমেট", ribbon: "পাওয়া যাবে", desc: "টেকসই হেলমেট ও বদলযোগ্য ভাইজার।", photos: [makeThumb("হেলমেট", "ভাইজার সেট")], fitOptions: ["স্ট্যান্ডার্ড ফিট"], inStock: true }
+      { id: "rsg-car-1", name: "কাস্টম গাড়ির ডিজাইন ও বনেট র‍্যাপ", cat: "গাড়ির ডিজাইন", ribbon: "নতুন ডিজাইন", desc: "গাড়ি ও বাইকের জন্য প্রিমিয়াম ভিনাইল ডিজাইন। শক্তিপুর হাই স্কুল মোড়ে ফিট করানোর সুবিধা।", photos: [makeThumb("ডিজাইন", "গাড়ির র‍্যাপ")], fitOptions: ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং", "কাস্টম কাট"], inStock: true },
+      { id: "rsg-light-1", name: "বাইক হেডলাইট ও LED ফগ লাইট", cat: "হেডলাইট ও লাইট", ribbon: "লাইট মডিফাই", desc: "হাই-বিম LED ও ফগ লাইট সেটআপ, কাস্টম ওয়্যারিংসহ।", photos: [makeThumb("লাইট", "হেডলাইট ফিট")], fitOptions: ["দোকানে ফিটিং", "স্ট্যান্ডার্ড ফিট"], inStock: true },
+      { id: "rsg-decal-1", name: "বাইক স্টিকার ও মোবাইল ব্যাক স্কিন", cat: "স্টিকার", ribbon: "কাস্টম ফিট", desc: "ট্যাঙ্ক, ফেন্ডার ও মোবাইলের ব্যাক কভার স্কিন কাটিং।", photos: [makeThumb("স্টিকার", "ভিনাইল কিট")], fitOptions: ["স্ট্যান্ডার্ড ফিট", "কাস্টম কাট"], inStock: true },
+      { id: "rsg-plate-1", name: "পাঞ্চিং নম্বর প্লেট সেট", cat: "নম্বর প্লেট", ribbon: "স্টকে আছে", desc: "বাইক ও গাড়ির পাঞ্চিং নম্বর প্লেট বানানো ও ফিটিং।", photos: [makeThumb("প্লেট", "নম্বর প্লেট")], fitOptions: ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং"], inStock: true },
+      { id: "rsg-key-1", name: "বাইকের চাবি (চাকু/বন্দুক/খাঞ্জার/ত্রিশূল/ওম)", cat: "চাবি ও প্রিন্ট", ribbon: "কাস্টম কি", desc: "বাইকের চাবি কাটিং ও নভেল্টি ডিজাইন।", photos: [makeThumb("চাবি", "বাইকের চাবি")], fitOptions: ["চাকু স্টাইল", "বন্দুক স্টাইল", "খাঞ্জার", "ত্রিশূল", "ওম"], inStock: true },
+      { id: "rsg-print-1", name: "মগ, গেঞ্জি, পাসপোর্ট ফটো ও জেরক্স", cat: "চাবি ও প্রিন্ট", ribbon: "প্রিন্ট জোন", desc: "সাবলিমেশন মগ ও টি-শার্ট প্রিন্ট, পাসপোর্ট সাইজ ছবি, জেরক্স ও লেমিনেশন।", photos: [makeThumb("প্রিন্ট", "মগ ও গেঞ্জি")], fitOptions: ["মগ প্রিন্ট", "গেঞ্জি প্রিন্ট", "ফটো ও জেরক্স"], inStock: true }
     ];
     const STARTER_LOOKS = [
       { title: "গাড়ির সাইড ও বনেট ডিজাইন", sub: "গাড়ির ডিজাইন", photo: makeThumb("গাড়ি", "সাইড গ্রাফিক্স") },
       { title: "প্রজেক্টর হেডলাইট ফিট", sub: "হেডলাইট ও লাইট", photo: makeThumb("লাইট", "প্রজেক্টর") },
-      { title: "বাইক ডিক্যাল স্টিকার", sub: "স্টিকার", photo: makeThumb("স্টিকার", "ডিক্যাল ফিট") }
+      { title: "বাইক ডিক্যাল ও ব্যাক স্কিন", sub: "স্টিকার", photo: makeThumb("স্টিকার", "ডিক্যাল ফিট") }
     ];
     const STARTER_360 = [
       { label: "রকি স্টিকার ঘর — সামনের ভিউ", photo: makeThumb("৩৬০°", "দোকানের ফ্রন্ট") },
-      { label: "ফিটিং ও কাটিং জোন", photo: makeThumb("৩৬০°", "কাটিং জোন") }
+      { label: "ফিটিং, প্রিন্ট ও কাটিং জোন", photo: makeThumb("৩৬০°", "কাটিং জোন") }
     ];
 
     let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {};
@@ -496,9 +530,15 @@
       profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি — নিচে আপনার নিজের নাম লিখুন।";
     }
 
+    function syncAdminEditors() {
+      adminItemsJson.value = JSON.stringify(getProductsSource(), null, 2);
+      adminBannersJson.value = JSON.stringify(promoBanners, null, 2);
+      adminLooksJson.value = JSON.stringify({ lookbook: lookbook.length ? lookbook : STARTER_LOOKS, shopGallery360: gallery360.length ? gallery360 : STARTER_360 }, null, 2);
+    }
+
     function goTab(tab, fromPop = false) {
       currentTab = tab;
-      ["home", "looks", "wishlist", "shop360", "bag", "orders", "profile"].forEach(t => {
+      ["home", "looks", "wishlist", "shop360", "bag", "orders", "control", "profile"].forEach(t => {
         const el = document.getElementById(t + "View");
         if (!el) return;
         if (t === "home") el.style.display = tab === "home" ? "block" : "none";
@@ -512,6 +552,7 @@
       if (tab === "orders") renderOrders();
       if (tab === "looks") renderLooks();
       if (tab === "shop360") render360();
+      if (tab === "control") syncAdminEditors();
       renderBadges();
       if (!fromPop) pushHistory("tab:" + tab);
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -565,7 +606,7 @@
       const list = promoBanners.filter(b => b && b.active !== false);
       const use = list.length ? list : [
         { tag: "নতুন ডিজাইন", title: "গাড়ি ও বাইক গ্রাফিক্স", desc: "শক্তিপুর হাই স্কুল মোড়ে লাইভ ফিট", targetCategory: "গাড়ির ডিজাইন" },
-        { tag: "লাইট মডিফাই", title: "হেডলাইট ও ফগ লাইট", desc: "৭২ ঘণ্টার মধ্যে পিকআপ টোকেন", targetCategory: "হেডলাইট ও লাইট" }
+        { tag: "চাবি ও প্রিন্ট", title: "বাইকের চাবি, মগ ও গেঞ্জি", desc: "৭২ ঘণ্টার মধ্যে পিকআপ টোকেন", targetCategory: "চাবি ও প্রিন্ট" }
       ];
       const fav = topInterestCat();
       const ordered = fav ? [...use].sort((a, b) => (b.targetCategory === fav ? 1 : 0) - (a.targetCategory === fav ? 1 : 0)) : use;
@@ -584,12 +625,12 @@
       const source = [...getProductsSource()].sort((a, b) => (Number(interests[(b.cat || "").trim()] || 0)) - (Number(interests[(a.cat || "").trim()] || 0)));
       const list = source.filter(p => p && p.inStock !== false).filter(p => {
         const cOk = activeCat === "সব" || (p.cat || "").trim() === activeCat;
-        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || (p.cat || "").toLowerCase().includes(qVal);
+        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || (p.cat || "").toLowerCase().includes(qVal) || (p.desc || "").toLowerCase().includes(qVal);
         return cOk && qOk;
       });
       totalItems.textContent = `${list.length}টি আইটেম`;
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-weight:800;padding:12px;">এই বিভাগে এখন কোনো আইটেম নেই।</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-weight:800;padding:12px;">এই বিভাগে বা খোঁজে কোনো আইটেম নেই।</div>`;
         grid.dataset.rendered = "[]";
         return;
       }
@@ -709,6 +750,56 @@
       }).join("") : "এই ফিল্টারে কোনো অর্ডার নেই।";
     }
 
+    function applyCatalogPayload(payload) {
+      if (Array.isArray(payload.items)) liveProducts = payload.items;
+      if (Array.isArray(payload.promoBanners)) promoBanners = payload.promoBanners;
+      if (Array.isArray(payload.lookbook)) lookbook = payload.lookbook;
+      if (Array.isArray(payload.shopGallery360)) gallery360 = payload.shopGallery360;
+      if (payload.vipOffers && typeof payload.vipOffers === "object") vipOffers = payload.vipOffers;
+      localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, gallery360, promoBanners, lookbook, vipOffers }));
+      renderPosters(); renderLooks(); renderProducts(); render360(); renderWishlist();
+    }
+
+    async function pushCatalogToFirestore() {
+      adminPushMsg.textContent = "লাইভ আপলোড হচ্ছে...";
+      try {
+        const itemsArr = JSON.parse(adminItemsJson.value || "[]");
+        const bannersArr = JSON.parse(adminBannersJson.value || "[]");
+        const looksObj = JSON.parse(adminLooksJson.value || "{}");
+        const looksArr = Array.isArray(looksObj.lookbook) ? looksObj.lookbook : (Array.isArray(looksObj) ? looksObj : STARTER_LOOKS);
+        const g360Arr = Array.isArray(looksObj.shopGallery360) ? looksObj.shopGallery360 : (gallery360.length ? gallery360 : STARTER_360);
+
+        const fields = {
+          itemsJson: { stringValue: JSON.stringify(itemsArr) },
+          promoBannersJson: { stringValue: JSON.stringify(bannersArr) },
+          lookbookJson: { stringValue: JSON.stringify(looksArr) },
+          shopGallery360Json: { stringValue: JSON.stringify(g360Arr) },
+          vipOffersJson: { stringValue: JSON.stringify(vipOffers || {}) },
+          updatedAt: { stringValue: new Date().toISOString() }
+        };
+        const res = await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`), {
+          method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        applyCatalogPayload({ items: itemsArr, promoBanners: bannersArr, lookbook: looksArr, shopGallery360: g360Arr });
+        adminPushMsg.textContent = "লাইভ ক্যাটালগ সফলভাবে আপডেট হয়েছে!";
+        showToast("বিলিং ক্যাটালগ লাইভ হয়েছে");
+      } catch (err) {
+        adminPushMsg.textContent = "JSON বা নেটওয়ার্ক ত্রুটি: " + err.message;
+      }
+    }
+
+    // Billing Software Dock/Iframe Bridge (postMessage)
+    window.addEventListener("message", e => {
+      const data = e.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "RSG_BILLING_SYNC" && data.payload) {
+        applyCatalogPayload(data.payload);
+        syncStatus.textContent = "বিলিং লাইভ";
+        showToast("বিলিং সফটওয়্যার থেকে লাইভ আপডেট এসেছে");
+      }
+    });
+
     async function syncPublicCatalog(manual = false) {
       if (manual) syncStatus.textContent = "রিফ্রেশ হচ্ছে...";
       try {
@@ -730,14 +821,23 @@
       renderPosters(); renderLooks(); renderProducts(); render360(); renderWishlist();
     }
 
+    function runSearch() {
+      const val = q.value.trim();
+      if (currentTab !== "home") goTab("home");
+      if (val.length >= 2) saveRecentSearch(val);
+      renderProducts();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     drawerOpenBtn.onclick = () => toggleDrawer(true);
     drawerCloseBtn.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
     drawerBackdrop.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
     syncStatus.onclick = () => syncPublicCatalog(true);
     refreshBtn.onclick = () => syncPublicCatalog(true);
+    searchBtn.onclick = runSearch;
     clearBtn.onclick = () => { q.value = ""; renderProducts(); };
-    q.oninput = renderProducts;
-    q.onkeydown = e => { if (e.key === "Enter") saveRecentSearch(q.value); };
+    q.oninput = () => { if (currentTab !== "home" && q.value.trim()) goTab("home"); renderProducts(); };
+    q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); runSearch(); } };
     fontBtn.onclick = () => { document.documentElement.classList.toggle("ultra-font"); showToast("লেখার সাইজ বদলেছে"); };
     pdpCloseBtn.onclick = () => { if (pdpModal.classList.contains("open")) history.back(); else pdpModal.classList.remove("open"); };
     pdpBagBtn.onclick = () => { if (activePdpItem) { addBag(activePdpItem, selectedFit); pdpModal.classList.remove("open"); } };
@@ -751,6 +851,8 @@
       showToast("সেভড তালিকা আপডেট হয়েছে");
     };
     checkoutBtn.onclick = checkoutBag;
+    loadSampleJsonBtn.onclick = syncAdminEditors;
+    pushCatalogBtn.onclick = pushCatalogToFirestore;
     fitChips.onclick = e => { const ch = e.target.closest("[data-fit]"); if (!ch) return; selectedFit = ch.dataset.fit; document.querySelectorAll("#fitChips .choice-chip").forEach(x => x.classList.toggle("active", x === ch)); };
     designFilterChips.onclick = e => { const ch = e.target.closest("[data-design-cat]"); if (!ch) return; designCat = ch.dataset.designCat; document.querySelectorAll("#designFilterChips .choice-chip").forEach(x => x.classList.toggle("active", x === ch)); renderLooks(); };
     saveProfileBtn.onclick = () => {
@@ -780,7 +882,7 @@
       const copyBtn = e.target.closest("[data-copy-token]");
       if (copyBtn) { navigator.clipboard?.writeText(copyBtn.dataset.copyToken).catch(() => {}); showToast(`টোকেন ${copyBtn.dataset.copyToken} কপি হয়েছে`); return; }
       const recent = e.target.closest("[data-recent]");
-      if (recent) { q.value = recent.dataset.recent; saveRecentSearch(q.value); renderProducts(); return; }
+      if (recent) { q.value = recent.dataset.recent; runSearch(); return; }
       const tab = e.target.closest("[data-tab]"); if (tab) { toggleDrawer(false, true); goTab(tab.dataset.tab); return; }
       const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false, true); activeCat = cat.dataset.cat; boostInterest(activeCat); goTab("home"); renderCatTabs(); renderStories(); renderPosters(); renderProducts(); return; }
       const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderProducts(); renderWishlist(); renderBadges(); showToast("সেভড তালিকা আপডেট হয়েছে"); return; }
