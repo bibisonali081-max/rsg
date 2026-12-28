@@ -1,507 +1,578 @@
-ht: 66px; justify-content: center; touch-action: manipulation; }
-    .dock button span:first-child { font-size: 1.5rem; }
-    .dock button.active { color: var(--brand); }
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RSG App — রকি স্টিকার ঘর</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-2: #7f1d1d;
+      --teal: #0f766e;
+      --amber: #f59e0b;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --ok: #15803d;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
+    html, body { background: var(--bg); color: var(--ink); overflow-x: hidden; overscroll-behavior-x: none; }
+    body { padding-bottom: 132px; }
+    button, input, textarea, select { font-size: 16px; }
 
-    /* Modals */
-    .modal { display: none; position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.68); align-items: center; justify-content: center; padding: 14px; }
-    .modal.open { display: flex; }
-    .modal-box { width: 100%; max-width: 480px; background: #fff; border-radius: 18px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    /* Splash Screen */
+    .splash {
+      position: fixed; inset: 0; z-index: 200;
+      background: linear-gradient(160deg, var(--primary-2), var(--primary));
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-badge {
+      width: 84px; height: 84px; border-radius: 26px; background: #fff; color: var(--primary);
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900; box-shadow: 0 14px 34px rgba(0,0,0,.28);
+    }
 
-    /* Zoom Lightbox */
-    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.96); flex-direction: column; }
+    /* Native App Bar */
+    .appbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--primary); color: #fff;
+      padding: 10px 12px 12px; box-shadow: var(--shadow);
+    }
+    .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 12px; border: none;
+      background: rgba(255,255,255,.16); color: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer;
+    }
+    .app-title { font-size: 1.05rem; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+    .app-sub { font-size: 0.72rem; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+    .status-chip {
+      font-size: 0.72rem; font-weight: 900; padding: 6px 10px; border-radius: 999px;
+      background: rgba(17,24,39,.35); border: 1px solid rgba(255,255,255,.25); white-space: nowrap;
+    }
+    .search-pill {
+      margin-top: 10px; background: #fff; border-radius: 13px; padding: 4px 6px 4px 12px;
+      display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+    .search-pill input { flex: 1; border: none; outline: none; min-height: 38px; color: var(--ink); font-weight: 700; background: transparent; }
+    .search-pill button { border: none; background: var(--teal); color: #fff; font-weight: 900; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer; }
+
+    /* Story / Category Strip */
+    .story-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 12px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .story { min-width: 74px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .story-ring {
+      width: 60px; height: 60px; margin: 0 auto 5px; border-radius: 20px; padding: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--amber));
+    }
+    .story.active .story-ring { background: var(--teal); transform: scale(1.04); }
+    .story-inner {
+      width: 100%; height: 100%; border-radius: 18px; background: #fff;
+      display: grid; place-items: center; font-size: 1.45rem;
+    }
+    .story span { font-size: 0.74rem; font-weight: 900; color: var(--ink); display: block; }
+
+    /* Hero Carousel & Trust Strip */
+    .hero-rail { display: flex; gap: 12px; overflow-x: auto; padding: 12px; }
+    .hero-card {
+      min-width: 88%; height: 162px; border-radius: var(--r-lg); padding: 16px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0;
+      background: linear-gradient(135deg, #111827, var(--primary)); background-size: cover; background-position: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-card.alt { background: linear-gradient(135deg, #0f172a, var(--teal)); }
+    .hero-tag { background: var(--amber); color: #111827; font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; width: fit-content; }
+    .hero-cta { background: #fff; color: var(--ink); border: none; padding: 8px 14px; border-radius: 10px; font-weight: 900; font-size: 0.82rem; width: fit-content; cursor: pointer; }
+
+    .trust-bar {
+      margin: 0 12px 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md);
+      padding: 10px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;
+      font-size: 0.76rem; font-weight: 900; color: var(--ink);
+    }
+
+    /* Section & App Cards */
+    .section { background: var(--surface); margin-top: 10px; padding: 14px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .sec-head h3 { font-size: 1.02rem; font-weight: 900; }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 900; font-size: 0.84rem; cursor: pointer; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 780px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+    }
+    .card-img-wrap { position: relative; background: #0f172a; }
+    .card-img-wrap img { width: 100%; height: 152px; object-fit: cover; display: block; cursor: zoom-in; }
+    .wish-fab {
+      position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 999px;
+      border: none; background: rgba(255,255,255,.92); color: var(--primary); font-weight: 900; cursor: pointer;
+    }
+    .ribbon {
+      position: absolute; top: 8px; left: 8px; background: #111827; color: #fde047;
+      font-size: 0.7rem; font-weight: 900; padding: 3px 8px; border-radius: 8px;
+    }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 0.92rem; font-weight: 900; line-height: 1.25; cursor: pointer; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 800; }
+    .pill-ok { color: var(--ok); background: #dcfce7; padding: 2px 7px; border-radius: 999px; }
+    .pill-cat { color: var(--muted); background: #f3f4f6; padding: 2px 7px; border-radius: 999px; }
+    .card-actions { display: flex; gap: 6px; margin-top: auto; }
+    .btn-sm { flex: 1; min-height: 38px; border-radius: 10px; border: none; font-weight: 900; font-size: 0.8rem; cursor: pointer; }
+    .btn-bag { background: #fef2f2; color: var(--primary); border: 1px solid #fecaca; }
+    .btn-buy { background: var(--primary); color: #fff; }
+
+    /* Skeleton */
+    .skel { height: 250px; border-radius: var(--r-md); background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Panels & Stepper */
+    .panel { display: none; margin: 12px; background: #fff; border-radius: var(--r-lg); padding: 16px; border: 1px solid var(--line); }
+    .panel.open { display: block; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .row:last-child { border-bottom: none; }
+    .field { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; margin-top: 8px; font-weight: 700; }
+    .stepper { display: flex; gap: 6px; margin-top: 6px; font-size: 0.72rem; font-weight: 900; }
+    .step { padding: 3px 8px; border-radius: 999px; background: #dcfce7; color: var(--ok); }
+    .step.cancel { background: #fee2e2; color: #991b1b; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: #f9fafb; font-weight: 900; cursor: pointer; }
+
+    /* Bottom Sheet */
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.58); display: none; z-index: 90; }
+    .sheet-backdrop.open { display: block; }
+    .sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+      background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px 28px;
+      max-height: 86vh; overflow-y: auto; transform: translateY(100%); transition: transform .22s ease;
+    }
+    .sheet.open { transform: translateY(0); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .choice-chip { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .choice-chip.active { border-color: var(--primary); background: #fef2f2; color: var(--primary); }
+
+    /* Sticky Bag Bar + Bottom Nav */
+    .sticky-bag {
+      position: fixed; left: 12px; right: 12px; bottom: 74px; z-index: 55;
+      background: #111827; color: #fff; border-radius: 14px; padding: 10px 14px;
+      display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow);
+    }
+    .sticky-bag.show { display: flex; }
+    .sticky-bag button { background: var(--amber); color: #111827; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: #fff; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 10px;
+    }
+    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; justify-content: center; cursor: pointer; }
+    .bnav button span:first-child { font-size: 1.25rem; }
+    .bnav button.active { color: var(--primary); }
+    .bnav-badge { position: absolute; top: 4px; right: 18%; background: var(--primary); color: #fff; font-size: 0.65rem; padding: 1px 6px; border-radius: 999px; display: none; }
+    .bnav-badge.show { display: inline-block; }
+
+    /* Toast & Zoom */
+    .toast {
+      position: fixed; left: 50%; bottom: 138px; transform: translateX(-50%) translateY(20px);
+      background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: .22s; z-index: 150; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .zoom-modal { display: none; position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.96); flex-direction: column; }
     .zoom-modal.open { display: flex; }
-    .zoom-top { display: flex; justify-content: space-between; align-items: center; padding: 14px; color: #fff; gap: 10px; }
+    .zoom-top { display: flex; justify-content: space-between; align-items: center; padding: 14px; color: #fff; }
     .zoom-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
-    .zoom-stage img { max-width: 100%; max-height: 100%; transform-origin: center center; transition: transform .08s ease-out; user-select: none; -webkit-user-drag: none; }
+    .zoom-stage img { max-width: 100%; max-height: 100%; transform-origin: center center; }
   </style>
 </head>
 <body>
 
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer">
-    <strong style="font-size:1.2rem;color:var(--brand);">Rocky Sticker Ghar</strong>
-    <small style="color:var(--muted);font-weight:700;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</small>
-    <button class="d-item active" data-tab="home">🏠 হোম ও অফার</button>
-    <button class="d-item" data-tab="looks">✨ স্টাইল ও ফিট লুকবুক</button>
-    <button class="d-item" data-tab="shop360">🧭 দোকান চিনুন (৩৬০°)</button>
-    <button class="d-item" data-cat="হেলমেট">🪖 হেলমেট ও ভাইজার</button>
-    <button class="d-item" data-cat="স্টিকার">✂️ বাইক ডিক্যাল ও স্কিন</button>
-    <button class="d-item" data-cat="নম্বর প্লেট">🔢 নাম্বার প্লেট</button>
-    <button class="d-item" data-tab="custom">🎨 কাস্টম ডিজাইন রিকোয়েস্ট</button>
-    <button class="d-item" data-tab="orders">📦 আমার পিকআপ অর্ডার</button>
-    <button class="d-item" data-tab="settings">👤 প্রোফাইল, ঠিকানা ও সেটিংস</button>
-  </aside>
+  <div class="splash" id="splash">
+    <div class="splash-badge">RSG</div>
+    <div style="font-size:1.3rem;font-weight:900;">রকি স্টিকার ঘর</div>
+    <div style="font-size:0.86rem;opacity:.92;">শক্তিপুর হাই স্কুল মোড় • Customer App</div>
+  </div>
 
-  <header class="header">
-    <div class="top-row">
-      <div class="brand">
-        <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
-        <img id="brandLogo" src="" alt="RSG" />
-        <div class="brand-name">RSG Shop</div>
+  <header class="appbar">
+    <div class="appbar-top">
+      <div class="appbar-left">
+        <button class="icon-btn" id="drawerOpenBtn" aria-label="মেনু">☰</button>
+        <div>
+          <div class="app-title">রকি স্টিকার ঘর</div>
+          <div class="app-sub">শক্তিপুর হাই স্কুল মোড় • 72h Pickup</div>
+        </div>
       </div>
-      <div class="loc-pill" id="syncStatus">সিঙ্ক হচ্ছে...</div>
+      <div class="status-chip" id="syncStatus">সিঙ্ক...</div>
     </div>
-    <div class="search-box">
-      <input id="q" type="search" placeholder="হেলমেট, ডিক্যাল বা প্লেট খুঁজুন..." autocomplete="off" />
-      <button class="clear-btn" id="clearBtn">সাফ</button>
+    <div class="search-pill">
+      <input id="q" type="search" placeholder="হেলমেট, ডিক্যাল, LED, চাবি বা প্লেট খুঁজুন..." autocomplete="off" />
+      <button id="clearBtn">সাফ</button>
     </div>
   </header>
 
-  <div class="pills" id="pills"></div>
-
-  <div class="offer-strip">
-    <div>
-      <strong id="offerTitle">আজকের স্পেশাল অফার</strong>
-      <span id="offerSub" style="font-size:0.94rem;">কাস্টম ফিট, স্কিন ও প্রিন্ট (দোকানে পিকআপ)</span>
-    </div>
-    <div class="timer" id="pickupTimer">72h পিকআপ</div>
-  </div>
-
-  <div class="vip-box" id="vipOfferBox">
-    <strong style="color:#92400e;">🎁 আপনার বিশেষ অফার</strong>
-    <div id="vipOfferText" style="margin-top:4px;font-weight:800;"></div>
-  </div>
+  <div class="story-strip" id="storyStrip"></div>
 
   <main id="homeView">
-    <section class="section">
-      <div class="sec-head"><h3>ক্যাটাগরি</h3><span style="font-size:0.9rem;color:var(--muted);font-weight:800;">সোয়াইপ →</span></div>
-      <div class="rail" id="catTiles"></div>
-    </section>
-
-    <section class="section">
-      <div class="sec-head"><h3>দোকানের পোস্টার ও অফার</h3><span style="font-size:0.9rem;color:var(--brand);font-weight:900;">স্ক্রল →</span></div>
-      <div class="rail" id="posterRail"></div>
-    </section>
-
-    <section class="section">
-      <div class="sec-head"><h3>ফিটিং ও স্টাইল আইডিয়া</h3><button class="clear-btn" data-tab="looks">সব দেখুন</button></div>
-      <div class="rail" id="looksHome"></div>
-    </section>
+    <div class="hero-rail" id="posterRail"></div>
+    <div class="trust-bar">
+      <div>⚡ লাইভ স্টক</div>
+      <div>🎯 কাস্টম ফিট</div>
+      <div>🏷️ 72h টোকেন</div>
+    </div>
 
     <section class="section">
       <div class="sec-head">
-        <h3>স্টকে থাকা আইটেম</h3>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span id="totalItems" style="font-size:0.92rem;color:var(--muted);font-weight:800;"></span>
-          <button class="clear-btn" id="refreshBtn">রিফ্রেশ</button>
-        </div>
+        <h3>জনপ্রিয় স্টক</h3>
+        <span id="totalItems" style="font-size:0.82rem;color:var(--muted);font-weight:900;"></span>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="prod-grid" id="grid">
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      </div>
     </section>
 
     <section class="section">
-      <div class="sec-head"><h3>দোকান চিনুন (৩৬০° ভিউ)</h3><button class="clear-btn" data-tab="shop360">সব দেখুন</button></div>
-      <div class="rail" id="g360Home"></div>
+      <div class="sec-head"><h3>ফিট লুকবুক</h3><button class="link-btn" data-tab="looks">সব দেখুন</button></div>
+      <div class="hero-rail" id="looksHome"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><h3>দোকান ৩৬০°</h3><button class="link-btn" data-tab="shop360">সব দেখুন</button></div>
+      <div class="hero-rail" id="g360Home"></div>
     </section>
   </main>
 
   <section class="panel" id="looksView">
-    <h3>✨ বাইক, হেলমেট ও মোবাইল ফিট লুকবুক</h3>
-    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">ছবিতে ক্লিক বা ডাবল-ক্লিক করে জুম করুন।</p>
-    <div class="grid" id="looksFull"></div>
+    <h3>✨ ফিট ও স্টাইল লুকবুক</h3>
+    <div class="prod-grid" id="looksFull" style="margin-top:12px;"></div>
   </section>
 
   <section class="panel" id="shop360View">
-    <h3>🧭 দোকান চিনুন (রাস্তা, দিক ও ৩৬০°)</h3>
-    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">রামনগর ঘাট থেকে চাঁদপাড়ার মোড় রোড • শক্তিপুর হাই স্কুল মোড়</p>
-    <div class="grid" id="g360Full"></div>
+    <h3>🧭 দোকান চিনুন (৩৬০°)</h3>
+    <div class="prod-grid" id="g360Full" style="margin-top:12px;"></div>
   </section>
 
-  <section class="panel" id="customView">
-    <h3>🎨 কাস্টম ডিজাইন / ফিট রিকোয়েস্ট</h3>
-    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">গাড়ির মডেল, ব্যাক-কভার আইডিয়া বা চাবির ডিজাইন লিখে পাঠান (৭২ ঘণ্টায় পিকআপ)।</p>
-    <input class="field" id="reqName" placeholder="আপনার নাম" />
-    <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
-    <textarea class="field" id="reqNote" rows="3" placeholder="কী বানাতে চান?"></textarea>
-    <button class="btn btn-order" style="margin-top:12px;width:100%;" id="reqSubmitBtn">রিকোয়েস্ট পাঠান</button>
-    <div id="reqMsg" style="margin-top:10px;font-weight:800;color:var(--ok);"></div>
+  <section class="panel" id="bagView">
+    <h3>🛍️ আমার ব্যাগ ও পিকআপ চেকআউট</h3>
+    <div id="bagBox" style="margin-top:10px;">ব্যাগ খালি আছে।</div>
+    <div id="checkoutForm" style="display:none;margin-top:12px;">
+      <input class="field" id="chkName" placeholder="আপনার নাম" />
+      <input class="field" id="chkPhone" placeholder="মোবাইল নম্বর" />
+      <textarea class="field" id="chkNote" rows="2" placeholder="বাইকের মডেল / ফিটিং নোট"></textarea>
+      <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:0.84rem;font-weight:800;">
+        দোকানে পিকআপের সময় (৭২ ঘণ্টা) সরাসরি হিসাব ও পরিশোধ হবে।
+      </div>
+      <button class="btn-sm btn-buy" style="width:100%;min-height:46px;margin-top:10px;" id="checkoutBtn">পিকআপ টোকেন তৈরি করুন</button>
+    </div>
   </section>
 
   <section class="panel" id="ordersView">
-    <h3>📦 আমার পিকআপ অর্ডার (৭২ ঘণ্টা)</h3>
-    <div id="ordersBox" style="margin-top:10px;">এখনও কোনো অর্ডার নেই।</div>
-    <h3 style="margin-top:20px;">❤️ পছন্দের তালিকা</h3>
-    <div id="savedBox" style="margin-top:10px;">এখনও কোনো আইটেম সেভ করা হয়নি।</div>
+    <h3>📦 অর্ডার ট্র্যাকার (৭২ ঘণ্টা)</h3>
+    <div id="ordersBox" style="margin-top:8px;">এখনও কোনো অর্ডার নেই।</div>
+    <h3 style="margin-top:18px;">❤️ উইশলিস্ট</h3>
+    <div id="savedBox" style="margin-top:8px;">কোনো আইটেম সেভ করা হয়নি।</div>
+    <h3 style="margin-top:18px;">🎨 কাস্টম ডিজাইন রিকোয়েস্ট</h3>
+    <input class="field" id="reqName" placeholder="আপনার নাম" />
+    <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
+    <textarea class="field" id="reqNote" rows="2" placeholder="কী বানাতে চান?"></textarea>
+    <button class="btn-sm btn-buy" style="width:100%;min-height:44px;margin-top:10px;" id="reqSubmitBtn">রিকোয়েস্ট পাঠান</button>
+    <div id="reqMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
   </section>
 
-  <section class="panel" id="settingsView">
-    <h3>👤 কাস্টমার প্রোফাইল ও ঠিকানা</h3>
-    <div class="profile-card">
-      <strong>সংরক্ষিত প্রোফাইল</strong>
-      <div class="profile-summary" id="profileSummary">এখনও প্রোফাইল সেভ করা হয়নি।</div>
-    </div>
+  <section class="panel" id="profileView">
+    <h3>👤 প্রোফাইল ও ঠিকানা</h3>
+    <div id="profileSummary" style="margin:8px 0;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:0.88rem;font-weight:800;"></div>
     <input class="field" id="custName" placeholder="পুরো নাম" />
     <input class="field" id="custPhone" placeholder="মোবাইল নম্বর" />
-    <input class="field" id="custAddress" placeholder="গ্রাম / এলাকা / ঠিকানা" />
+    <input class="field" id="custAddress" placeholder="ঠিকানা" />
     <input class="field" id="custPin" placeholder="পিন কোড" />
     <input class="field" id="custBike" placeholder="গাড়ির নম্বর (ঐচ্ছিক)" />
-    <input class="field" id="custOfferCode" placeholder="অফার কোড (থাকলে দিন)" />
-    <button class="btn btn-order" style="margin-top:12px;width:100%;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
+    <input class="field" id="custOfferCode" placeholder="অফার কোড" />
+    <button class="btn-sm btn-buy" style="width:100%;min-height:46px;margin-top:10px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
     <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
-
-    <div class="row" style="margin-top:16px;"><span>আরও বড় লেখা (23px)</span><button class="clear-btn" id="fontBtn">পরিবর্তন</button></div>
-    <div class="row"><span>দোকান</span><strong>Rocky Sticker Ghar</strong></div>
-    <div class="row"><span>ঠিকানা</span><span>শক্তিপুর হাই স্কুল মোড়</span></div>
-    <div class="row"><span>পিকআপ নিয়ম</span><span>৩ দিনের মধ্যে নিতে হবে</span></div>
   </section>
 
-  <div class="modal" id="orderModal">
-    <div class="modal-box">
-      <h3>দোকানে পিকআপ বুক করুন</h3>
-      <div id="orderModalItem" style="margin:8px 0 12px;font-weight:900;color:var(--brand);"></div>
-      <input class="field" id="ordName" placeholder="আপনার নাম" />
-      <input class="field" id="ordPhone" placeholder="মোবাইল নম্বর" />
-      <textarea class="field" id="ordNote" rows="2" placeholder="ঠিকানা / নোট"></textarea>
-      <div style="display:flex;gap:10px;margin-top:14px;">
-        <button class="btn btn-save" id="closeOrderBtn">বন্ধ</button>
-        <button class="btn btn-order" id="confirmOrderBtn">পিকআপ অর্ডার নিশ্চিত করুন</button>
-      </div>
+  <!-- Bottom Sheet (App Quick View & Variant Selector) -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet">
+    <img id="sheetImg" src="" alt="" style="width:100%;height:200px;object-fit:cover;border-radius:14px;background:#0f172a;" />
+    <h3 id="sheetTitle" style="margin-top:12px;"></h3>
+    <div id="sheetMeta" style="font-size:0.82rem;color:var(--muted);font-weight:800;margin-top:4px;"></div>
+    <div class="chip-row" id="fitChips">
+      <button class="choice-chip active" data-fit="স্ট্যান্ডার্ড ফিট">স্ট্যান্ডার্ড ফিট</button>
+      <button class="choice-chip" data-fit="দোকানে ফিটিং">দোকানে ফিটিং</button>
+      <button class="choice-chip" data-fit="কাস্টম কাট">কাস্টম কাট</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn-sm btn-bag" style="min-height:46px;" id="sheetBagBtn">ব্যাগে রাখুন</button>
+      <button class="btn-sm btn-buy" style="min-height:46px;" id="sheetOrderBtn">সরাসরি পিকআপ</button>
     </div>
   </div>
 
+  <!-- Zoom Lightbox -->
   <div class="zoom-modal" id="zoomModal">
     <div class="zoom-top">
       <strong id="zoomTitle">ছবি জুম</strong>
       <div style="display:flex;gap:8px;">
-        <button class="clear-btn" id="resetZoomBtn">রিসেট</button>
-        <button class="btn btn-order" style="min-height:42px;padding:0 16px;" id="closeZoomBtn">বন্ধ</button>
+        <button class="icon-btn" id="resetZoomBtn" style="width:auto;padding:0 12px;font-size:0.84rem;">রিসেট</button>
+        <button class="icon-btn" id="closeZoomBtn" style="width:auto;padding:0 14px;font-size:0.84rem;background:var(--primary);">বন্ধ</button>
       </div>
     </div>
-    <div class="zoom-stage" id="zoomStage">
-      <img id="zoomImg" src="" alt="" />
-    </div>
+    <div class="zoom-stage" id="zoomStage"><img id="zoomImg" src="" alt="" /></div>
   </div>
 
-  <nav class="dock">
-    <button class="active" id="d-home" data-tab="home"><span>🏠</span><span>Home</span></button>
-    <button id="d-looks" data-tab="looks"><span>✨</span><span>Looks</span></button>
-    <button id="d-360" data-tab="shop360"><span>🧭</span><span>360°</span></button>
-    <button id="d-orders" data-tab="orders"><span>📦</span><span>Orders</span></button>
-    <button id="d-settings" data-tab="settings"><span>👤</span><span>Profile</span></button>
+  <div class="toast" id="toast"></div>
+
+  <div class="sticky-bag" id="stickyBag">
+    <span id="stickyBagText" style="font-size:0.88rem;font-weight:900;">0 আইটেম ব্যাগে</span>
+    <button data-tab="bag">ব্যাগ দেখুন →</button>
+  </div>
+
+  <nav class="bnav">
+    <button class="active" id="n-home" data-tab="home"><span>🏠</span><span>Home</span></button>
+    <button id="n-looks" data-tab="looks"><span>✨</span><span>Looks</span></button>
+    <button id="n-bag" data-tab="bag"><span>🛍️</span><span>Bag</span><i class="bnav-badge" id="bagBadge">0</i></button>
+    <button id="n-orders" data-tab="orders"><span>📦</span><span>Orders</span></button>
+    <button id="n-profile" data-tab="profile"><span>👤</span><span>Profile</span></button>
   </nav>
 
   <script>
     const FIREBASE_PROJECT = "rocky-sticker-ghar";
     const SHOP_ID = "rocky-sticker-ghar-v4";
-    const CATS = ["সব", "হেলমেট", "স্টিকার", "নম্বর প্লেট"];
-    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%23facc15' font-size='22' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'%3ERSG Shop%3C/text%3E%3C/svg%3E";
+    const STORIES = [
+      { l: "সব", c: "সব", i: "🔥" },
+      { l: "হেলমেট", c: "হেলমেট", i: "🪖" },
+      { l: "ডিক্যাল", c: "স্টিকার", i: "✂️" },
+      { l: "প্লেট", c: "নম্বর প্লেট", i: "🔢" },
+      { l: "LED/সিট", c: "বাইক মডিফিকেশন", i: "💡" },
+      { l: "প্রিন্ট/চাবি", c: "প্রিন্ট ও চাবি", i: "🔑" }
+    ];
+    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%23facc15' font-size='22' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'%3ERSG App%3C/text%3E%3C/svg%3E";
 
     let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {};
-    let activeCat = "সব", pendingOrderItem = null;
+    let activeCat = "সব", selectedFit = "স্ট্যান্ডার্ড ফিট", activeSheetItem = null;
     let saved = JSON.parse(localStorage.getItem("rsg_saved") || "[]");
+    let bag = JSON.parse(localStorage.getItem("rsg_cart") || "[]");
     let orders = JSON.parse(localStorage.getItem("rsg_orders") || "[]");
     let profile = JSON.parse(localStorage.getItem("rsg_profile") || '{"name":"","phone":"","address":"","pin":"","bike":"","offerCode":""}');
-    let clientUid = localStorage.getItem("rsg_uid");
-    if (!clientUid) {
-      clientUid = "cust_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
-      localStorage.setItem("rsg_uid", clientUid);
-    }
+    let clientUid = localStorage.getItem("rsg_uid") || ("cust_" + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem("rsg_uid", clientUid);
 
     const docUrl = p => `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/${p}`;
-    const normCat = c => (c || "").trim();
     const escAttr = s => String(s || "").replace(/"/g, "&quot;");
+    const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 
-    function setFallbackImg(img) {
-      img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
     }
-    setFallbackImg(brandLogo);
-    brandLogo.src = FALLBACK_IMG;
 
-    function toggleDrawer(open) {
-      drawer.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
+    function setFallbackImg(img) { img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; }; }
+
+    function updateBagUI() {
+      const qty = bag.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+      bagBadge.textContent = String(qty);
+      bagBadge.classList.toggle("show", qty > 0);
+      stickyBagText.textContent = `${qty}টি আইটেম ব্যাগে • 72h Pickup`;
+      stickyBag.classList.toggle("show", qty > 0 && homeView.style.display !== "none");
     }
 
     function goTab(tab) {
-      ["home", "looks", "shop360", "custom", "orders", "settings"].forEach(t => {
+      ["home", "looks", "shop360", "bag", "orders", "profile"].forEach(t => {
         const el = document.getElementById(t + "View");
         if (!el) return;
         if (t === "home") el.style.display = tab === "home" ? "block" : "none";
         else el.classList.toggle("open", tab === t);
       });
-      document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
-      const map = { home: "d-home", looks: "d-looks", shop360: "d-360", orders: "d-orders", settings: "d-settings" };
-      if (map[tab]) document.getElementById(map[tab]).classList.add("active");
-      document.querySelectorAll(".drawer .d-item").forEach(d => d.classList.toggle("active", d.dataset.tab === tab));
+      document.querySelectorAll(".bnav button").forEach(b => b.classList.remove("active"));
+      const n = document.getElementById("n-" + tab);
+      if (n) n.classList.add("active");
+      if (tab === "bag") renderBag();
       if (tab === "orders") renderOrders();
-      if (tab === "shop360") render360();
       if (tab === "looks") renderLooks();
+      if (tab === "shop360") render360();
+      updateBagUI();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function setCat(cat) {
-      activeCat = normCat(cat) || "সব";
-      goTab("home");
-      renderPills();
-      renderTiles();
-      renderProducts();
-    }
-
-    function renderVipOffer() {
-      const code = (profile.offerCode || custOfferCode.value || "").trim().toUpperCase();
-      const phone = (profile.phone || "").trim();
-      const match = (code && vipOffers[code]) || (phone && vipOffers[phone]);
-      if (match) {
-        vipOfferText.textContent = String(match);
-        vipOfferBox.classList.add("show");
-      } else {
-        vipOfferBox.classList.remove("show");
-      }
-    }
-
-    function renderProfileSummary() {
-      const parts = [profile.name, profile.phone, profile.address, profile.pin ? "PIN " + profile.pin : "", profile.bike].filter(Boolean);
-      profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি।";
-      renderVipOffer();
-    }
-
-    async function saveProfile(showMsg = false) {
-      profile = {
-        name: custName.value.trim(),
-        phone: custPhone.value.trim(),
-        address: custAddress.value.trim(),
-        pin: custPin.value.trim(),
-        bike: custBike.value.trim(),
-        offerCode: custOfferCode.value.trim().toUpperCase()
-      };
-      localStorage.setItem("rsg_profile", JSON.stringify(profile));
-      renderProfileSummary();
-      try {
-        await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/customers/${encodeURIComponent(clientUid)}`), {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fields: {
-              uid: { stringValue: clientUid },
-              name: { stringValue: profile.name },
-              phone: { stringValue: profile.phone },
-              address: { stringValue: profile.address },
-              pin: { stringValue: profile.pin },
-              bike: { stringValue: profile.bike },
-              updatedAt: { stringValue: new Date().toISOString() }
-            }
-          })
-        });
-      } catch (_) {}
-      if (showMsg) {
-        profileMsg.textContent = "প্রোফাইল ও ঠিকানা সেভ হয়েছে।";
-        setTimeout(() => profileMsg.textContent = "", 2500);
-      }
-    }
-
-    function openOrderModal(item) {
-      pendingOrderItem = item;
-      orderModalItem.textContent = item.name || "স্টক আইটেম";
-      ordName.value = profile.name || "";
-      ordPhone.value = profile.phone || "";
-      ordNote.value = [profile.address, profile.bike].filter(Boolean).join(" • ");
-      orderModal.classList.add("open");
-    }
-
-    function closeOrderModal() {
-      orderModal.classList.remove("open");
-      pendingOrderItem = null;
-    }
-
-    async function sendOrderDoc(docId, payload) {
-      const path = docId
-        ? `shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(docId)}`
-        : `shops/${encodeURIComponent(SHOP_ID)}/orders`;
-      const res = await fetch(docUrl(path), {
-        method: docId ? "PATCH" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fields: payload })
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-    }
-
-    async function submitPickupOrder() {
-      if (!pendingOrderItem) return;
-      const now = Date.now();
-      const exp = new Date(now + 72 * 3600 * 1000).toISOString();
-      const token = "RSG-" + String(now).slice(-6);
-      const rec = {
-        id: pendingOrderItem.id || now,
-        token,
-        name: pendingOrderItem.name,
-        customerName: ordName.value.trim() || "কাস্টমার",
-        phone: ordPhone.value.trim(),
-        note: ordNote.value.trim(),
-        time: new Date(now).toLocaleTimeString("bn-IN"),
-        expiresAt: exp,
-        status: "pending_pickup"
-      };
-      orders.unshift(rec);
-      localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      try {
-        await sendOrderDoc(token, {
-          customerUid: { stringValue: clientUid },
-          token: { stringValue: token },
-          itemId: { stringValue: String(rec.id) },
-          itemName: { stringValue: rec.name },
-          customerName: { stringValue: rec.customerName },
-          phone: { stringValue: rec.phone },
-          address: { stringValue: profile.address || "" },
-          note: { stringValue: rec.note },
-          status: { stringValue: "pending_pickup" },
-          createdAt: { stringValue: new Date(now).toISOString() },
-          expiresAt: { stringValue: exp }
-        });
-      } catch (_) {}
-      closeOrderModal();
-      renderOrders();
-      goTab("orders");
-    }
-
-    async function submitCustomRequest() {
-      const note = reqNote.value.trim();
-      if (!note) return;
-      const now = Date.now();
-      const exp = new Date(now + 72 * 3600 * 1000).toISOString();
-      const token = "REQ-" + String(now).slice(-6);
-      const rec = {
-        id: token,
-        token,
-        name: "কাস্টম: " + note.slice(0, 36),
-        time: new Date(now).toLocaleTimeString("bn-IN"),
-        expiresAt: exp,
-        status: "pending_pickup"
-      };
-      orders.unshift(rec);
-      localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      try {
-        await sendOrderDoc(token, {
-          customerUid: { stringValue: clientUid },
-          token: { stringValue: token },
-          itemId: { stringValue: token },
-          itemName: { stringValue: rec.name },
-          customerName: { stringValue: reqName.value.trim() || profile.name || "কাস্টমার" },
-          phone: { stringValue: reqPhone.value.trim() || profile.phone || "" },
-          address: { stringValue: profile.address || "" },
-          note: { stringValue: note },
-          status: { stringValue: "pending_pickup" },
-          createdAt: { stringValue: new Date(now).toISOString() },
-          expiresAt: { stringValue: exp }
-        });
-      } catch (_) {}
-      reqNote.value = "";
-      reqMsg.textContent = `রিকোয়েস্ট সেভ হয়েছে • টোকেন: ${token}`;
-      renderOrders();
-    }
-
-    async function cancelOrder(token) {
-      orders = orders.map(o => o.token === token ? { ...o, status: "cancelled" } : o);
-      localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      renderOrders();
-      try {
-        await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(token)}?updateMask.fieldPaths=status`), {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: { status: { stringValue: "cancelled" } } })
-        });
-      } catch (_) {}
-    }
-
-    function toggleSave(id) {
-      saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
-      localStorage.setItem("rsg_saved", JSON.stringify(saved));
-      renderProducts();
-      renderOrders();
-    }
-
-    function renderPills() {
-      pills.innerHTML = CATS.map(c => `<button class="pill ${c === activeCat ? "active" : ""}" data-cat="${escAttr(c)}">${c}</button>`).join("");
-    }
-
-    function renderTiles() {
-      const t = [
-        { l: "হেলমেট", c: "হেলমেট" },
-        { l: "ডিক্যাল", c: "স্টিকার" },
-        { l: "প্লেট", c: "নম্বর প্লেট" },
-        { l: "সব", c: "সব" }
-      ];
-      catTiles.innerHTML = t.map(x => `<div class="cat-card ${activeCat === x.c ? "active" : ""}" data-cat="${escAttr(x.c)}"><img src="${FALLBACK_IMG}" alt="" /><div>${x.l}</div></div>`).join("");
+    function renderStories() {
+      storyStrip.innerHTML = STORIES.map(s => `
+        <div class="story ${activeCat === s.c ? "active" : ""}" data-cat="${escAttr(s.c)}">
+          <div class="story-ring"><div class="story-inner">${s.i}</div></div>
+          <span>${escapeHtml(s.l)}</span>
+        </div>
+      `).join("");
     }
 
     function renderPosters() {
       const list = promoBanners.filter(b => b && b.active !== false);
       const use = list.length ? list : [
-        { tag: "OFFER", title: "BIKE & SKIN FIT", desc: "দোকানে এসে ফিট করান", targetCategory: "স্টিকার" },
-        { tag: "HELMET", title: "NEW VISORS", desc: "নতুন কালেকশন এসেছে", targetCategory: "হেলমেট" }
+        { tag: "NEW DROP", title: "BIKE DECAL & SKIN", desc: "শক্তিপুর হাই স্কুল মোড়ে লাইভ ফিট", targetCategory: "স্টিকার" },
+        { tag: "HELMET", title: "VISOR & MODS", desc: "৭২ ঘণ্টার মধ্যে পিকআপ টোকেন", targetCategory: "হেলমেট" }
       ];
       posterRail.innerHTML = use.map((b, i) => {
-        const bg = b.photo ? `background-image:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.76)),url('${escAttr(b.photo)}')` : "";
-        return `<div class="poster ${i % 2 ? "alt" : ""}" style="${bg}"><span class="tag">${b.tag || "PROMO"}</span><div><div class="title">${b.title || ""}</div><div class="desc">${b.desc || ""}</div></div><button class="cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
+        const bg = b.photo ? `background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.78)),url('${escAttr(b.photo)}')` : "";
+        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}"><span class="hero-tag">${escapeHtml(b.tag || "RSG")}</span><div><div style="font-size:1.25rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.86rem;opacity:.95;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">এখনই দেখুন</button></div>`;
       }).join("");
-    }
-
-    function renderLooks() {
-      const empty = `<div style="color:var(--muted);font-weight:800;">লুকবুক ছবি সিঙ্ক হলে এখানে দেখাবে।</div>`;
-      if (!lookbook.length) { looksHome.innerHTML = empty; looksFull.innerHTML = empty; return; }
-      const html = lookbook.map((x, idx) => `<div class="look-card" data-zoom-type="look" data-zoom-idx="${idx}"><img src="${escAttr(x.photo || FALLBACK_IMG)}" alt="" /><div class="body"><strong>${x.title || "ফিট আইডিয়া"}</strong><small>${x.sub || ""}</small></div></div>`).join("");
-      looksHome.innerHTML = html;
-      looksFull.innerHTML = html;
-      document.querySelectorAll(".look-card img").forEach(setFallbackImg);
     }
 
     function renderProducts() {
       const qVal = q.value.trim().toLowerCase();
-      const inStock = liveProducts.filter(p => p && p.photo && p.inStock !== false);
-      const list = inStock.filter(p => {
-        const catOk = activeCat === "সব" || normCat(p.cat) === activeCat;
-        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || normCat(p.cat).toLowerCase().includes(qVal);
-        return catOk && qOk;
+      const list = liveProducts.filter(p => p && p.photo && p.inStock !== false).filter(p => {
+        const cOk = activeCat === "সব" || (p.cat || "").trim() === activeCat;
+        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || (p.cat || "").toLowerCase().includes(qVal);
+        return cOk && qOk;
       });
       totalItems.textContent = `${list.length}টি আইটেম`;
       if (!list.length) {
-        grid.innerHTML = `<div style="color:var(--muted);padding:14px;font-weight:800;">এই ক্যাটাগরিতে স্টক সিঙ্ক হলে এখানে দেখাবে।</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-weight:800;padding:12px;">স্টক সিঙ্ক হলে এখানে দেখাবে।</div>`;
+        grid.dataset.rendered = "[]";
         return;
       }
       grid.innerHTML = list.map((p, idx) => {
-        const isSaved = saved.includes(p.id);
-        const ribbonHtml = p.ribbon ? `<span class="discount-ribbon">${p.ribbon}</span>` : "";
+        const isSaved = saved.includes(String(p.id));
         return `
-          <div class="prod">
-            <div class="prod-media">
-              ${ribbonHtml}
-              <img src="${escAttr(p.photo)}" alt="" data-zoom-type="prod" data-zoom-idx="${idx}" />
+          <div class="card">
+            <div class="card-img-wrap">
+              ${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}
+              <img src="${escAttr(p.photo)}" alt="" data-zoom-idx="${idx}" />
+              <button class="wish-fab" data-wish-id="${escAttr(p.id)}">${isSaved ? "♥" : "♡"}</button>
             </div>
-            <div class="prod-title">${p.name || "স্টক আইটেম"}</div>
-            <span class="stock-badge">স্টকে আছে</span>
-            <div class="prod-actions">
-              <button class="btn btn-save" data-save-id="${escAttr(p.id)}">${isSaved ? "সেভড" : "পছন্দ"}</button>
-              <button class="btn btn-order" data-order-idx="${idx}">পিকআপ বুক (৭২h)</button>
+            <div class="card-body">
+              <div class="card-title" data-sheet-idx="${idx}">${escapeHtml(p.name || "RSG আইটেম")}</div>
+              <div class="meta-row"><span class="pill-ok">In Stock</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div>
+              <div class="card-actions">
+                <button class="btn-sm btn-bag" data-bag-idx="${idx}">+ Bag</button>
+                <button class="btn-sm btn-buy" data-sheet-idx="${idx}">Select Fit</button>
+              </div>
             </div>
           </div>`;
       }).join("");
-      grid.dataset.rendered = JSON.stringify(list.map(p => ({ id: p.id, name: p.name || "স্টক আইটেম", photo: p.photoHd || p.photo })));
+      grid.dataset.rendered = JSON.stringify(list.map(p => ({ id: p.id, name: p.name || "RSG আইটেম", cat: p.cat || "", photo: p.photoHd || p.photo })));
       grid.querySelectorAll("img").forEach(setFallbackImg);
     }
 
+    function renderLooks() {
+      const empty = `<div style="color:var(--muted);font-weight:800;">লুকবুক সিঙ্ক হলে এখানে দেখাবে।</div>`;
+      if (!lookbook.length) { looksHome.innerHTML = empty; looksFull.innerHTML = empty; return; }
+      const h = lookbook.map(x => `<div class="hero-card" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.78)),url('${escAttr(x.photo || FALLBACK_IMG)}')"><span></span><div><div style="font-weight:900;">${escapeHtml(x.title || "ফিট")}</div><div style="font-size:0.8rem;">${escapeHtml(x.sub || "")}</div></div></div>`).join("");
+      looksHome.innerHTML = h; looksFull.innerHTML = h;
+    }
+
     function render360() {
-      const empty = `<div style="color:var(--muted);font-weight:800;">৩৬০° ছবি সিঙ্ক হলে এখানে দেখাবে।</div>`;
+      const empty = `<div style="color:var(--muted);font-weight:800;">৩৬০° ভিউ সিঙ্ক হলে এখানে দেখাবে।</div>`;
       if (!gallery360.length) { g360Home.innerHTML = empty; g360Full.innerHTML = empty; return; }
-      const html = gallery360.map((g, idx) => `<div class="g360-card" data-zoom-type="g360" data-zoom-idx="${idx}"><img src="${escAttr(g.photo || FALLBACK_IMG)}" alt="" /><div class="body"><strong>${g.label || "দোকান ভিউ"}</strong></div></div>`).join("");
-      g360Home.innerHTML = html;
-      g360Full.innerHTML = html;
-      document.querySelectorAll(".g360-card img").forEach(setFallbackImg);
+      const h = gallery360.map(g => `<div class="hero-card alt" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.78)),url('${escAttr(g.photo || FALLBACK_IMG)}')"><span>360°</span><div style="font-weight:900;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
+      g360Home.innerHTML = h; g360Full.innerHTML = h;
+    }
+
+    function addBag(item, fit = "স্ট্যান্ডার্ড ফিট") {
+      if (!item) return;
+      const key = `${item.id}__${fit}`;
+      const ex = bag.find(x => x.key === key);
+      if (ex) ex.qty += 1;
+      else bag.push({ key, id: item.id, name: item.name, fit, qty: 1 });
+      localStorage.setItem("rsg_cart", JSON.stringify(bag));
+      updateBagUI();
+      showToast("ব্যাগে যুক্ত হয়েছে");
+    }
+
+    function renderBag() {
+      if (!bag.length) { bagBox.innerHTML = "ব্যাগ খালি আছে।"; checkoutForm.style.display = "none"; return; }
+      bagBox.innerHTML = bag.map(x => `
+        <div class="row">
+          <div><strong>${escapeHtml(x.name)}</strong><div style="font-size:0.78rem;color:var(--muted);font-weight:800;">${escapeHtml(x.fit)}</div></div>
+          <div class="qty-box">
+            <button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="-1">-</button>
+            <strong>${x.qty}</strong>
+            <button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="1">+</button>
+          </div>
+        </div>
+      `).join("");
+      checkoutForm.style.display = "block";
+      chkName.value = chkName.value || profile.name || "";
+      chkPhone.value = chkPhone.value || profile.phone || "";
+      chkNote.value = chkNote.value || profile.bike || "";
+    }
+
+    async function sendOrderDoc(docId, payload) {
+      await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(docId)}`), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: payload })
+      });
+    }
+
+    async function checkoutBag() {
+      if (!bag.length) return;
+      const now = Date.now();
+      const token = "RSG-" + String(now).slice(-6);
+      const summary = bag.map(x => `${x.name} (${x.fit}) x${x.qty}`).join(", ");
+      const rec = {
+        token, name: summary.slice(0, 75),
+        time: new Date(now).toLocaleTimeString("bn-IN"),
+        expiresAt: new Date(now + 72 * 3600 * 1000).toISOString(),
+        status: "pending_pickup"
+      };
+      orders.unshift(rec);
+      localStorage.setItem("rsg_orders", JSON.stringify(orders));
+      bag = [];
+      localStorage.setItem("rsg_cart", "[]");
+      updateBagUI();
+      try {
+        await sendOrderDoc(token, {
+          customerUid: { stringValue: clientUid },
+          token: { stringValue: token },
+          itemName: { stringValue: rec.name },
+          customerName: { stringValue: chkName.value.trim() || profile.name || "কাস্টমার" },
+          phone: { stringValue: chkPhone.value.trim() || profile.phone || "" },
+          note: { stringValue: chkNote.value.trim() },
+          status: { stringValue: "pending_pickup" },
+          createdAt: { stringValue: new Date(now).toISOString() },
+          expiresAt: { stringValue: rec.expiresAt }
+        });
+      } catch (_) {}
+      showToast(`টোকেন ${token} তৈরি হয়েছে`);
+      goTab("orders");
     }
 
     function renderOrders() {
       const now = Date.now();
-      const activeOrders = orders.filter(o => !o.expiresAt || new Date(o.expiresAt).getTime() > now);
-      ordersBox.innerHTML = activeOrders.length
-        ? activeOrders.map(o => {
-            const isCancelled = o.status === "cancelled";
-            return `<div class="row"><div><strong>${o.name}</strong><div style="font-size:0.86rem;color:var(--muted);font-weight:700;">টোকেন: ${o.token || o.id} • ${o.time} • ${isCancelled ? "বাতিল" : "৭২h পিকআপ"}</div></div>${isCancelled ? "" : `<button class="btn-cancel" data-cancel-token="${escAttr(o.token || o.id)}">বাতিল</button>`}</div>`;
-          }).join("")
-        : "এখনও কোনো অর্ডার নেই।";
+      const active = orders.filter(o => !o.expiresAt || new Date(o.expiresAt).getTime() > now);
+      ordersBox.innerHTML = active.length ? active.map(o => {
+        const cancel = o.status === "cancelled";
+        return `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.78rem;color:var(--muted);font-weight:800;">${escapeHtml(o.token)} • ${escapeHtml(o.time)}</div><div class="stepper"><span class="step">Booked</span><span class="step ${cancel ? "cancel" : ""}">${cancel ? "Cancelled" : "72h Pickup"}</span></div></div>${cancel ? "" : `<button class="qty-btn" style="width:auto;padding:0 10px;color:#991b1b;" data-cancel="${escAttr(o.token)}">বাতিল</button>`}</div>`;
+      }).join("") : "এখনও কোনো অর্ডার নেই।";
 
-      const sItems = liveProducts.filter(p => saved.includes(p.id));
-      savedBox.innerHTML = sItems.length
-        ? sItems.map(p => `<div class="row"><strong>${p.name}</strong><button class="clear-btn" data-save-order-id="${escAttr(p.id)}">পিকআপ</button></div>`).join("")
-        : "এখনও কোনো আইটেম সেভ করা হয়নি।";
+      const sItems = liveProducts.filter(p => saved.includes(String(p.id)));
+      savedBox.innerHTML = sItems.length ? sItems.map(p => `<div class="row"><strong>${escapeHtml(p.name)}</strong><button class="qty-btn" style="width:auto;padding:0 10px;" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button></div>`).join("") : "কোনো আইটেম সেভ করা হয়নি।";
     }
+
+    function openSheet(item) {
+      activeSheetItem = item;
+      selectedFit = "স্ট্যান্ডার্ড ফিট";
+      document.querySelectorAll("#fitChips .choice-chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      sheetImg.src = item.photo || FALLBACK_IMG;
+      setFallbackImg(sheetImg);
+      sheetTitle.textContent = item.name;
+      sheetMeta.textContent = `${item.cat || "RSG"} • In Stock • 72h Pickup`;
+      sheetBackdrop.classList.add("open");
+      sheet.classList.add("open");
+    }
+    function closeSheet() { sheetBackdrop.classList.remove("open"); sheet.classList.remove("open"); }
 
     async function syncPublicCatalog(manual = false) {
       if (manual) syncStatus.textContent = "রিফ্রেশ...";
@@ -514,126 +585,89 @@ ht: 66px; justify-content: center; touch-action: manipulation; }
         promoBanners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
         lookbook = JSON.parse(f.lookbookJson?.stringValue || "[]");
         vipOffers = JSON.parse(f.vipOffersJson?.stringValue || "{}");
-        if (f.offerTitle?.stringValue) offerTitle.textContent = f.offerTitle.stringValue;
-        if (f.offerText?.stringValue) offerSub.textContent = f.offerText.stringValue;
         localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, gallery360, promoBanners, lookbook, vipOffers }));
-        syncStatus.textContent = "লাইভ";
+        syncStatus.textContent = "LIVE";
       } catch (_) {
         const cached = JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null");
-        if (cached) {
-          ({ liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {} } = cached);
-        }
-        syncStatus.textContent = "অফলাইন (ক্যাশ)";
+        if (cached) ({ liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {} } = cached);
+        syncStatus.textContent = "CACHE";
       }
-      renderVipOffer();
-      renderPosters();
-      renderLooks();
-      renderProducts();
-      render360();
+      renderPosters(); renderLooks(); renderProducts(); render360();
     }
 
-    /* Zoom Lightbox */
-    let zScale = 1, zStart = 0, zPanX = 0, zPanY = 0, zLastX = 0, zLastY = 0;
-    function clampPan() {
-      const maxX = Math.max(0, (zScale - 1) * 160);
-      const maxY = Math.max(0, (zScale - 1) * 160);
-      zPanX = Math.min(maxX, Math.max(-maxX, zPanX));
-      zPanY = Math.min(maxY, Math.max(-maxY, zPanY));
-    }
-    function applyZoom() { clampPan(); zoomImg.style.transform = `translate(${zPanX}px, ${zPanY}px) scale(${zScale})`; }
-    function resetZoom() { zScale = 1; zPanX = 0; zPanY = 0; applyZoom(); }
-    function openZoom(src, title, initialScale = 1) {
-      zoomImg.src = src || FALLBACK_IMG;
-      zoomTitle.textContent = title || "ছবি জুম";
-      zScale = initialScale; zPanX = 0; zPanY = 0; applyZoom();
-      zoomModal.classList.add("open");
-    }
-    function closeZoom() { zoomModal.classList.remove("open"); resetZoom(); }
-    setFallbackImg(zoomImg);
+    let zScale = 1;
+    function openZoom(src, title) { zoomImg.src = src || FALLBACK_IMG; zoomTitle.textContent = title || "Zoom"; zScale = 1; zoomImg.style.transform = "scale(1)"; zoomModal.classList.add("open"); }
+    resetZoomBtn.onclick = () => { zScale = 1; zoomImg.style.transform = "scale(1)"; };
+    closeZoomBtn.onclick = () => zoomModal.classList.remove("open");
+    zoomImg.ondblclick = () => { zScale = zScale > 1 ? 1 : 2.4; zoomImg.style.transform = `scale(${zScale})`; };
 
-    zoomStage.addEventListener("touchstart", e => {
-      if (e.touches.length === 2) zStart = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-      else if (e.touches.length === 1 && zScale > 1) { zLastX = e.touches[0].pageX - zPanX; zLastY = e.touches[0].pageY - zPanY; }
-    }, { passive: true });
-    zoomStage.addEventListener("touchmove", e => {
-      if (e.touches.length === 2) {
-        const d = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-        zScale = Math.min(4, Math.max(1, zScale * (d / (zStart || d))));
-        zStart = d; applyZoom();
-      } else if (e.touches.length === 1 && zScale > 1) {
-        zPanX = e.touches[0].pageX - zLastX; zPanY = e.touches[0].pageY - zLastY; applyZoom();
-      }
-    }, { passive: true });
-    zoomImg.addEventListener("dblclick", () => { zScale > 1 ? resetZoom() : (zScale = 2.5, applyZoom()); });
-
-    /* Delegated Events */
-    menuBtn.addEventListener("click", () => toggleDrawer(true));
-    backdrop.addEventListener("click", () => toggleDrawer(false));
-    clearBtn.addEventListener("click", () => { q.value = ""; renderProducts(); });
-    q.addEventListener("input", renderProducts);
-    refreshBtn.addEventListener("click", () => syncPublicCatalog(true));
-    saveProfileBtn.addEventListener("click", () => saveProfile(true));
-    fontBtn.addEventListener("click", () => document.documentElement.classList.toggle("ultra-font"));
-    reqSubmitBtn.addEventListener("click", submitCustomRequest);
-    closeOrderBtn.addEventListener("click", closeOrderModal);
-    confirmOrderBtn.addEventListener("click", submitPickupOrder);
-    resetZoomBtn.addEventListener("click", resetZoom);
-    closeZoomBtn.addEventListener("click", closeZoom);
+    sheetBackdrop.onclick = closeSheet;
+    drawerOpenBtn.onclick = () => goTab("profile");
+    clearBtn.onclick = () => { q.value = ""; renderProducts(); };
+    q.oninput = renderProducts;
+    checkoutBtn.onclick = checkoutBag;
+    sheetBagBtn.onclick = () => { if (activeSheetItem) { addBag(activeSheetItem, selectedFit); closeSheet(); } };
+    sheetOrderBtn.onclick = () => { if (activeSheetItem) { addBag(activeSheetItem, selectedFit); closeSheet(); goTab("bag"); } };
+    fitChips.onclick = e => {
+      const ch = e.target.closest("[data-fit]");
+      if (!ch) return;
+      selectedFit = ch.dataset.fit;
+      document.querySelectorAll("#fitChips .choice-chip").forEach(x => x.classList.toggle("active", x === ch));
+    };
+    saveProfileBtn.onclick = () => {
+      profile = { name: custName.value.trim(), phone: custPhone.value.trim(), address: custAddress.value.trim(), pin: custPin.value.trim(), bike: custBike.value.trim(), offerCode: custOfferCode.value.trim().toUpperCase() };
+      localStorage.setItem("rsg_profile", JSON.stringify(profile));
+      profileSummary.textContent = [profile.name, profile.phone, profile.address, profile.bike].filter(Boolean).join(" • ") || "প্রোফাইল সেভ হয়নি";
+      showToast("প্রোফাইল সেভ হয়েছে");
+    };
+    reqSubmitBtn.onclick = async () => {
+      const note = reqNote.value.trim();
+      if (!note) return;
+      const token = "REQ-" + String(Date.now()).slice(-6);
+      orders.unshift({ token, name: "কাস্টম: " + note.slice(0, 40), time: new Date().toLocaleTimeString("bn-IN"), status: "pending_pickup" });
+      localStorage.setItem("rsg_orders", JSON.stringify(orders));
+      reqNote.value = "";
+      reqMsg.textContent = `টোকেন: ${token}`;
+      renderOrders();
+    };
 
     document.addEventListener("click", e => {
-      const tabEl = e.target.closest("[data-tab]");
-      if (tabEl) { toggleDrawer(false); goTab(tabEl.dataset.tab); return; }
-      const catEl = e.target.closest("[data-cat]");
-      if (catEl) { toggleDrawer(false); setCat(catEl.dataset.cat); return; }
-      const saveEl = e.target.closest("[data-save-id]");
-      if (saveEl) { toggleSave(saveEl.dataset.saveId); return; }
-      const ordEl = e.target.closest("[data-order-idx]");
-      if (ordEl) {
-        const list = JSON.parse(grid.dataset.rendered || "[]");
-        const item = list[Number(ordEl.dataset.orderIdx)];
-        if (item) openOrderModal(item);
-        return;
+      const tab = e.target.closest("[data-tab]");
+      if (tab) { goTab(tab.dataset.tab); return; }
+      const cat = e.target.closest("[data-cat]");
+      if (cat) { activeCat = cat.dataset.cat; goTab("home"); renderStories(); renderProducts(); return; }
+      const wish = e.target.closest("[data-wish-id]");
+      if (wish) {
+        const id = String(wish.dataset.wishId);
+        saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+        localStorage.setItem("rsg_saved", JSON.stringify(saved));
+        renderProducts(); showToast("উইশলিস্ট আপডেট হয়েছে"); return;
       }
-      const saveOrdEl = e.target.closest("[data-save-order-id]");
-      if (saveOrdEl) {
-        const item = liveProducts.find(p => String(p.id) === String(saveOrdEl.dataset.saveOrderId));
-        if (item) openOrderModal(item);
-        return;
+      const bagBtn = e.target.closest("[data-bag-idx]");
+      if (bagBtn) { const list = JSON.parse(grid.dataset.rendered || "[]"); addBag(list[Number(bagBtn.dataset.bagIdx)]); return; }
+      const sh = e.target.closest("[data-sheet-idx]");
+      if (sh) { const list = JSON.parse(grid.dataset.rendered || "[]"); if (list[Number(sh.dataset.sheetIdx)]) openSheet(list[Number(sh.dataset.sheetIdx)]); return; }
+      const zm = e.target.closest("[data-zoom-idx]");
+      if (zm) { const list = JSON.parse(grid.dataset.rendered || "[]"); const it = list[Number(zm.dataset.zoomIdx)]; if (it) openZoom(it.photo, it.name); return; }
+      const qt = e.target.closest("[data-qty-key]");
+      if (qt) {
+        bag = bag.map(x => x.key === qt.dataset.qtyKey ? { ...x, qty: x.qty + Number(qt.dataset.d) } : x).filter(x => x.qty > 0);
+        localStorage.setItem("rsg_cart", JSON.stringify(bag));
+        updateBagUI(); renderBag(); return;
       }
-      const cancelEl = e.target.closest("[data-cancel-token]");
-      if (cancelEl) { cancelOrder(cancelEl.dataset.cancelToken); return; }
-      const zoomEl = e.target.closest("[data-zoom-type]");
-      if (zoomEl) {
-        const type = zoomEl.dataset.zoomType;
-        const idx = Number(zoomEl.dataset.zoomIdx);
-        if (type === "prod") {
-          const list = JSON.parse(grid.dataset.rendered || "[]");
-          const item = list[idx];
-          if (item) openZoom(item.photo, item.name);
-        } else if (type === "look" && lookbook[idx]) {
-          openZoom(lookbook[idx].photo, lookbook[idx].title);
-        } else if (type === "g360" && gallery360[idx]) {
-          openZoom(gallery360[idx].photo, gallery360[idx].label);
-        }
-      }
+      const cn = e.target.closest("[data-cancel]");
+      if (cn) { orders = orders.map(o => o.token === cn.dataset.cancel ? { ...o, status: "cancelled" } : o); localStorage.setItem("rsg_orders", JSON.stringify(orders)); renderOrders(); return; }
+      const wo = e.target.closest("[data-wish-order]");
+      if (wo) { const p = liveProducts.find(x => String(x.id) === String(wo.dataset.wishOrder)); if (p) { addBag(p); goTab("bag"); } }
     });
 
-    custName.value = profile.name || "";
-    custPhone.value = profile.phone || "";
-    custAddress.value = profile.address || "";
-    custPin.value = profile.pin || "";
-    custBike.value = profile.bike || "";
-    custOfferCode.value = profile.offerCode || "";
-    renderProfileSummary();
-    renderPills();
-    renderTiles();
-    renderPosters();
-    renderLooks();
-    renderProducts();
-    renderOrders();
+    custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custAddress.value = profile.address || "";
+    custPin.value = profile.pin || ""; custBike.value = profile.bike || ""; custOfferCode.value = profile.offerCode || "";
+    profileSummary.textContent = [profile.name, profile.phone, profile.address, profile.bike].filter(Boolean).join(" • ") || "প্রোফাইল সেভ হয়নি";
+    renderStories(); renderPosters(); renderLooks(); renderProducts(); renderOrders(); updateBagUI();
     syncPublicCatalog();
     setInterval(() => syncPublicCatalog(false), 25000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncPublicCatalog(false); });
+    setTimeout(() => splash.classList.add("hide"), 650);
   </script>
 </body>
 </html>
