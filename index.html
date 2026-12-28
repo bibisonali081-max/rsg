@@ -496,9 +496,12 @@
       pendingOrderItem = null;
     }
 
-    async function sendOrderDoc(payload) {
-      const res = await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders`), {
-        method: "POST",
+    async function sendOrderDoc(docId, payload) {
+      const path = docId
+        ? `shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(docId)}`
+        : `shops/${encodeURIComponent(SHOP_ID)}/orders`;
+      const res = await fetch(docUrl(path), {
+        method: docId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields: payload })
       });
@@ -524,7 +527,7 @@
       orders.unshift(rec);
       localStorage.setItem("rsg_orders", JSON.stringify(orders));
       try {
-        await sendOrderDoc({
+        await sendOrderDoc(token, {
           customerUid: { stringValue: clientUid },
           token: { stringValue: token },
           itemId: { stringValue: String(rec.id) },
@@ -560,7 +563,7 @@
       orders.unshift(rec);
       localStorage.setItem("rsg_orders", JSON.stringify(orders));
       try {
-        await sendOrderDoc({
+        await sendOrderDoc(token, {
           customerUid: { stringValue: clientUid },
           token: { stringValue: token },
           itemId: { stringValue: token },
@@ -579,10 +582,17 @@
       renderOrders();
     }
 
-    function cancelOrder(token) {
+    async function cancelOrder(token) {
       orders = orders.map(o => o.token === token ? { ...o, status: "cancelled" } : o);
       localStorage.setItem("rsg_orders", JSON.stringify(orders));
       renderOrders();
+      try {
+        await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(token)}?updateMask.fieldPaths=status`), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { status: { stringValue: "cancelled" } } })
+        });
+      } catch (_) {}
     }
 
     function toggleSave(id) {
