@@ -2,10 +2,8 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Rocky Sticker Ghar - RSG</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#b91c1c" />
   <style>
     :root {
       --brand: #b91c1c;
@@ -17,14 +15,15 @@
       --muted: #475569;
       --border: #cbd5e1;
       --ok: #15803d;
-      --fs-base: 21px;
+      --fs-base: 20px;
     }
     html {
       font-size: var(--fs-base);
-      touch-action: manipulation;
+      touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
     }
-    html.ultra-font { --fs-base: 24px; }
+    html.ultra-font { --fs-base: 23px; }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -36,151 +35,164 @@
       color: var(--text);
       padding-bottom: 124px;
       line-height: 1.5;
-      touch-action: manipulation;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
       -webkit-text-size-adjust: 100%;
     }
+    button, input, textarea { font-size: 16px; }
 
     /* Header */
     .header {
       position: sticky; top: 0; z-index: 30;
       background: #fff; border-bottom: 2px solid var(--border);
-      padding: 14px; touch-action: manipulation;
+      padding: 14px; touch-action: manipulation; user-select: none;
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .menu-btn {
-      width: 58px; height: 58px; border-radius: 15px;
+      width: 54px; height: 54px; border-radius: 14px;
       border: 2px solid var(--brand); background: #fef2f2; color: var(--brand);
-      font-size: 1.55rem; font-weight: 900; cursor: pointer; flex: 0 0 auto;
+      font-size: 1.45rem; font-weight: 900; cursor: pointer; flex: 0 0 auto;
     }
     .brand img {
-      width: 54px; height: 54px; border-radius: 14px;
-      object-fit: cover; border: 2px solid var(--accent); flex: 0 0 auto;
+      width: 50px; height: 50px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--accent); flex: 0 0 auto;
     }
-    .brand-name { font-size: clamp(1.15rem, 3.8vw, 1.38rem); font-weight: 900; color: var(--brand); white-space: nowrap; }
+    .brand-name { font-size: clamp(1.1rem, 3.6vw, 1.32rem); font-weight: 900; color: var(--brand); white-space: nowrap; }
     .loc-pill {
-      font-size: 0.85rem; font-weight: 800; background: #f8fafc;
-      border: 1.5px solid var(--border); padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.82rem; font-weight: 800; background: #f8fafc;
+      border: 1.5px solid var(--border); padding: 7px 11px; border-radius: 999px; white-space: nowrap;
     }
-
     .search-box {
       margin-top: 12px; display: flex; align-items: center; gap: 8px;
-      background: #fff; border: 2px solid var(--brand-2); border-radius: 16px;
-      padding: 6px 8px 6px 14px;
+      background: #fff; border: 2px solid var(--brand-2); border-radius: 16px; padding: 6px 8px 6px 14px;
     }
-    .search-box input { flex: 1; border: none; outline: none; font-size: 1.05rem; min-height: 48px; font-weight: 700; }
+    .search-box input { flex: 1; border: none; outline: none; min-height: 46px; font-weight: 700; background: transparent; }
     .clear-btn {
       border: none; background: var(--brand-2); color: #fff; font-weight: 900;
-      padding: 12px 18px; border-radius: 12px; font-size: 0.96rem; cursor: pointer; white-space: nowrap;
+      padding: 11px 16px; border-radius: 12px; font-size: 0.94rem; cursor: pointer; white-space: nowrap;
+      touch-action: manipulation;
     }
 
-    /* Filter Pills */
+    /* Pills & Rails */
     .pills {
       display: flex; gap: 10px; overflow-x: auto; padding: 12px 14px;
       background: #fff; border-bottom: 1.5px solid var(--border);
+      touch-action: pan-x pan-y; overscroll-behavior-x: contain;
     }
     .pill {
-      border: 1.5px solid var(--border); background: #fff; padding: 12px 20px;
-      border-radius: 999px; font-size: 1rem; font-weight: 900; white-space: nowrap; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; padding: 11px 18px;
+      border-radius: 999px; font-size: 0.98rem; font-weight: 900; white-space: nowrap; cursor: pointer;
+      touch-action: manipulation;
     }
     .pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
-    /* Offer Strip */
     .offer-strip {
       margin: 14px; padding: 16px 18px; border-radius: 18px;
       background: linear-gradient(110deg, #7f1d1d, var(--brand)); color: #fff;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .offer-strip strong { font-size: 1.18rem; display: block; }
-    .timer { background: #0f172a; padding: 10px 14px; border-radius: 12px; font-weight: 900; font-size: 0.92rem; white-space: nowrap; }
+    .offer-strip strong { font-size: 1.12rem; display: block; }
+    .timer { background: #0f172a; padding: 9px 13px; border-radius: 12px; font-weight: 900; font-size: 0.88rem; white-space: nowrap; }
 
-    /* Sections */
+    .vip-box {
+      margin: 0 14px 12px; padding: 14px 16px; border-radius: 16px;
+      background: #fffbeb; border: 1.5px solid var(--accent); display: none;
+    }
+    .vip-box.show { display: block; }
+
     .section {
       margin-top: 12px; background: #fff; padding: 18px 14px;
       border-top: 1.5px solid #e2e8f0; border-bottom: 1.5px solid #e2e8f0;
     }
     .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .sec-head h3 { font-size: 1.25rem; font-weight: 900; }
-
-    .rail { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+    .sec-head h3 { font-size: 1.2rem; font-weight: 900; }
+    .rail {
+      display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
+      touch-action: pan-x pan-y; overscroll-behavior-x: contain;
+    }
     .cat-card {
-      min-width: 132px; background: #f8fafc; border: 1.5px solid var(--border);
+      min-width: 128px; background: #f8fafc; border: 1.5px solid var(--border);
       border-radius: 16px; padding: 12px; text-align: center; flex-shrink: 0; cursor: pointer;
+      touch-action: manipulation;
     }
     .cat-card.active { border-color: var(--brand); background: #fef2f2; }
-    .cat-card img { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; margin: 0 auto 8px; display: block; }
-    .cat-card div { font-size: 1.02rem; font-weight: 900; }
+    .cat-card img { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; margin: 0 auto 8px; display: block; }
+    .cat-card div { font-size: 1rem; font-weight: 900; }
 
     .poster {
-      min-width: 295px; height: 225px; border-radius: 18px; padding: 18px; color: #fff;
+      min-width: 290px; height: 215px; border-radius: 18px; padding: 18px; color: #fff;
       display: flex; flex-direction: column; justify-content: space-between;
       background: linear-gradient(155deg, #0f172a, var(--brand)); flex-shrink: 0;
       background-size: cover; background-position: center;
     }
     .poster.alt { background: linear-gradient(155deg, #134e4a, var(--brand-2)); }
-    .poster .tag { font-size: 0.84rem; font-weight: 900; background: rgba(0,0,0,.48); padding: 6px 12px; border-radius: 999px; width: fit-content; }
-    .poster .title { font-size: 1.42rem; font-weight: 900; line-height: 1.18; }
-    .poster .desc { font-size: 0.98rem; opacity: 0.96; margin-top: 4px; }
-    .poster .cta { background: #facc15; color: #0f172a; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 900; font-size: 0.98rem; cursor: pointer; width: fit-content; }
+    .poster .tag { font-size: 0.82rem; font-weight: 900; background: rgba(0,0,0,.5); padding: 5px 11px; border-radius: 999px; width: fit-content; }
+    .poster .title { font-size: 1.35rem; font-weight: 900; line-height: 1.18; }
+    .poster .desc { font-size: 0.94rem; opacity: 0.96; margin-top: 4px; }
+    .poster .cta { background: #facc15; color: #0f172a; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 900; cursor: pointer; width: fit-content; }
 
-    .look-card { min-width: 255px; border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; flex-shrink: 0; cursor: pointer; }
-    .look-card img { width: 100%; height: 175px; object-fit: cover; display: block; background: #0f172a; }
-    .look-card .body { padding: 12px; }
-    .look-card strong { font-size: 1.05rem; display: block; }
-    .look-card small { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+    .look-card, .g360-card {
+      min-width: 255px; border: 1.5px solid var(--border); border-radius: 16px;
+      overflow: hidden; background: #fff; flex-shrink: 0; cursor: pointer;
+    }
+    .look-card img, .g360-card img { width: 100%; height: 175px; object-fit: cover; display: block; background: #0f172a; }
+    .look-card .body, .g360-card .body { padding: 12px; }
+    .look-card strong, .g360-card strong { font-size: 1.04rem; display: block; }
+    .look-card small { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
 
     .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    .prod { border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
-    .prod-media { position: relative; }
-    .prod img { width: 100%; height: 245px; object-fit: cover; border-radius: 14px; background: #0f172a; cursor: zoom-in; display: block; }
-    .discount-ribbon {
-      position: absolute; top: 10px; left: 10px;
-      background: rgba(15, 23, 42, 0.76); color: #facc15;
-      border: 1px solid rgba(255,255,255,.28); padding: 5px 12px;
-      border-radius: 999px; font-size: 0.86rem; font-weight: 900; pointer-events: none;
+    .prod {
+      border: 1.5px solid var(--border); border-radius: 18px; padding: 14px;
+      background: #fff; display: flex; flex-direction: column; gap: 10px;
     }
-    .prod-title { font-size: 1.2rem; font-weight: 900; }
-    .stock-badge { display: inline-block; width: fit-content; font-size: 0.9rem; font-weight: 900; color: var(--ok); background: #dcfce7; padding: 5px 12px; border-radius: 999px; }
+    .prod-media { position: relative; }
+    .prod img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; background: #0f172a; cursor: zoom-in; display: block; }
+    .discount-ribbon {
+      position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.8);
+      color: #facc15; border: 1px solid rgba(255,255,255,.28); padding: 5px 12px;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 900; pointer-events: none;
+    }
+    .prod-title { font-size: 1.16rem; font-weight: 900; }
+    .stock-badge { display: inline-block; width: fit-content; font-size: 0.88rem; font-weight: 900; color: var(--ok); background: #dcfce7; padding: 5px 12px; border-radius: 999px; }
     .prod-actions { display: flex; gap: 10px; margin-top: 4px; }
-    .btn { flex: 1; min-height: 56px; border-radius: 14px; border: none; font-size: 1.02rem; font-weight: 900; cursor: pointer; }
+    .btn { flex: 1; min-height: 52px; border-radius: 14px; border: none; font-weight: 900; cursor: pointer; touch-action: manipulation; }
     .btn-save { background: #f1f5f9; color: var(--text); border: 1.5px solid var(--border); }
     .btn-order { background: var(--brand); color: #fff; }
-    .btn-alt { background: var(--brand-2); color: #fff; }
+    .btn-cancel { background: #fee2e2; color: #991b1b; padding: 8px 12px; border-radius: 10px; border: 1px solid #fca5a5; font-weight: 900; cursor: pointer; }
 
-    .g360-card { min-width: 265px; border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; flex-shrink: 0; cursor: zoom-in; }
-    .g360-card img { width: 100%; height: 175px; object-fit: cover; display: block; }
-    .g360-card div { padding: 12px; font-weight: 900; font-size: 1.02rem; }
-
-    /* Drawer */
+    /* Drawer & Panels */
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; z-index: 50; }
     .backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; left: 0; width: 90%; max-width: 390px; height: 100%;
+      position: fixed; top: 0; left: 0; width: 90%; max-width: 380px; height: 100%;
       background: #fff; z-index: 60; transform: translateX(-100%); transition: .2s;
-      padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+      padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
     }
     .drawer.open { transform: translateX(0); }
-    .d-item { padding: 18px 16px; border-radius: 15px; border: 1.5px solid var(--border); background: #f8fafc; text-align: left; font-size: 1.15rem; font-weight: 900; cursor: pointer; color: var(--text); }
+    .d-item { padding: 16px; border-radius: 14px; border: 1.5px solid var(--border); background: #f8fafc; text-align: left; font-weight: 900; cursor: pointer; color: var(--text); }
     .d-item.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
-    /* Panels & Profile Form */
     .panel { display: none; margin: 14px; background: #fff; border-radius: 18px; padding: 18px; border: 1.5px solid var(--border); }
     .panel.open { display: block; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 1.02rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .row:last-child { border-bottom: none; }
-    .field { width: 100%; padding: 14px; border: 1.5px solid var(--border); border-radius: 13px; margin-top: 6px; font-size: 1.02rem; font-weight: 700; background: #fff; }
-    .profile-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .profile-summary { font-size: 0.98rem; color: var(--muted); font-weight: 700; margin-top: 6px; }
+    .field { width: 100%; padding: 13px; border: 1.5px solid var(--border); border-radius: 13px; margin-top: 6px; font-weight: 700; background: #fff; }
+    .profile-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .profile-summary { font-size: 0.94rem; color: var(--muted); font-weight: 700; margin-top: 6px; }
 
-    /* Big Bottom Dock */
+    /* Bottom Dock */
     .dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: #fff; border-top: 2px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px 12px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px 12px; user-select: none;
     }
-    .dock button { background: none; border: none; color: var(--muted); font-size: 0.95rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-height: 70px; justify-content: center; }
-    .dock button span:first-child { font-size: 1.65rem; }
+    .dock button { background: none; border: none; color: var(--muted); font-size: 0.88rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; min-height: 66px; justify-content: center; touch-action: manipulation; }
+    .dock button span:first-child { font-size: 1.5rem; }
     .dock button.active { color: var(--brand); }
 
     /* Modals */
@@ -188,7 +200,7 @@
     .modal.open { display: flex; }
     .modal-box { width: 100%; max-width: 480px; background: #fff; border-radius: 18px; padding: 20px; max-height: 90vh; overflow-y: auto; }
 
-    /* Zoom Lightbox Modal */
+    /* Zoom Lightbox */
     .zoom-modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.96); flex-direction: column; }
     .zoom-modal.open { display: flex; }
     .zoom-top { display: flex; justify-content: space-between; align-items: center; padding: 14px; color: #fff; gap: 10px; }
@@ -197,131 +209,130 @@
   </style>
 </head>
 <body>
-  <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+
+  <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
-    <div style="font-weight:900;font-size:1.38rem;color:var(--brand);">Rocky Sticker Ghar</div>
-    <div style="font-size:0.95rem;color:var(--muted);font-weight:800;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</div>
-    <button class="d-item active" onclick="goTab('home');toggleDrawer(false)">🏠 হোম ও অফার</button>
-    <button class="d-item" onclick="goTab('looks');toggleDrawer(false)">✨ স্টাইল ও ফিট লুকবুক</button>
-    <button class="d-item" onclick="goTab('shop360');toggleDrawer(false)">🧭 দোকান চিনুন (৩৬০°)</button>
-    <button class="d-item" onclick="setCat('হেলমেট');toggleDrawer(false)">🪖 হেলমেট ও ভাইজার</button>
-    <button class="d-item" onclick="setCat('স্টিকার');toggleDrawer(false)">✂️ বাইক ডিক্যাল ও স্কিন</button>
-    <button class="d-item" onclick="setCat('নম্বর প্লেট');toggleDrawer(false)">🔢 নাম্বার প্লেট</button>
-    <button class="d-item" onclick="goTab('custom');toggleDrawer(false)">🎨 কাস্টম ডিজাইন রিকোয়েস্ট</button>
-    <button class="d-item" onclick="goTab('orders');toggleDrawer(false)">📦 আমার পিকআপ অর্ডার</button>
-    <button class="d-item" onclick="goTab('settings');toggleDrawer(false)">👤 প্রোফাইল, ঠিকানা ও সেটিংস</button>
+    <strong style="font-size:1.2rem;color:var(--brand);">Rocky Sticker Ghar</strong>
+    <small style="color:var(--muted);font-weight:700;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</small>
+    <button class="d-item active" data-tab="home">🏠 হোম ও অফার</button>
+    <button class="d-item" data-tab="looks">✨ স্টাইল ও ফিট লুকবুক</button>
+    <button class="d-item" data-tab="shop360">🧭 দোকান চিনুন (৩৬০°)</button>
+    <button class="d-item" data-cat="হেলমেট">🪖 হেলমেট ও ভাইজার</button>
+    <button class="d-item" data-cat="স্টিকার">✂️ বাইক ডিক্যাল ও স্কিন</button>
+    <button class="d-item" data-cat="নম্বর প্লেট">🔢 নাম্বার প্লেট</button>
+    <button class="d-item" data-tab="custom">🎨 কাস্টম ডিজাইন রিকোয়েস্ট</button>
+    <button class="d-item" data-tab="orders">📦 আমার পিকআপ অর্ডার</button>
+    <button class="d-item" data-tab="settings">👤 প্রোফাইল, ঠিকানা ও সেটিংস</button>
   </aside>
 
   <header class="header">
     <div class="top-row">
       <div class="brand">
-        <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
-        <img src="icon-192.png" alt="RSG" />
-        <span class="brand-name">RSG Shop</span>
+        <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+        <img id="brandLogo" src="" alt="RSG" />
+        <div class="brand-name">RSG Shop</div>
       </div>
-      <span class="loc-pill">শক্তিপুর • 72h পিকআপ</span>
+      <div class="loc-pill" id="syncStatus">সিঙ্ক হচ্ছে...</div>
     </div>
     <div class="search-box">
-      <span>🔍</span>
-      <input id="q" placeholder="হেলমেট, ডিক্যাল, স্কিন খুঁজুন..." oninput="renderProducts()" />
-      <button class="clear-btn" onclick="clearQ()">সাফ</button>
+      <input id="q" type="search" placeholder="হেলমেট, ডিক্যাল বা প্লেট খুঁজুন..." autocomplete="off" />
+      <button class="clear-btn" id="clearBtn">সাফ</button>
     </div>
   </header>
 
   <div class="pills" id="pills"></div>
 
-  <div id="homeView">
-    <div class="offer-strip">
-      <div>
-        <strong id="offerTitle">আজকের স্পেশাল অফার</strong>
-        <div style="font-size:0.98rem;opacity:.96;font-weight:700;" id="offerSub">কাস্টম ফিট, স্কিন ও প্রিন্ট</div>
-      </div>
-      <span class="timer" id="syncStatus">সিঙ্ক হচ্ছে...</span>
+  <div class="offer-strip">
+    <div>
+      <strong id="offerTitle">আজকের স্পেশাল অফার</strong>
+      <span id="offerSub" style="font-size:0.94rem;">কাস্টম ফিট, স্কিন ও প্রিন্ট (দোকানে পিকআপ)</span>
     </div>
+    <div class="timer" id="pickupTimer">72h পিকআপ</div>
+  </div>
 
-    <div class="section">
-      <div class="sec-head"><h3>ক্যাটাগরি</h3><span style="font-size:0.94rem;color:var(--muted);font-weight:800;">সোয়াইপ →</span></div>
+  <div class="vip-box" id="vipOfferBox">
+    <strong style="color:#92400e;">🎁 আপনার বিশেষ অফার</strong>
+    <div id="vipOfferText" style="margin-top:4px;font-weight:800;"></div>
+  </div>
+
+  <main id="homeView">
+    <section class="section">
+      <div class="sec-head"><h3>ক্যাটাগরি</h3><span style="font-size:0.9rem;color:var(--muted);font-weight:800;">সোয়াইপ →</span></div>
       <div class="rail" id="catTiles"></div>
-    </div>
+    </section>
 
-    <div class="section">
-      <div class="sec-head"><h3>দোকানের পোস্টার ও অফার</h3><span style="font-size:0.94rem;color:var(--brand);font-weight:900;">স্ক্রল →</span></div>
+    <section class="section">
+      <div class="sec-head"><h3>দোকানের পোস্টার ও অফার</h3><span style="font-size:0.9rem;color:var(--brand);font-weight:900;">স্ক্রল →</span></div>
       <div class="rail" id="posterRail"></div>
-    </div>
+    </section>
 
-    <div class="section">
-      <div class="sec-head"><h3>ফিটিং ও স্টাইল আইডিয়া</h3><button class="clear-btn" onclick="goTab('looks')">সব দেখুন</button></div>
+    <section class="section">
+      <div class="sec-head"><h3>ফিটিং ও স্টাইল আইডিয়া</h3><button class="clear-btn" data-tab="looks">সব দেখুন</button></div>
       <div class="rail" id="looksHome"></div>
-    </div>
+    </section>
 
-    <div class="section">
+    <section class="section">
       <div class="sec-head">
         <h3>স্টকে থাকা আইটেম</h3>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span id="totalItems" style="font-size:0.96rem;color:var(--muted);font-weight:800;"></span>
-          <button class="clear-btn" onclick="syncPublicCatalog(true)">রিফ্রেশ</button>
+          <span id="totalItems" style="font-size:0.92rem;color:var(--muted);font-weight:800;"></span>
+          <button class="clear-btn" id="refreshBtn">রিফ্রেশ</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
-    </div>
+    </section>
 
-    <div class="section">
-      <div class="sec-head"><h3>দোকান চিনুন (৩৬০° ভিউ)</h3><button class="clear-btn" onclick="goTab('shop360')">সব দেখুন</button></div>
+    <section class="section">
+      <div class="sec-head"><h3>দোকান চিনুন (৩৬০° ভিউ)</h3><button class="clear-btn" data-tab="shop360">সব দেখুন</button></div>
       <div class="rail" id="g360Home"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <section class="panel" id="looksView">
-    <h3 style="margin-bottom:10px;font-size:1.3rem;">✨ বাইক, হেলমেট ও মোবাইল ফিট লুকবুক</h3>
-    <div style="color:var(--muted);margin-bottom:12px;font-weight:700;">ছবিতে ক্লিক বা ডাবল-ক্লিক করে জুম করুন।</div>
+    <h3>✨ বাইক, হেলমেট ও মোবাইল ফিট লুকবুক</h3>
+    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">ছবিতে ক্লিক বা ডাবল-ক্লিক করে জুম করুন।</p>
     <div class="grid" id="looksFull"></div>
   </section>
 
   <section class="panel" id="shop360View">
-    <h3 style="margin-bottom:10px;font-size:1.3rem;">🧭 দোকান চিনুন (রাস্তা, দিক ও ৩৬০°)</h3>
-    <div style="color:var(--muted);margin-bottom:12px;font-weight:700;">রামনগর ঘাট থেকে চাঁদপাড়ার মোড় রোড • শক্তিপুর হাই স্কুল মোড়</div>
+    <h3>🧭 দোকান চিনুন (রাস্তা, দিক ও ৩৬০°)</h3>
+    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">রামনগর ঘাট থেকে চাঁদপাড়ার মোড় রোড • শক্তিপুর হাই স্কুল মোড়</p>
     <div class="grid" id="g360Full"></div>
   </section>
 
   <section class="panel" id="customView">
-    <h3 style="margin-bottom:8px;font-size:1.3rem;">🎨 কাস্টম ডিজাইন / ফিট রিকোয়েস্ট</h3>
-    <div style="color:var(--muted);margin-bottom:12px;font-weight:700;">গাড়ির মডেল, ব্যাক-কভার আইডিয়া বা চাবির ডিজাইন লিখে পাঠান (৭২ ঘণ্টায় পিকআপ)।</div>
-    <label style="display:block;font-weight:900;">আপনার নাম</label>
-    <input class="field" id="reqName" placeholder="নাম লিখুন" />
-    <label style="display:block;font-weight:900;margin-top:10px;">মোবাইল নম্বর</label>
-    <input class="field" id="reqPhone" type="tel" placeholder="মোবাইল নম্বর" />
-    <label style="display:block;font-weight:900;margin-top:10px;">কী বানাতে চান?</label>
-    <textarea class="field" id="reqNote" rows="3" placeholder="যেমন: কালো বাইকে রেড ডিক্যাল, iPhone ব্যাক স্কিন..."></textarea>
-    <button class="btn btn-alt" style="margin-top:14px;" onclick="submitCustomRequest()">রিকোয়েস্ট পাঠান</button>
+    <h3>🎨 কাস্টম ডিজাইন / ফিট রিকোয়েস্ট</h3>
+    <p style="color:var(--muted);font-weight:700;margin:6px 0 12px;">গাড়ির মডেল, ব্যাক-কভার আইডিয়া বা চাবির ডিজাইন লিখে পাঠান (৭২ ঘণ্টায় পিকআপ)।</p>
+    <input class="field" id="reqName" placeholder="আপনার নাম" />
+    <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
+    <textarea class="field" id="reqNote" rows="3" placeholder="কী বানাতে চান?"></textarea>
+    <button class="btn btn-order" style="margin-top:12px;width:100%;" id="reqSubmitBtn">রিকোয়েস্ট পাঠান</button>
+    <div id="reqMsg" style="margin-top:10px;font-weight:800;color:var(--ok);"></div>
   </section>
 
   <section class="panel" id="ordersView">
-    <h3 style="margin-bottom:8px;font-size:1.3rem;">📦 আমার পিকআপ অর্ডার (৭২ ঘণ্টা)</h3>
-    <div id="ordersBox" style="color:var(--muted);">এখনও কোনো অর্ডার নেই।</div>
-    <h3 style="margin:18px 0 8px;font-size:1.2rem;">পছন্দের তালিকা</h3>
-    <div id="savedBox" style="color:var(--muted);">এখনও কোনো আইটেম সেভ করা হয়নি।</div>
+    <h3>📦 আমার পিকআপ অর্ডার (৭২ ঘণ্টা)</h3>
+    <div id="ordersBox" style="margin-top:10px;">এখনও কোনো অর্ডার নেই।</div>
+    <h3 style="margin-top:20px;">❤️ পছন্দের তালিকা</h3>
+    <div id="savedBox" style="margin-top:10px;">এখনও কোনো আইটেম সেভ করা হয়নি।</div>
   </section>
 
   <section class="panel" id="settingsView">
-    <h3 style="margin-bottom:10px;font-size:1.3rem;">👤 কাস্টমার প্রোফাইল ও ঠিকানা</h3>
+    <h3>👤 কাস্টমার প্রোফাইল ও ঠিকানা</h3>
     <div class="profile-card">
       <strong>সংরক্ষিত প্রোফাইল</strong>
       <div class="profile-summary" id="profileSummary">এখনও প্রোফাইল সেভ করা হয়নি।</div>
     </div>
-    <label style="display:block;font-weight:900;">পুরো নাম</label>
-    <input class="field" id="custName" placeholder="যেমন: রাহুল মণ্ডল" />
-    <label style="display:block;font-weight:900;margin-top:10px;">মোবাইল নম্বর</label>
-    <input class="field" id="custPhone" type="tel" placeholder="১০ সংখ্যার মোবাইল নম্বর" />
-    <label style="display:block;font-weight:900;margin-top:10px;">গ্রাম / এলাকা / ঠিকানা</label>
-    <input class="field" id="custAddress" placeholder="যেমন: শক্তিপুর, মুর্শিদাবাদ" />
-    <label style="display:block;font-weight:900;margin-top:10px;">পিন কোড</label>
-    <input class="field" id="custPin" type="tel" placeholder="যেমন: 742163" />
-    <label style="display:block;font-weight:900;margin-top:10px;">গাড়ির নম্বর (ঐচ্ছিক)</label>
-    <input class="field" id="custBike" placeholder="যেমন: WB-57..." />
-    <button class="btn btn-alt" style="margin-top:14px;" onclick="saveProfile(true)">প্রোফাইল সেভ করুন</button>
-    <div id="profileMsg" style="margin-top:8px;color:var(--ok);font-weight:900;"></div>
+    <input class="field" id="custName" placeholder="পুরো নাম" />
+    <input class="field" id="custPhone" placeholder="মোবাইল নম্বর" />
+    <input class="field" id="custAddress" placeholder="গ্রাম / এলাকা / ঠিকানা" />
+    <input class="field" id="custPin" placeholder="পিন কোড" />
+    <input class="field" id="custBike" placeholder="গাড়ির নম্বর (ঐচ্ছিক)" />
+    <input class="field" id="custOfferCode" placeholder="অফার কোড (থাকলে দিন)" />
+    <button class="btn btn-order" style="margin-top:12px;width:100%;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
+    <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
 
-    <div class="row" style="margin-top:16px;"><span>আরও বড় লেখা (24px)</span><button class="clear-btn" onclick="toggleFont()">পরিবর্তন</button></div>
+    <div class="row" style="margin-top:16px;"><span>আরও বড় লেখা (23px)</span><button class="clear-btn" id="fontBtn">পরিবর্তন</button></div>
     <div class="row"><span>দোকান</span><strong>Rocky Sticker Ghar</strong></div>
     <div class="row"><span>ঠিকানা</span><span>শক্তিপুর হাই স্কুল মোড়</span></div>
     <div class="row"><span>পিকআপ নিয়ম</span><span>৩ দিনের মধ্যে নিতে হবে</span></div>
@@ -329,54 +340,70 @@
 
   <div class="modal" id="orderModal">
     <div class="modal-box">
-      <h3 style="font-size:1.3rem;margin-bottom:6px;">পিকআপ অর্ডার নিশ্চিত করুন</h3>
-      <div id="orderModalItem" style="font-size:1.1rem;font-weight:900;color:var(--brand);margin-bottom:12px;"></div>
-      <label style="display:block;font-weight:900;">আপনার নাম</label>
-      <input class="field" id="ordName" />
-      <label style="display:block;font-weight:900;margin-top:10px;">মোবাইল নম্বর</label>
-      <input class="field" id="ordPhone" type="tel" />
-      <label style="display:block;font-weight:900;margin-top:10px;">ঠিকানা / নোট</label>
-      <input class="field" id="ordNote" placeholder="ঠিকানা বা গাড়ির নম্বর" />
-      <div style="display:flex;gap:10px;margin-top:16px;">
-        <button class="btn btn-save" onclick="closeOrderModal()">বাতিল</button>
-        <button class="btn btn-order" onclick="submitPickupOrder()">অর্ডার দিন</button>
+      <h3>দোকানে পিকআপ বুক করুন</h3>
+      <div id="orderModalItem" style="margin:8px 0 12px;font-weight:900;color:var(--brand);"></div>
+      <input class="field" id="ordName" placeholder="আপনার নাম" />
+      <input class="field" id="ordPhone" placeholder="মোবাইল নম্বর" />
+      <textarea class="field" id="ordNote" rows="2" placeholder="ঠিকানা / নোট"></textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-save" id="closeOrderBtn">বন্ধ</button>
+        <button class="btn btn-order" id="confirmOrderBtn">পিকআপ অর্ডার নিশ্চিত করুন</button>
       </div>
     </div>
   </div>
 
   <div class="zoom-modal" id="zoomModal">
     <div class="zoom-top">
-      <strong id="zoomTitle" style="font-size:1.1rem;">ছবি জুম (২ আঙুলে টানুন)</strong>
+      <strong id="zoomTitle">ছবি জুম</strong>
       <div style="display:flex;gap:8px;">
-        <button class="clear-btn" onclick="resetZoom()">রিসেট</button>
-        <button class="clear-btn" onclick="closeZoom()">বন্ধ</button>
+        <button class="clear-btn" id="resetZoomBtn">রিসেট</button>
+        <button class="btn btn-order" style="min-height:42px;padding:0 16px;" id="closeZoomBtn">বন্ধ</button>
       </div>
     </div>
-    <div class="zoom-stage" id="zoomStage"><img id="zoomImg" src="" alt="" /></div>
+    <div class="zoom-stage" id="zoomStage">
+      <img id="zoomImg" src="" alt="" />
+    </div>
   </div>
 
   <nav class="dock">
-    <button class="active" id="d-home" onclick="goTab('home')"><span>🏠</span><span>Home</span></button>
-    <button id="d-looks" onclick="goTab('looks')"><span>✨</span><span>Looks</span></button>
-    <button id="d-360" onclick="goTab('shop360')"><span>🧭</span><span>360°</span></button>
-    <button id="d-orders" onclick="goTab('orders')"><span>📦</span><span>Orders</span></button>
-    <button id="d-settings" onclick="goTab('settings')"><span>👤</span><span>Profile</span></button>
+    <button class="active" id="d-home" data-tab="home"><span>🏠</span><span>Home</span></button>
+    <button id="d-looks" data-tab="looks"><span>✨</span><span>Looks</span></button>
+    <button id="d-360" data-tab="shop360"><span>🧭</span><span>360°</span></button>
+    <button id="d-orders" data-tab="orders"><span>📦</span><span>Orders</span></button>
+    <button id="d-settings" data-tab="settings"><span>👤</span><span>Profile</span></button>
   </nav>
 
   <script>
     const FIREBASE_PROJECT = "rocky-sticker-ghar";
     const SHOP_ID = "rocky-sticker-ghar-v4";
     const CATS = ["সব", "হেলমেট", "স্টিকার", "নম্বর প্লেট"];
+    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ctext x='50%25' y='50%25' fill='%23facc15' font-size='22' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'%3ERSG Shop%3C/text%3E%3C/svg%3E";
 
-    let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [];
+    let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {};
     let activeCat = "সব", pendingOrderItem = null;
     let saved = JSON.parse(localStorage.getItem("rsg_saved") || "[]");
     let orders = JSON.parse(localStorage.getItem("rsg_orders") || "[]");
-    let profile = JSON.parse(localStorage.getItem("rsg_profile") || '{"name":"","phone":"","address":"","pin":"","bike":""}');
+    let profile = JSON.parse(localStorage.getItem("rsg_profile") || '{"name":"","phone":"","address":"","pin":"","bike":"","offerCode":""}');
+    let clientUid = localStorage.getItem("rsg_uid");
+    if (!clientUid) {
+      clientUid = "cust_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      localStorage.setItem("rsg_uid", clientUid);
+    }
 
     const docUrl = p => `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/${p}`;
-    const toggleDrawer = open => { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); };
-    const toggleFont = () => document.documentElement.classList.toggle("ultra-font");
+    const normCat = c => (c || "").trim();
+    const escAttr = s => String(s || "").replace(/"/g, "&quot;");
+
+    function setFallbackImg(img) {
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+    }
+    setFallbackImg(brandLogo);
+    brandLogo.src = FALLBACK_IMG;
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
 
     function goTab(tab) {
       ["home", "looks", "shop360", "custom", "orders", "settings"].forEach(t => {
@@ -388,33 +415,71 @@
       document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
       const map = { home: "d-home", looks: "d-looks", shop360: "d-360", orders: "d-orders", settings: "d-settings" };
       if (map[tab]) document.getElementById(map[tab]).classList.add("active");
+      document.querySelectorAll(".drawer .d-item").forEach(d => d.classList.toggle("active", d.dataset.tab === tab));
       if (tab === "orders") renderOrders();
       if (tab === "shop360") render360();
       if (tab === "looks") renderLooks();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function setCat(cat) { activeCat = cat; goTab("home"); renderPills(); renderTiles(); renderProducts(); }
-    function clearQ() { q.value = ""; renderProducts(); }
+    function setCat(cat) {
+      activeCat = normCat(cat) || "সব";
+      goTab("home");
+      renderPills();
+      renderTiles();
+      renderProducts();
+    }
 
-    function saveProfile(showMsg = false) {
-      profile = {
-        name: custName.value.trim(),
-        phone: custPhone.value.trim(),
-        address: custAddress.value.trim(),
-        pin: custPin.value.trim(),
-        bike: custBike.value.trim()
-      };
-      localStorage.setItem("rsg_profile", JSON.stringify(profile));
-      renderProfileSummary();
-      if (showMsg) {
-        profileMsg.textContent = "প্রোফাইল ও ঠিকানা সেভ হয়েছে।";
-        setTimeout(() => profileMsg.textContent = "", 2500);
+    function renderVipOffer() {
+      const code = (profile.offerCode || custOfferCode.value || "").trim().toUpperCase();
+      const phone = (profile.phone || "").trim();
+      const match = (code && vipOffers[code]) || (phone && vipOffers[phone]);
+      if (match) {
+        vipOfferText.textContent = String(match);
+        vipOfferBox.classList.add("show");
+      } else {
+        vipOfferBox.classList.remove("show");
       }
     }
 
     function renderProfileSummary() {
       const parts = [profile.name, profile.phone, profile.address, profile.pin ? "PIN " + profile.pin : "", profile.bike].filter(Boolean);
       profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি।";
+      renderVipOffer();
+    }
+
+    async function saveProfile(showMsg = false) {
+      profile = {
+        name: custName.value.trim(),
+        phone: custPhone.value.trim(),
+        address: custAddress.value.trim(),
+        pin: custPin.value.trim(),
+        bike: custBike.value.trim(),
+        offerCode: custOfferCode.value.trim().toUpperCase()
+      };
+      localStorage.setItem("rsg_profile", JSON.stringify(profile));
+      renderProfileSummary();
+      try {
+        await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/customers/${encodeURIComponent(clientUid)}`), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: {
+              uid: { stringValue: clientUid },
+              name: { stringValue: profile.name },
+              phone: { stringValue: profile.phone },
+              address: { stringValue: profile.address },
+              pin: { stringValue: profile.pin },
+              bike: { stringValue: profile.bike },
+              updatedAt: { stringValue: new Date().toISOString() }
+            }
+          })
+        });
+      } catch (_) {}
+      if (showMsg) {
+        profileMsg.textContent = "প্রোফাইল ও ঠিকানা সেভ হয়েছে।";
+        setTimeout(() => profileMsg.textContent = "", 2500);
+      }
     }
 
     function openOrderModal(item) {
@@ -425,73 +490,112 @@
       ordNote.value = [profile.address, profile.bike].filter(Boolean).join(" • ");
       orderModal.classList.add("open");
     }
-    function closeOrderModal() { orderModal.classList.remove("open"); pendingOrderItem = null; }
+
+    function closeOrderModal() {
+      orderModal.classList.remove("open");
+      pendingOrderItem = null;
+    }
 
     async function sendOrderDoc(payload) {
-      try {
-        await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders`), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: payload })
-        });
-      } catch (_) {}
+      const res = await fetch(docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: payload })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
     }
 
     async function submitPickupOrder() {
       if (!pendingOrderItem) return;
-      const now = Date.now(), exp = new Date(now + 72 * 3600 * 1000).toISOString();
+      const now = Date.now();
+      const exp = new Date(now + 72 * 3600 * 1000).toISOString();
+      const token = "RSG-" + String(now).slice(-6);
       const rec = {
         id: pendingOrderItem.id || now,
+        token,
         name: pendingOrderItem.name,
         customerName: ordName.value.trim() || "কাস্টমার",
         phone: ordPhone.value.trim(),
         note: ordNote.value.trim(),
         time: new Date(now).toLocaleTimeString("bn-IN"),
-        expiresAt: exp
+        expiresAt: exp,
+        status: "pending_pickup"
       };
-      orders.unshift(rec); localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      await sendOrderDoc({
-        itemId: { stringValue: String(rec.id) },
-        itemName: { stringValue: rec.name },
-        customerName: { stringValue: rec.customerName },
-        phone: { stringValue: rec.phone },
-        address: { stringValue: profile.address || "" },
-        note: { stringValue: rec.note },
-        status: { stringValue: "pending_pickup" },
-        createdAt: { stringValue: new Date(now).toISOString() },
-        expiresAt: { stringValue: exp }
-      });
-      closeOrderModal(); renderOrders(); goTab("orders");
+      orders.unshift(rec);
+      localStorage.setItem("rsg_orders", JSON.stringify(orders));
+      try {
+        await sendOrderDoc({
+          customerUid: { stringValue: clientUid },
+          token: { stringValue: token },
+          itemId: { stringValue: String(rec.id) },
+          itemName: { stringValue: rec.name },
+          customerName: { stringValue: rec.customerName },
+          phone: { stringValue: rec.phone },
+          address: { stringValue: profile.address || "" },
+          note: { stringValue: rec.note },
+          status: { stringValue: "pending_pickup" },
+          createdAt: { stringValue: new Date(now).toISOString() },
+          expiresAt: { stringValue: exp }
+        });
+      } catch (_) {}
+      closeOrderModal();
+      renderOrders();
+      goTab("orders");
     }
 
     async function submitCustomRequest() {
-      const note = reqNote.value.trim(); if (!note) return;
-      const now = Date.now(), exp = new Date(now + 72 * 3600 * 1000).toISOString();
-      const rec = { id: "REQ-" + now, name: "কাস্টম রিকোয়েস্ট: " + note.slice(0, 32), time: new Date(now).toLocaleTimeString("bn-IN"), expiresAt: exp };
-      orders.unshift(rec); localStorage.setItem("rsg_orders", JSON.stringify(orders));
-      await sendOrderDoc({
-        itemId: { stringValue: rec.id },
-        itemName: { stringValue: rec.name },
-        customerName: { stringValue: reqName.value.trim() || profile.name || "কাস্টমার" },
-        phone: { stringValue: reqPhone.value.trim() || profile.phone || "" },
-        address: { stringValue: profile.address || "" },
-        note: { stringValue: note },
-        status: { stringValue: "pending_pickup" },
-        createdAt: { stringValue: new Date(now).toISOString() },
-        expiresAt: { stringValue: exp }
-      });
-      reqNote.value = ""; renderOrders(); goTab("orders");
+      const note = reqNote.value.trim();
+      if (!note) return;
+      const now = Date.now();
+      const exp = new Date(now + 72 * 3600 * 1000).toISOString();
+      const token = "REQ-" + String(now).slice(-6);
+      const rec = {
+        id: token,
+        token,
+        name: "কাস্টম: " + note.slice(0, 36),
+        time: new Date(now).toLocaleTimeString("bn-IN"),
+        expiresAt: exp,
+        status: "pending_pickup"
+      };
+      orders.unshift(rec);
+      localStorage.setItem("rsg_orders", JSON.stringify(orders));
+      try {
+        await sendOrderDoc({
+          customerUid: { stringValue: clientUid },
+          token: { stringValue: token },
+          itemId: { stringValue: token },
+          itemName: { stringValue: rec.name },
+          customerName: { stringValue: reqName.value.trim() || profile.name || "কাস্টমার" },
+          phone: { stringValue: reqPhone.value.trim() || profile.phone || "" },
+          address: { stringValue: profile.address || "" },
+          note: { stringValue: note },
+          status: { stringValue: "pending_pickup" },
+          createdAt: { stringValue: new Date(now).toISOString() },
+          expiresAt: { stringValue: exp }
+        });
+      } catch (_) {}
+      reqNote.value = "";
+      reqMsg.textContent = `রিকোয়েস্ট সেভ হয়েছে • টোকেন: ${token}`;
+      renderOrders();
+    }
+
+    function cancelOrder(token) {
+      orders = orders.map(o => o.token === token ? { ...o, status: "cancelled" } : o);
+      localStorage.setItem("rsg_orders", JSON.stringify(orders));
+      renderOrders();
     }
 
     function toggleSave(id) {
       saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
       localStorage.setItem("rsg_saved", JSON.stringify(saved));
-      renderProducts(); renderOrders();
+      renderProducts();
+      renderOrders();
     }
 
     function renderPills() {
-      pills.innerHTML = CATS.map(c => `<button class="pill ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("");
+      pills.innerHTML = CATS.map(c => `<button class="pill ${c === activeCat ? "active" : ""}" data-cat="${escAttr(c)}">${c}</button>`).join("");
     }
+
     function renderTiles() {
       const t = [
         { l: "হেলমেট", c: "হেলমেট" },
@@ -499,7 +603,7 @@
         { l: "প্লেট", c: "নম্বর প্লেট" },
         { l: "সব", c: "সব" }
       ];
-      catTiles.innerHTML = t.map(x => `<div class="cat-card ${activeCat === x.c ? "active" : ""}" onclick="setCat('${x.c}')"><img src="icon-192.png" alt="" /><div>${x.l}</div></div>`).join("");
+      catTiles.innerHTML = t.map(x => `<div class="cat-card ${activeCat === x.c ? "active" : ""}" data-cat="${escAttr(x.c)}"><img src="${FALLBACK_IMG}" alt="" /><div>${x.l}</div></div>`).join("");
     }
 
     function renderPosters() {
@@ -508,71 +612,78 @@
         { tag: "OFFER", title: "BIKE & SKIN FIT", desc: "দোকানে এসে ফিট করান", targetCategory: "স্টিকার" },
         { tag: "HELMET", title: "NEW VISORS", desc: "নতুন কালেকশন এসেছে", targetCategory: "হেলমেট" }
       ];
-      posterRail.innerHTML = use.map((b, i) => `
-        <div class="poster ${i % 2 ? "alt" : ""}" style="${b.photo ? `background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.72)),url('${b.photo}')` : ""}">
-          <span class="tag">${b.tag || "PROMO"}</span>
-          <div><div class="title">${b.title || ""}</div><div class="desc">${b.desc || ""}</div></div>
-          <button class="cta" onclick="setCat('${b.targetCategory || "সব"}')">দেখুন</button>
-        </div>`).join("");
+      posterRail.innerHTML = use.map((b, i) => {
+        const bg = b.photo ? `background-image:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.76)),url('${escAttr(b.photo)}')` : "";
+        return `<div class="poster ${i % 2 ? "alt" : ""}" style="${bg}"><span class="tag">${b.tag || "PROMO"}</span><div><div class="title">${b.title || ""}</div><div class="desc">${b.desc || ""}</div></div><button class="cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
+      }).join("");
     }
 
     function renderLooks() {
-      if (!lookbook.length) {
-        const empty = `<div style="color:var(--muted);font-weight:800;">POS থেকে লুকবুক/ফিট ছবি পাঠালে এখানে দেখাবে।</div>`;
-        looksHome.innerHTML = empty; looksFull.innerHTML = empty;
-        return;
-      }
-      const html = lookbook.map(x => `
-        <div class="look-card" onclick='openZoom(${JSON.stringify(x.photo)}, ${JSON.stringify(x.title || "লুকবুক")})' ondblclick='openZoom(${JSON.stringify(x.photo)}, ${JSON.stringify(x.title || "লুকবুক")}, 2.5)'>
-          <img src="${x.photo}" alt="" />
-          <div class="body"><strong>${x.title || "ফিট আইডিয়া"}</strong><small>${x.sub || ""}</small></div>
-        </div>`).join("");
-      looksHome.innerHTML = html; looksFull.innerHTML = html;
+      const empty = `<div style="color:var(--muted);font-weight:800;">লুকবুক ছবি সিঙ্ক হলে এখানে দেখাবে।</div>`;
+      if (!lookbook.length) { looksHome.innerHTML = empty; looksFull.innerHTML = empty; return; }
+      const html = lookbook.map((x, idx) => `<div class="look-card" data-zoom-type="look" data-zoom-idx="${idx}"><img src="${escAttr(x.photo || FALLBACK_IMG)}" alt="" /><div class="body"><strong>${x.title || "ফিট আইডিয়া"}</strong><small>${x.sub || ""}</small></div></div>`).join("");
+      looksHome.innerHTML = html;
+      looksFull.innerHTML = html;
+      document.querySelectorAll(".look-card img").forEach(setFallbackImg);
     }
 
     function renderProducts() {
       const qVal = q.value.trim().toLowerCase();
       const inStock = liveProducts.filter(p => p && p.photo && p.inStock !== false);
       const list = inStock.filter(p => {
-        const catOk = activeCat === "সব" || (p.cat || "") === activeCat;
-        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || (p.cat || "").toLowerCase().includes(qVal);
+        const catOk = activeCat === "সব" || normCat(p.cat) === activeCat;
+        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || normCat(p.cat).toLowerCase().includes(qVal);
         return catOk && qOk;
       });
       totalItems.textContent = `${list.length}টি আইটেম`;
-      grid.innerHTML = list.length ? list.map(p => {
+      if (!list.length) {
+        grid.innerHTML = `<div style="color:var(--muted);padding:14px;font-weight:800;">এই ক্যাটাগরিতে স্টক সিঙ্ক হলে এখানে দেখাবে।</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((p, idx) => {
         const isSaved = saved.includes(p.id);
-        const hd = p.photoHd || p.photo;
         const ribbonHtml = p.ribbon ? `<span class="discount-ribbon">${p.ribbon}</span>` : "";
         return `
           <div class="prod">
             <div class="prod-media">
               ${ribbonHtml}
-              <img src="${p.photo}" alt="" onclick='openZoom(${JSON.stringify(hd)}, ${JSON.stringify(p.name || "")})' ondblclick='openZoom(${JSON.stringify(hd)}, ${JSON.stringify(p.name || "")}, 2.5)' />
+              <img src="${escAttr(p.photo)}" alt="" data-zoom-type="prod" data-zoom-idx="${idx}" />
             </div>
             <div class="prod-title">${p.name || "স্টক আইটেম"}</div>
             <span class="stock-badge">স্টকে আছে</span>
             <div class="prod-actions">
-              <button class="btn btn-save" onclick="toggleSave('${p.id}')">${isSaved ? "সেভড" : "পছন্দ"}</button>
-              <button class="btn btn-order" onclick='openOrderModal(${JSON.stringify({ id: p.id, name: p.name || "স্টক আইটেম" })})'>অর্ডার (৩ দিন)</button>
+              <button class="btn btn-save" data-save-id="${escAttr(p.id)}">${isSaved ? "সেভড" : "পছন্দ"}</button>
+              <button class="btn btn-order" data-order-idx="${idx}">পিকআপ বুক (৭২h)</button>
             </div>
           </div>`;
-      }).join("") : `<div style="color:var(--muted);padding:14px;font-weight:800;">POS থেকে স্টক সিঙ্ক হলে বা এই ক্যাটাগরিতে মাল থাকলে এখানে দেখাবে।</div>`;
+      }).join("");
+      grid.dataset.rendered = JSON.stringify(list.map(p => ({ id: p.id, name: p.name || "স্টক আইটেম", photo: p.photoHd || p.photo })));
+      grid.querySelectorAll("img").forEach(setFallbackImg);
     }
 
     function render360() {
-      const html = gallery360.map(g => `
-        <div class="g360-card" onclick='openZoom(${JSON.stringify(g.photo)}, ${JSON.stringify(g.label || "দোকান ভিউ")})' ondblclick='openZoom(${JSON.stringify(g.photo)}, ${JSON.stringify(g.label || "দোকান ভিউ")}, 2.5)'>
-          <img src="${g.photo}" alt="" />
-          <div>${g.label || "দোকান ভিউ"}</div>
-        </div>`).join("");
-      g360Home.innerHTML = html || `<div style="color:var(--muted);font-weight:800;">POS থেকে ৩৬০° ছবি যোগ করলে এখানে দেখাবে।</div>`;
-      g360Full.innerHTML = html || `<div style="color:var(--muted);font-weight:800;">এখনও কোনো ৩৬০° ছবি যুক্ত হয়নি।</div>`;
+      const empty = `<div style="color:var(--muted);font-weight:800;">৩৬০° ছবি সিঙ্ক হলে এখানে দেখাবে।</div>`;
+      if (!gallery360.length) { g360Home.innerHTML = empty; g360Full.innerHTML = empty; return; }
+      const html = gallery360.map((g, idx) => `<div class="g360-card" data-zoom-type="g360" data-zoom-idx="${idx}"><img src="${escAttr(g.photo || FALLBACK_IMG)}" alt="" /><div class="body"><strong>${g.label || "দোকান ভিউ"}</strong></div></div>`).join("");
+      g360Home.innerHTML = html;
+      g360Full.innerHTML = html;
+      document.querySelectorAll(".g360-card img").forEach(setFallbackImg);
     }
 
     function renderOrders() {
-      ordersBox.innerHTML = orders.length ? orders.map(o => `<div class="row"><strong>${o.name}</strong><span>${o.time} • ৩ দিন পিকআপ</span></div>`).join("") : "এখনও কোনো অর্ডার নেই।";
+      const now = Date.now();
+      const activeOrders = orders.filter(o => !o.expiresAt || new Date(o.expiresAt).getTime() > now);
+      ordersBox.innerHTML = activeOrders.length
+        ? activeOrders.map(o => {
+            const isCancelled = o.status === "cancelled";
+            return `<div class="row"><div><strong>${o.name}</strong><div style="font-size:0.86rem;color:var(--muted);font-weight:700;">টোকেন: ${o.token || o.id} • ${o.time} • ${isCancelled ? "বাতিল" : "৭২h পিকআপ"}</div></div>${isCancelled ? "" : `<button class="btn-cancel" data-cancel-token="${escAttr(o.token || o.id)}">বাতিল</button>`}</div>`;
+          }).join("")
+        : "এখনও কোনো অর্ডার নেই।";
+
       const sItems = liveProducts.filter(p => saved.includes(p.id));
-      savedBox.innerHTML = sItems.length ? sItems.map(p => `<div class="row"><strong>${p.name}</strong><button class="clear-btn" onclick='openOrderModal(${JSON.stringify({ id: p.id, name: p.name })})'>অর্ডার</button></div>`).join("") : "এখনও কোনো আইটেম সেভ করা হয়নি।";
+      savedBox.innerHTML = sItems.length
+        ? sItems.map(p => `<div class="row"><strong>${p.name}</strong><button class="clear-btn" data-save-order-id="${escAttr(p.id)}">পিকআপ</button></div>`).join("")
+        : "এখনও কোনো আইটেম সেভ করা হয়নি।";
     }
 
     async function syncPublicCatalog(manual = false) {
@@ -585,25 +696,43 @@
         gallery360 = JSON.parse(f.shopGallery360Json?.stringValue || "[]");
         promoBanners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
         lookbook = JSON.parse(f.lookbookJson?.stringValue || "[]");
+        vipOffers = JSON.parse(f.vipOffersJson?.stringValue || "{}");
         if (f.offerTitle?.stringValue) offerTitle.textContent = f.offerTitle.stringValue;
         if (f.offerText?.stringValue) offerSub.textContent = f.offerText.stringValue;
+        localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, gallery360, promoBanners, lookbook, vipOffers }));
         syncStatus.textContent = "লাইভ";
       } catch (_) {
-        syncStatus.textContent = "অফলাইন";
+        const cached = JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null");
+        if (cached) {
+          ({ liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {} } = cached);
+        }
+        syncStatus.textContent = "অফলাইন (ক্যাশ)";
       }
-      renderPosters(); renderLooks(); renderProducts(); render360();
+      renderVipOffer();
+      renderPosters();
+      renderLooks();
+      renderProducts();
+      render360();
     }
 
     /* Zoom Lightbox */
     let zScale = 1, zStart = 0, zPanX = 0, zPanY = 0, zLastX = 0, zLastY = 0;
-    function applyZoom() { zoomImg.style.transform = `translate(${zPanX}px, ${zPanY}px) scale(${zScale})`; }
+    function clampPan() {
+      const maxX = Math.max(0, (zScale - 1) * 160);
+      const maxY = Math.max(0, (zScale - 1) * 160);
+      zPanX = Math.min(maxX, Math.max(-maxX, zPanX));
+      zPanY = Math.min(maxY, Math.max(-maxY, zPanY));
+    }
+    function applyZoom() { clampPan(); zoomImg.style.transform = `translate(${zPanX}px, ${zPanY}px) scale(${zScale})`; }
     function resetZoom() { zScale = 1; zPanX = 0; zPanY = 0; applyZoom(); }
     function openZoom(src, title, initialScale = 1) {
-      zoomImg.src = src; zoomTitle.textContent = title || "ছবি জুম";
+      zoomImg.src = src || FALLBACK_IMG;
+      zoomTitle.textContent = title || "ছবি জুম";
       zScale = initialScale; zPanX = 0; zPanY = 0; applyZoom();
       zoomModal.classList.add("open");
     }
     function closeZoom() { zoomModal.classList.remove("open"); resetZoom(); }
+    setFallbackImg(zoomImg);
 
     zoomStage.addEventListener("touchstart", e => {
       if (e.touches.length === 2) zStart = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
@@ -620,10 +749,71 @@
     }, { passive: true });
     zoomImg.addEventListener("dblclick", () => { zScale > 1 ? resetZoom() : (zScale = 2.5, applyZoom()); });
 
-    custName.value = profile.name || ""; custPhone.value = profile.phone || "";
-    custAddress.value = profile.address || ""; custPin.value = profile.pin || ""; custBike.value = profile.bike || "";
+    /* Delegated Events */
+    menuBtn.addEventListener("click", () => toggleDrawer(true));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+    clearBtn.addEventListener("click", () => { q.value = ""; renderProducts(); });
+    q.addEventListener("input", renderProducts);
+    refreshBtn.addEventListener("click", () => syncPublicCatalog(true));
+    saveProfileBtn.addEventListener("click", () => saveProfile(true));
+    fontBtn.addEventListener("click", () => document.documentElement.classList.toggle("ultra-font"));
+    reqSubmitBtn.addEventListener("click", submitCustomRequest);
+    closeOrderBtn.addEventListener("click", closeOrderModal);
+    confirmOrderBtn.addEventListener("click", submitPickupOrder);
+    resetZoomBtn.addEventListener("click", resetZoom);
+    closeZoomBtn.addEventListener("click", closeZoom);
+
+    document.addEventListener("click", e => {
+      const tabEl = e.target.closest("[data-tab]");
+      if (tabEl) { toggleDrawer(false); goTab(tabEl.dataset.tab); return; }
+      const catEl = e.target.closest("[data-cat]");
+      if (catEl) { toggleDrawer(false); setCat(catEl.dataset.cat); return; }
+      const saveEl = e.target.closest("[data-save-id]");
+      if (saveEl) { toggleSave(saveEl.dataset.saveId); return; }
+      const ordEl = e.target.closest("[data-order-idx]");
+      if (ordEl) {
+        const list = JSON.parse(grid.dataset.rendered || "[]");
+        const item = list[Number(ordEl.dataset.orderIdx)];
+        if (item) openOrderModal(item);
+        return;
+      }
+      const saveOrdEl = e.target.closest("[data-save-order-id]");
+      if (saveOrdEl) {
+        const item = liveProducts.find(p => String(p.id) === String(saveOrdEl.dataset.saveOrderId));
+        if (item) openOrderModal(item);
+        return;
+      }
+      const cancelEl = e.target.closest("[data-cancel-token]");
+      if (cancelEl) { cancelOrder(cancelEl.dataset.cancelToken); return; }
+      const zoomEl = e.target.closest("[data-zoom-type]");
+      if (zoomEl) {
+        const type = zoomEl.dataset.zoomType;
+        const idx = Number(zoomEl.dataset.zoomIdx);
+        if (type === "prod") {
+          const list = JSON.parse(grid.dataset.rendered || "[]");
+          const item = list[idx];
+          if (item) openZoom(item.photo, item.name);
+        } else if (type === "look" && lookbook[idx]) {
+          openZoom(lookbook[idx].photo, lookbook[idx].title);
+        } else if (type === "g360" && gallery360[idx]) {
+          openZoom(gallery360[idx].photo, gallery360[idx].label);
+        }
+      }
+    });
+
+    custName.value = profile.name || "";
+    custPhone.value = profile.phone || "";
+    custAddress.value = profile.address || "";
+    custPin.value = profile.pin || "";
+    custBike.value = profile.bike || "";
+    custOfferCode.value = profile.offerCode || "";
     renderProfileSummary();
-    renderPills(); renderTiles(); renderPosters(); renderLooks(); renderProducts(); renderOrders();
+    renderPills();
+    renderTiles();
+    renderPosters();
+    renderLooks();
+    renderProducts();
+    renderOrders();
     syncPublicCatalog();
     setInterval(() => syncPublicCatalog(false), 25000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) syncPublicCatalog(false); });
