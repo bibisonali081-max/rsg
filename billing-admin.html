@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রকি স্টিকার ঘর — বিলিং কন্ট্রোল ও লাইভ ডক</title>
+  <style>
+    :root { --primary:#b91c1c; --teal:#0f766e; --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Noto Sans Bengali",system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+    .topbar { background:var(--primary); padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+    .topbar h1 { font-size:18px; font-weight:900; }
+    .bar-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    button, input, select, textarea { font-size:15px; border-radius:10px; border:1px solid var(--line); }
+    button { cursor:pointer; font-weight:800; padding:10px 14px; background:#334155; color:#fff; }
+    .btn-ok { background:#15803d; border-color:#15803d; }
+    .btn-teal { background:var(--teal); border-color:var(--teal); }
+    .btn-danger { background:#991b1b; border-color:#991b1b; }
+    .workspace { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:14px; padding:14px; flex:1; }
+    @media (max-width:960px) { .workspace { grid-template-columns:1fr; } }
+    .pane { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:12px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:600px) { .grid2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:13px; color:var(--muted); font-weight:800; margin-bottom:4px; }
+    input, select, textarea { width:100%; padding:10px 12px; background:#0f172a; color:#fff; }
+    .item-list { max-height:320px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    .item-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); }
+    .item-row:last-child { border-bottom:none; }
+    .thumb { width:52px; height:52px; border-radius:8px; object-fit:cover; background:#0f172a; flex:0 0 auto; }
+    .preview-frame { width:100%; min-height:640px; border:2px solid var(--line); border-radius:16px; background:#fff; }
+    .status { font-size:14px; font-weight:800; color:#fde047; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>রকি স্টিকার ঘর — বিলিং কন্ট্রোল ডক</h1>
+      <div class="status" id="statusMsg">রেডি • আনলিমিটেড আইটেম ও লাইভ প্রিভিউ</div>
+    </div>
+    <div class="bar-actions">
+      <button class="btn-teal" id="exportJsonBtn">JSON কপি</button>
+      <button class="btn-ok" id="pushLiveBtn">লাইভ পুশ করুন</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane">
+      <h2 style="font-size:17px;">নতুন মাল / সার্ভিস / লিস্ট যোগ করুন</h2>
+      <div class="grid2">
+        <div>
+          <label>আইটেমের নাম</label>
+          <input id="pName" placeholder="যেমন: ত্রিশূল বাইক চাবি / বনেট র‍্যাপ" />
+        </div>
+        <div>
+          <label>ক্যাটাগরি</label>
+          <select id="pCat">
+            <option>গাড়ির ডিজাইন</option>
+            <option>স্টিকার</option>
+            <option>হেডলাইট ও লাইট</option>
+            <option>হেলমেট</option>
+            <option>নম্বর প্লেট</option>
+            <option>চাবি ও প্রিন্ট</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label>রিবন / ব্যাজ</label>
+          <input id="pRibbon" placeholder="যেমন: স্টকে আছে / নতুন" />
+        </div>
+        <div>
+          <label>ফিটিং অপশন (কমা দিয়ে)</label>
+          <input id="pFits" value="স্ট্যান্ডার্ড ফিট, দোকানে ফিটিং, কাস্টম কাট" />
+        </div>
+      </div>
+      <div>
+        <label>ছবি (ফাইল বাছুন অথবা URL দিন)</label>
+        <div class="grid2">
+          <input type="file" id="pFile" accept="image/*" />
+          <input id="pPhotoUrl" placeholder="https://... (ঐচ্ছিক)" />
+        </div>
+      </div>
+      <div>
+        <label>বিবরণ</label>
+        <textarea id="pDesc" rows="2" placeholder="শক্তিপুর হাই স্কুল মোড়ে ফিটিং ও পিকআপ তথ্য"></textarea>
+      </div>
+      <div class="bar-actions">
+        <button class="btn-ok" id="addItemBtn">+ লিস্টে যোগ করুন (আনলিমিটেড)</button>
+        <button id="clearFormBtn">ফর্ম খালি করুন</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <h3 style="font-size:15px;">বর্তমান লিস্ট (<span id="itemCount">0</span>)</h3>
+        <input id="filterInput" placeholder="লিস্টে খুঁজুন..." style="max-width:220px;padding:7px 10px;" />
+      </div>
+      <div class="item-list" id="itemList"></div>
+    </section>
+
+    <section class="pane">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="font-size:17px;">কাস্টমার অ্যাপ লাইভ স্ক্রিন</h2>
+        <button id="reloadFrameBtn">স্ক্রিন রিফ্রেশ</button>
+      </div>
+      <iframe id="liveFrame" class="preview-frame" src="./index.html"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const PROJECT_ID = "rocky-sticker-ghar";
+    const SHOP_ID = "rocky-sticker-ghar-v4";
+    const STORAGE_KEY = "rsg_billing_items_v1";
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let uploadedDataUrl = "";
+
+    const $ = id => document.getElementById(id);
+    const setStatus = t => { $("statusMsg").textContent = t; };
+
+    function renderList() {
+      const q = $("filterInput").value.trim().toLowerCase();
+      const filtered = items.filter(x => !q || (x.name || "").toLowerCase().includes(q) || (x.cat || "").toLowerCase().includes(q));
+      $("itemCount").textContent = String(items.length);
+      $("itemList").innerHTML = filtered.length ? filtered.map((x, i) => `
+        <div class="item-row">
+          <div style="display:flex;gap:10px;align-items:center;min-width:0;">
+            <img class="thumb" src="${x.photos?.[0] || ""}" alt="" />
+            <div style="min-width:0;">
+              <div style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${x.name}</div>
+              <div style="font-size:12px;color:#94a3b8;">${x.cat} • ${x.ribbon || "স্টক"}</div>
+            </div>
+          </div>
+          <button class="btn-danger" data-del="${i}">মুছুন</button>
+        </div>
+      `).join("") : `<div style="padding:14px;color:#94a3b8;">কোনো আইটেম নেই। বাম পাশ থেকে যোগ করুন।</div>`;
+    }
+
+    function sendToPreview() {
+      const frame = $("liveFrame");
+      const payload = { items, promoBanners: [], lookbook: [], shopGallery360: [] };
+      localStorage.setItem("rsg_catalog_cache", JSON.stringify({
+        liveProducts: items, gallery360: [], promoBanners: [], lookbook: [], vipOffers: {}
+      }));
+      frame.contentWindow?.postMessage({ type: "RSG_BILLING_SYNC", payload }, "*");
+    }
+
+    $("pFile").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedDataUrl = String(reader.result || ""); setStatus("ছবি ফর্মের সাথে যুক্ত হয়েছে"); };
+      reader.readAsDataURL(file);
+    });
+
+    $("addItemBtn").onclick = () => {
+      const name = $("pName").value.trim();
+      if (!name) return alert("আগে আইটেমের নাম লিখুন।");
+      const photo = $("pPhotoUrl").value.trim() || uploadedDataUrl || "";
+      const item = {
+        id: "rsg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        name,
+        cat: $("pCat").value,
+        ribbon: $("pRibbon").value.trim() || "স্টকে আছে",
+        desc: $("pDesc").value.trim() || "শক্তিপুর হাই স্কুল মোড়ে সরাসরি ফিটিং ও পিকআপ।",
+        photos: photo ? [photo] : [],
+        fitOptions: $("pFits").value.split(",").map(s => s.trim()).filter(Boolean),
+        inStock: true
+      };
+      items.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderList();
+      sendToPreview();
+      setStatus(`"${name}" যোগ হয়েছে (${items.length}টি আইটেম)`);
+    };
+
+    $("clearFormBtn").onclick = () => { $("pName").value = $("pRibbon").value = $("pPhotoUrl").value = $("pDesc").value = ""; $("pFile").value = ""; uploadedDataUrl = ""; };
+    $("filterInput").oninput = renderList;
+    $("itemList").onclick = e => {
+      const btn = e.target.closest("[data-del]");
+      if (!btn) return;
+      items.splice(Number(btn.dataset.del), 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderList();
+      sendToPreview();
+    };
+
+    $("reloadFrameBtn").onclick = () => { $("liveFrame").src = "./index.html?t=" + Date.now(); };
+    $("exportJsonBtn").onclick = () => { navigator.clipboard?.writeText(JSON.stringify(items, null, 2)); setStatus("JSON ক্লিপবোর্ডে কপি হয়েছে"); };
+
+    $("pushLiveBtn").onclick = async () => {
+      sendToPreview();
+      setStatus("Firestore-এ লাইভ পুশ হচ্ছে...");
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`;
+        const res = await fetch(url, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: { itemsJson: { stringValue: JSON.stringify(items) }, updatedAt: { stringValue: new Date().toISOString() } } })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setStatus("লাইভ আপডেট সফল হয়েছে!");
+      } catch (err) {
+        setStatus("লোকাল প্রিভিউ আপডেট হয়েছে; ক্লাউড পুশ করতে Rules/Auth চেক করুন (" + err.message + ")");
+      }
+    };
+
+    $("liveFrame").addEventListener("load", sendToPreview);
+    renderList();
+  </script>
+</body>
+</html>
