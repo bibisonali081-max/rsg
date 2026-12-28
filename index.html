@@ -15,134 +15,138 @@
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
-      --line: #cbd5e1;
+      --line: #e2e8f0;
       --ok: #15803d;
-      --fs-base: 19px;
-      --r-lg: 18px;
-      --r-md: 14px;
-      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      --fs-base: 18px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
-    html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-x: none; }
-    html.ultra-font { --fs-base: 22px; }
+    html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-x: none; touch-action: manipulation; }
+    html.ultra-font { --fs-base: 21px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 176px; line-height: 1.55; }
+    body { background: var(--bg); color: var(--ink); overflow-x: hidden; padding-bottom: 168px; line-height: 1.5; touch-action: manipulation; }
     button, input, textarea, select { font-size: 16px; }
-    .svg-ico { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico.fill { fill: currentColor; stroke: none; }
 
     /* Splash */
     .splash { position: fixed; inset: 0; z-index: 240; background: linear-gradient(160deg, var(--primary-2), var(--primary)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: opacity .3s ease, visibility .3s ease; }
     .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-badge { width: 92px; height: 92px; border-radius: 26px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2rem; font-weight: 900; }
+    .splash-badge { width: 90px; height: 90px; border-radius: 24px; background: #fff; color: var(--primary); display: grid; place-items: center; font-size: 2rem; font-weight: 900; }
 
     /* App Bar */
-    .appbar { position: sticky; top: 0; z-index: 40; background: var(--primary); color: #fff; padding: 12px 14px; box-shadow: var(--shadow); }
-    .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .icon-btn { width: 50px; height: 50px; border-radius: 14px; border: none; background: rgba(255,255,255,.18); color: #fff; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
-    .app-title { font-size: 1.18rem; font-weight: 900; line-height: 1.2; white-space: nowrap; }
-    .app-sub { font-size: 0.84rem; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
-    .status-chip { font-size: 0.82rem; font-weight: 900; padding: 8px 12px; border-radius: 999px; background: rgba(15,23,42,.42); border: 1px solid rgba(255,255,255,.28); white-space: nowrap; cursor: pointer; color: #fff; }
-    .search-pill { margin-top: 10px; background: #fff; border-radius: 14px; padding: 5px 7px 5px 14px; display: flex; align-items: center; gap: 8px; }
-    .search-pill input { flex: 1; border: none; outline: none; min-height: 46px; color: var(--ink); font-weight: 700; background: transparent; }
-    .search-pill button { border: none; background: var(--teal); color: #fff; font-weight: 900; padding: 10px 14px; border-radius: 11px; font-size: 0.92rem; cursor: pointer; min-height: 44px; }
+    .appbar { position: sticky; top: 0; z-index: 40; background: var(--primary); color: #fff; padding: 10px 12px; box-shadow: var(--shadow); }
+    .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .appbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .icon-btn { width: 46px; height: 46px; border-radius: 12px; border: none; background: rgba(255,255,255,.18); color: #fff; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
+    .app-title { font-size: 1.12rem; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+    .app-sub { font-size: 0.78rem; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
+    .status-chip { font-size: 0.78rem; font-weight: 900; padding: 7px 11px; border-radius: 999px; background: rgba(15,23,42,.38); border: 1px solid rgba(255,255,255,.28); white-space: nowrap; cursor: pointer; color: #fff; }
+    .search-pill { margin-top: 9px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 6px; }
+    .search-pill input { flex: 1; border: none; outline: none; min-height: 42px; color: var(--ink); font-weight: 700; background: transparent; }
+    .search-pill button { border: none; background: var(--teal); color: #fff; font-weight: 900; padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; cursor: pointer; min-height: 40px; }
 
-    .recent-bar { display: none; gap: 8px; overflow-x: auto; padding: 8px 14px; background: #fff; border-bottom: 1px solid var(--line); }
+    /* Recent Searches & Top Category Tabs (Flipkart/Snapdeal style) */
+    .recent-bar { display: none; gap: 7px; overflow-x: auto; padding: 7px 12px; background: #fff; border-bottom: 1px solid var(--line); }
     .recent-bar.show { display: flex; }
-    .recent-chip { border: 1px solid var(--line); background: #f8fafc; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .recent-chip { border: 1px solid var(--line); background: #f8fafc; color: var(--ink); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+
+    .cat-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 9px 12px; background: #fff; border-bottom: 1.5px solid var(--line); }
+    .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.9rem; padding: 6px 10px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
+    .cat-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.58); display: none; z-index: 80; }
     .drawer-backdrop.open { display: block; }
-    .drawer { position: fixed; top: 0; left: 0; width: 88%; max-width: 360px; height: 100%; background: #fff; z-index: 85; transform: translateX(-100%); transition: .22s; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .drawer { position: fixed; top: 0; left: 0; width: 86%; max-width: 350px; height: 100%; background: #fff; z-index: 85; transform: translateX(-100%); transition: .22s; padding: 16px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
     .drawer.open { transform: translateX(0); }
-    .d-item { padding: 15px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafc; text-align: left; font-weight: 900; font-size: 1rem; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .d-item { padding: 13px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; text-align: left; font-weight: 900; font-size: 0.96rem; color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .d-item.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Story Strip */
-    .story-strip { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; background: var(--surface); border-bottom: 1.5px solid var(--line); }
-    .story { min-width: 94px; text-align: center; cursor: pointer; flex-shrink: 0; }
-    .story-ring { width: 68px; height: 68px; margin: 0 auto 6px; border-radius: 20px; padding: 2.5px; background: linear-gradient(135deg, var(--primary), var(--amber)); }
+    .story-strip { display: flex; gap: 10px; overflow-x: auto; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .story { min-width: 82px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .story-ring { width: 60px; height: 60px; margin: 0 auto 5px; border-radius: 18px; padding: 2px; background: linear-gradient(135deg, var(--primary), var(--amber)); }
     .story.active .story-ring { background: var(--teal); transform: scale(1.03); }
-    .story-inner { width: 100%; height: 100%; border-radius: 17px; background: #fff; color: var(--primary); display: grid; place-items: center; }
-    .story span { font-size: 0.85rem; font-weight: 900; color: var(--ink); display: block; }
+    .story-inner { width: 100%; height: 100%; border-radius: 16px; background: #fff; color: var(--primary); display: grid; place-items: center; }
+    .story span { font-size: 0.8rem; font-weight: 900; color: var(--ink); display: block; }
 
     /* Hero & Trust */
-    .hero-rail { display: flex; gap: 12px; overflow-x: auto; padding: 12px 14px; scroll-snap-type: x mandatory; }
-    .hero-card { min-width: 88%; height: 188px; border-radius: var(--r-lg); padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #0f172a, var(--primary)); background-size: cover; background-position: center; box-shadow: var(--shadow); cursor: pointer; }
+    .hero-rail { display: flex; gap: 10px; overflow-x: auto; padding: 10px 12px; scroll-snap-type: x mandatory; }
+    .hero-card { min-width: 88%; height: 170px; border-radius: var(--r-lg); padding: 15px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #0f172a, var(--primary)); background-size: cover; background-position: center; box-shadow: var(--shadow); cursor: pointer; }
     .hero-card.alt { background: linear-gradient(135deg, #0f172a, var(--teal)); }
-    .hero-tag { background: var(--amber); color: #0f172a; font-size: 0.8rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; width: fit-content; }
-    .hero-cta { background: #fff; color: var(--ink); border: none; padding: 9px 16px; border-radius: 11px; font-weight: 900; font-size: 0.92rem; width: fit-content; cursor: pointer; min-height: 44px; }
-    .trust-bar { margin: 0 14px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 0.9rem; font-weight: 900; }
+    .hero-tag { background: var(--amber); color: #0f172a; font-size: 0.78rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+    .hero-cta { background: #fff; color: var(--ink); border: none; padding: 8px 14px; border-radius: 10px; font-weight: 900; font-size: 0.88rem; width: fit-content; cursor: pointer; min-height: 38px; }
+    .trust-bar { margin: 0 12px 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; font-size: 0.84rem; font-weight: 900; }
 
-    /* Sections & Cards */
-    .section { background: var(--surface); margin-top: 12px; padding: 16px 14px; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .sec-head h3 { font-size: 1.18rem; font-weight: 900; }
-    .link-btn { background: #fef2f2; border: 1px solid #fecaca; color: var(--primary); font-weight: 900; font-size: 0.9rem; padding: 8px 13px; border-radius: 10px; cursor: pointer; min-height: 40px; }
+    /* Sections & 2-Column Clean Cards (Snapdeal/Flipkart style) */
+    .section { background: var(--surface); margin-top: 10px; padding: 14px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .sec-head h3 { font-size: 1.1rem; font-weight: 900; }
+    .link-btn { background: #fef2f2; border: 1px solid #fecaca; color: var(--primary); font-weight: 900; font-size: 0.84rem; padding: 6px 11px; border-radius: 9px; cursor: pointer; min-height: 36px; }
 
-    .prod-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 680px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1020px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
-    .card { border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 900px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
+    .card { border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; overflow: hidden; display: flex; flex-direction: column; }
     .card-img-wrap { position: relative; background: #0f172a; }
-    .card-img-wrap img { width: 100%; height: 210px; object-fit: cover; display: block; cursor: pointer; }
-    .wish-fab { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 999px; border: none; background: rgba(255,255,255,.95); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
-    .ribbon { position: absolute; top: 10px; left: 10px; background: #0f172a; color: #fde047; font-size: 0.82rem; font-weight: 900; padding: 4px 10px; border-radius: 9px; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-title { font-size: 1.06rem; font-weight: 900; line-height: 1.3; cursor: pointer; }
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; }
-    .pill-ok { color: var(--ok); background: #dcfce7; padding: 3px 9px; border-radius: 999px; }
-    .pill-cat { color: var(--muted); background: #f1f5f9; padding: 3px 9px; border-radius: 999px; }
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
-    .btn-sm { min-height: 48px; border-radius: 12px; border: none; font-weight: 900; font-size: 0.96rem; cursor: pointer; padding: 0 12px; }
-    .btn-bag { background: #fef2f2; color: var(--primary); border: 1.5px solid #fecaca; }
+    .card-img-wrap img { width: 100%; height: 158px; object-fit: cover; display: block; cursor: pointer; }
+    .wish-fab { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 999px; border: none; background: rgba(255,255,255,.94); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
+    .wish-fab .svg-ico { width: 19px; height: 19px; }
+    .ribbon { position: absolute; top: 8px; left: 8px; background: #0f172a; color: #fde047; font-size: 0.74rem; font-weight: 900; padding: 3px 8px; border-radius: 7px; max-width: 68%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-body { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 0.94rem; font-weight: 900; line-height: 1.28; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .meta-row { display: flex; gap: 5px; flex-wrap: wrap; font-size: 0.76rem; font-weight: 800; }
+    .pill-ok { color: var(--ok); background: #dcfce7; padding: 2px 7px; border-radius: 999px; }
+    .pill-cat { color: var(--muted); background: #f1f5f9; padding: 2px 7px; border-radius: 999px; }
+
+    /* Panels & Profile */
+    .panel { display: none; margin: 12px; background: #fff; border-radius: var(--r-lg); padding: 16px; border: 1px solid var(--line); }
+    .panel.open { display: block; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 0.96rem; }
+    .row:last-child { border-bottom: none; }
+    .field { width: 100%; min-height: 50px; padding: 12px 13px; border: 1px solid #cbd5e1; border-radius: 12px; margin-top: 8px; font-weight: 700; background: #fff; font-size: 0.96rem; }
+    .stepper { display: flex; gap: 6px; margin-top: 6px; font-size: 0.8rem; font-weight: 900; flex-wrap: wrap; }
+    .step { padding: 3px 9px; border-radius: 999px; background: #dcfce7; color: var(--ok); }
+    .step.cancel { background: #fee2e2; color: #991b1b; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn { min-width: 40px; height: 40px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 900; cursor: pointer; display: grid; place-items: center; }
+    .btn-sm { min-height: 46px; border-radius: 12px; border: none; font-weight: 900; font-size: 0.94rem; cursor: pointer; padding: 0 12px; }
+    .btn-bag { background: #fef2f2; color: var(--primary); border: 1px solid #fecaca; }
     .btn-buy { background: var(--primary); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; }
 
-    /* Panels & Profile */
-    .panel { display: none; margin: 14px; background: #fff; border-radius: var(--r-lg); padding: 18px; border: 1.5px solid var(--line); }
-    .panel.open { display: block; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; font-size: 1.02rem; }
-    .row:last-child { border-bottom: none; }
-    .field { width: 100%; min-height: 52px; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 13px; margin-top: 9px; font-weight: 700; background: #fff; font-size: 1rem; }
-    .stepper { display: flex; gap: 6px; margin-top: 7px; font-size: 0.84rem; font-weight: 900; flex-wrap: wrap; }
-    .step { padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: var(--ok); }
-    .step.cancel { background: #fee2e2; color: #991b1b; }
-    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
-    .qty-btn { min-width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid var(--line); background: #f8fafc; font-weight: 900; cursor: pointer; display: grid; place-items: center; }
+    .profile-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .profile-quick-btn { min-height: 50px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink); font-size: 0.96rem; font-weight: 900; cursor: pointer; }
 
-    .profile-quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .profile-quick-btn { min-height: 54px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafc; color: var(--ink); font-size: 1rem; font-weight: 900; cursor: pointer; }
-
-    /* Amazon/Flipkart-style Full-Screen Product Detail Modal */
+    /* Full-Screen Product Detail Modal (Zoom only inside gallery) */
     .pdp-modal { display: none; position: fixed; inset: 0; z-index: 120; background: #fff; flex-direction: column; }
     .pdp-modal.open { display: flex; }
-    .pdp-top { position: sticky; top: 0; z-index: 5; background: var(--primary); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .pdp-scroll { flex: 1; overflow-y: auto; padding-bottom: 112px; }
-    .pdp-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #0f172a; }
-    .pdp-slide { flex: 0 0 100%; height: 340px; display: flex; align-items: center; justify-content: center; scroll-snap-align: start; position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; }
+    .pdp-top { position: sticky; top: 0; z-index: 5; background: var(--primary); color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pdp-scroll { flex: 1; overflow-y: auto; padding-bottom: 108px; }
+    .pdp-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #0f172a; touch-action: pan-x pinch-zoom; }
+    .pdp-slide { flex: 0 0 100%; height: 330px; display: flex; align-items: center; justify-content: center; scroll-snap-align: start; position: relative; overflow: hidden; }
     .pdp-slide img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease; }
-    .pdp-zoom-bar { display: flex; gap: 8px; padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid var(--line); align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .pdp-body { padding: 16px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .choice-chip { padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-weight: 800; font-size: 0.94rem; cursor: pointer; min-height: 44px; }
+    .pdp-zoom-bar { display: flex; gap: 8px; padding: 9px 12px; background: #f8fafc; border-bottom: 1px solid var(--line); align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .pdp-body { padding: 15px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .choice-chip { padding: 9px 13px; border-radius: 11px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer; min-height: 40px; }
     .choice-chip.active { border-color: var(--primary); background: #fef2f2; color: var(--primary); }
-    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid var(--line); padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 10; }
+    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1.5px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 10; }
 
-    /* Sticky Bag + Crisp SVG Bottom Nav */
-    .sticky-bag { position: fixed; left: 12px; right: 12px; bottom: 98px; z-index: 55; background: #0f172a; color: #fff; border-radius: 15px; padding: 11px 14px; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
+    /* Sticky Bag + Bottom Nav */
+    .sticky-bag { position: fixed; left: 10px; right: 10px; bottom: 92px; z-index: 55; background: #0f172a; color: #fff; border-radius: 14px; padding: 10px 12px; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
     .sticky-bag.show { display: flex; }
-    .sticky-bag button { background: var(--amber); color: #0f172a; border: none; padding: 10px 14px; border-radius: 11px; font-weight: 900; cursor: pointer; min-height: 44px; }
+    .sticky-bag button { background: var(--amber); color: #0f172a; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 900; cursor: pointer; min-height: 40px; }
 
-    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 14px; gap: 2px; }
-    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.95rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; cursor: pointer; }
-    .bnav button .svg-ico { width: 30px; height: 30px; }
+    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1.5px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 12px; gap: 2px; }
+    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.88rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 66px; justify-content: center; cursor: pointer; }
+    .bnav button .svg-ico { width: 26px; height: 26px; }
     .bnav button.active { color: var(--primary); }
-    .bnav-badge { position: absolute; top: 4px; right: 14%; background: var(--primary); color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; display: none; }
+    .bnav-badge { position: absolute; top: 4px; right: 14%; background: var(--primary); color: #fff; font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; display: none; }
     .bnav-badge.show { display: inline-block; }
 
-    .toast { position: fixed; left: 50%; bottom: 170px; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 0.94rem; font-weight: 800; opacity: 0; pointer-events: none; transition: .22s; z-index: 250; max-width: 92vw; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: 164px; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 800; opacity: 0; pointer-events: none; transition: .22s; z-index: 250; max-width: 92vw; text-align: center; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -150,17 +154,17 @@
 
   <div class="splash" id="splash">
     <div class="splash-badge">RSG</div>
-    <div style="font-size:1.4rem;font-weight:900;">রকি স্টিকার ঘর</div>
-    <div style="font-size:0.96rem;opacity:.94;">শক্তিপুর হাই স্কুল মোড়</div>
+    <div style="font-size:1.35rem;font-weight:900;">রকি স্টিকার ঘর</div>
+    <div style="font-size:0.92rem;opacity:.94;">শক্তিপুর হাই স্কুল মোড়</div>
   </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <strong style="font-size:1.22rem;color:var(--primary);">রকি স্টিকার ঘর</strong>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <strong style="font-size:1.18rem;color:var(--primary);">রকি স্টিকার ঘর</strong>
       <button class="qty-btn" id="drawerCloseBtn">✕</button>
     </div>
-    <small style="color:var(--muted);font-weight:800;margin-bottom:6px;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</small>
+    <small style="color:var(--muted);font-weight:800;margin-bottom:4px;">শক্তিপুর হাই স্কুল মোড় • মুর্শিদাবাদ</small>
     <button class="d-item active" data-tab="home">হোম ও স্টক</button>
     <button class="d-item" data-tab="looks">ডিজাইন গ্যালারি</button>
     <button class="d-item" data-tab="wishlist">সেভড ডিজাইন</button>
@@ -195,6 +199,7 @@
   </header>
 
   <div class="recent-bar" id="recentBar"></div>
+  <div class="cat-tabs" id="catTabs"></div>
   <div class="story-strip" id="storyStrip"></div>
 
   <main id="homeView">
@@ -207,9 +212,9 @@
 
     <section class="section">
       <div class="sec-head">
-        <h3 id="stockHeading">আপনার পছন্দের ও চালু স্টক</h3>
+        <h3 id="stockHeading">জনপ্রিয় স্টক</h3>
         <div style="display:flex;gap:8px;align-items:center;">
-          <span id="totalItems" style="font-size:0.94rem;color:var(--muted);font-weight:900;"></span>
+          <span id="totalItems" style="font-size:0.9rem;color:var(--muted);font-weight:900;"></span>
           <button class="link-btn" id="refreshBtn">রিফ্রেশ</button>
         </div>
       </div>
@@ -236,21 +241,21 @@
       <button class="choice-chip" data-design-cat="হেডলাইট ও লাইট">হেডলাইট ও লাইট</button>
       <button class="choice-chip" data-design-cat="হেলমেট">হেলমেট</button>
     </div>
-    <div class="prod-grid" id="looksFull" style="margin-top:12px;"></div>
+    <div class="prod-grid" id="looksFull" style="margin-top:10px;"></div>
   </section>
 
   <section class="panel" id="wishlistView">
     <h3>সেভড ডিজাইন</h3>
-    <p style="color:var(--muted);font-weight:800;margin:6px 0 12px;">দোকানে এলে এখান থেকেই সরাসরি দেখাতে ও পিকআপ করতে পারবেন।</p>
+    <p style="color:var(--muted);font-weight:800;margin:6px 0 10px;">দোকানে এলে এখান থেকেই সরাসরি দেখাতে ও পিকআপ করতে পারবেন।</p>
     <div id="wishlistBox">কোনো ডিজাইন বা আইটেম সেভ করা হয়নি।</div>
   </section>
 
   <section class="panel" id="shop360View">
     <h3>দোকান ৩৬০°</h3>
-    <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f8fafc;border:1.5px solid var(--line);font-weight:800;">
+    <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-weight:800;">
       রকি স্টিকার ঘর • শক্তিপুর হাই স্কুল মোড়, মুর্শিদাবাদ
     </div>
-    <div class="prod-grid" id="g360Full" style="margin-top:12px;"></div>
+    <div class="prod-grid" id="g360Full" style="margin-top:10px;"></div>
   </section>
 
   <section class="panel" id="bagView">
@@ -260,10 +265,10 @@
       <input class="field" id="chkName" placeholder="আপনার নাম লিখুন" />
       <input class="field" id="chkPhone" placeholder="মোবাইল নম্বর" />
       <textarea class="field" id="chkNote" rows="2" placeholder="গাড়ি/বাইকের মডেল বা ফিটিং নোট"></textarea>
-      <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:0.94rem;font-weight:800;">
+      <div style="margin-top:10px;padding:12px;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:0.92rem;font-weight:800;">
         দোকানে পিকআপের সময় (৭২ ঘণ্টা) সরাসরি হিসাব ও পরিশোধ হবে।
       </div>
-      <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="checkoutBtn">পিকআপ টোকেন নিন</button>
+      <button class="btn-sm btn-buy" style="width:100%;min-height:50px;margin-top:12px;" id="checkoutBtn">পিকআপ টোকেন নিন</button>
     </div>
   </section>
 
@@ -278,17 +283,17 @@
     </div>
     <div id="ordersBox" style="margin-top:8px;">এখনও কোনো অর্ডার নেই।</div>
 
-    <h3 style="margin-top:22px;">কাস্টম ডিজাইন অনুরোধ</h3>
+    <h3 style="margin-top:20px;">কাস্টম ডিজাইন অনুরোধ</h3>
     <input class="field" id="reqName" placeholder="আপনার নাম লিখুন" />
     <input class="field" id="reqPhone" placeholder="মোবাইল নম্বর" />
     <textarea class="field" id="reqNote" rows="2" placeholder="কী ডিজাইন বা কাজ করাতে চান?"></textarea>
-    <button class="btn-sm btn-teal" style="width:100%;min-height:50px;margin-top:10px;" id="reqSubmitBtn">অনুরোধ পাঠান</button>
+    <button class="btn-sm btn-teal" style="width:100%;min-height:48px;margin-top:10px;" id="reqSubmitBtn">অনুরোধ পাঠান</button>
     <div id="reqMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
   </section>
 
   <section class="panel" id="profileView">
     <h3>প্রোফাইল ও সেটিংস</h3>
-    <div id="profileSummary" style="margin:10px 0;padding:13px;border-radius:13px;background:#f8fafc;border:1.5px solid var(--line);font-size:1rem;font-weight:800;"></div>
+    <div id="profileSummary" style="margin:10px 0;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:0.96rem;font-weight:800;"></div>
     <div class="profile-quick-actions">
       <button class="profile-quick-btn" data-tab="wishlist">সেভড ডিজাইন</button>
       <button class="profile-quick-btn" data-tab="orders">আমার অর্ডার</button>
@@ -299,30 +304,30 @@
     <input class="field" id="custPin" placeholder="পিন কোড" />
     <input class="field" id="custBike" placeholder="গাড়ির নম্বর (ঐচ্ছিক)" />
     <input class="field" id="custOfferCode" placeholder="অফার কোড (থাকলে দিন)" />
-    <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
+    <button class="btn-sm btn-buy" style="width:100%;min-height:50px;margin-top:12px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
     <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
-    <div class="row" style="margin-top:16px;"><span>বড় লেখা (22px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
+    <div class="row" style="margin-top:14px;"><span>বড় লেখা (21px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
     <div class="row"><span>দোকান</span><strong>রকি স্টিকার ঘর</strong></div>
     <div class="row"><span>ঠিকানা</span><span>শক্তিপুর হাই স্কুল মোড়</span></div>
     <div class="row"><span>কন্ট্রোল সোর্স</span><span>বিলিং সফটওয়্যার সিঙ্ক</span></div>
     <div class="row"><span>প্রোফাইল রিসেট</span><button class="qty-btn" style="padding:0 14px;color:#991b1b;" id="clearProfileBtn">মুছুন</button></div>
   </section>
 
-  <!-- Full-Screen Amazon/Flipkart Style Product Detail Modal -->
+  <!-- Full-Screen Product Detail Modal -->
   <div class="pdp-modal" id="pdpModal">
     <div class="pdp-top">
       <button class="icon-btn" id="pdpCloseBtn" aria-label="ফিরে যান">←</button>
-      <strong id="pdpTopTitle" style="font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">বিস্তারিত</strong>
+      <strong id="pdpTopTitle" style="font-size:0.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">বিস্তারিত</strong>
       <button class="icon-btn" id="pdpWishBtn" aria-label="সেভ করুন">♥</button>
     </div>
     <div class="pdp-scroll">
       <div class="pdp-gallery" id="pdpGallery"></div>
       <div class="pdp-zoom-bar">
-        <span id="pdpZoomLabel" style="font-weight:900;font-size:0.9rem;">জুম: 1x (ডাবল ট্যাপ করুন)</span>
+        <span id="pdpZoomLabel" style="font-weight:900;font-size:0.86rem;">জুম: 1x (ডাবল ট্যাপ করুন)</span>
         <div style="display:flex;gap:6px;">
-          <button class="choice-chip" style="min-height:36px;padding:4px 10px;" data-zoom="1">1x</button>
-          <button class="choice-chip" style="min-height:36px;padding:4px 10px;" data-zoom="2.2">2.2x</button>
-          <button class="choice-chip" style="min-height:36px;padding:4px 10px;" data-zoom="3.5">3.5x</button>
+          <button class="choice-chip" style="min-height:34px;padding:3px 10px;" data-zoom="1">1x</button>
+          <button class="choice-chip" style="min-height:34px;padding:3px 10px;" data-zoom="2.2">2.2x</button>
+          <button class="choice-chip" style="min-height:34px;padding:3px 10px;" data-zoom="3.5">3.5x</button>
         </div>
       </div>
       <div class="pdp-body">
@@ -330,7 +335,7 @@
           <span class="pill-ok">পাওয়া যাবে</span>
           <span class="pill-cat" id="pdpCat">বিভাগ</span>
         </div>
-        <h2 id="pdpTitle" style="margin-top:10px;font-size:1.3rem;font-weight:900;"></h2>
+        <h2 id="pdpTitle" style="margin-top:10px;font-size:1.25rem;font-weight:900;"></h2>
         <p id="pdpDesc" style="margin-top:8px;color:var(--muted);font-weight:700;"></p>
         <div style="margin-top:14px;font-weight:900;">ফিটিং ও কাজের ধরন বেছে নিন</div>
         <div class="chip-row" id="fitChips"></div>
@@ -345,7 +350,7 @@
   <div class="toast" id="toast"></div>
 
   <div class="sticky-bag" id="stickyBag">
-    <span id="stickyBagText" style="font-size:0.96rem;font-weight:900;">0টি আইটেম ব্যাগে</span>
+    <span id="stickyBagText" style="font-size:0.92rem;font-weight:900;">0টি আইটেম ব্যাগে</span>
     <button data-tab="bag">ব্যাগ দেখুন</button>
   </div>
 
@@ -414,6 +419,10 @@
 
     let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {};
     let activeCat = "সব", designCat = "সব", selectedFit = "স্ট্যান্ডার্ড ফিট", activePdpItem = null, orderFilter = "all", pdpZoom = 1;
+    let currentTab = "home";
+    let navStack = ["tab:home"];
+    let ignoringPop = false;
+
     let saved = JSON.parse(localStorage.getItem("rsg_saved") || "[]");
     let bag = JSON.parse(localStorage.getItem("rsg_cart") || "[]");
     let orders = JSON.parse(localStorage.getItem("rsg_orders") || "[]");
@@ -446,7 +455,20 @@
 
     function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1900); }
     function setFallbackImg(img) { img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; }; }
-    function toggleDrawer(open) { drawer.classList.toggle("open", open); drawerBackdrop.classList.toggle("open", open); }
+
+    function pushHistory(stateKey) {
+      if (ignoringPop) return;
+      if (navStack[navStack.length - 1] !== stateKey) {
+        navStack.push(stateKey);
+        try { history.pushState({ rsgKey: stateKey, depth: navStack.length }, ""); } catch (_) {}
+      }
+    }
+
+    function toggleDrawer(open, fromPop = false) {
+      drawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+      if (open && !fromPop) pushHistory("drawer");
+    }
 
     function boostInterest(cat) {
       const c = (cat || "").trim();
@@ -466,7 +488,7 @@
       wishBadge.textContent = String(saved.length);
       wishBadge.classList.toggle("show", saved.length > 0);
       stickyBagText.textContent = `${qty}টি আইটেম ব্যাগে`;
-      stickyBag.classList.toggle("show", qty > 0 && homeView.style.display !== "none");
+      stickyBag.classList.toggle("show", qty > 0 && currentTab === "home");
     }
 
     function renderProfileSummary() {
@@ -474,7 +496,8 @@
       profileSummary.textContent = parts.length ? parts.join(" • ") : "এখনও প্রোফাইল সেভ করা হয়নি — নিচে আপনার নিজের নাম লিখুন।";
     }
 
-    function goTab(tab) {
+    function goTab(tab, fromPop = false) {
+      currentTab = tab;
       ["home", "looks", "wishlist", "shop360", "bag", "orders", "profile"].forEach(t => {
         const el = document.getElementById(t + "View");
         if (!el) return;
@@ -490,8 +513,33 @@
       if (tab === "looks") renderLooks();
       if (tab === "shop360") render360();
       renderBadges();
+      if (!fromPop) pushHistory("tab:" + tab);
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+
+    window.addEventListener("popstate", () => {
+      ignoringPop = true;
+      if (pdpModal.classList.contains("open")) {
+        pdpModal.classList.remove("open");
+        if (navStack[navStack.length - 1] === "pdp") navStack.pop();
+        ignoringPop = false;
+        return;
+      }
+      if (drawer.classList.contains("open")) {
+        toggleDrawer(false, true);
+        if (navStack[navStack.length - 1] === "drawer") navStack.pop();
+        ignoringPop = false;
+        return;
+      }
+      if (navStack.length > 1) {
+        navStack.pop();
+        const prev = navStack[navStack.length - 1] || "tab:home";
+        if (prev.startsWith("tab:")) goTab(prev.replace("tab:", ""), true);
+      } else if (currentTab !== "home") {
+        goTab("home", true);
+      }
+      ignoringPop = false;
+    });
 
     function renderRecentSearches() {
       if (!recentSearches.length) { recentBar.classList.remove("show"); return; }
@@ -506,6 +554,9 @@
       renderRecentSearches();
     }
 
+    function renderCatTabs() {
+      catTabs.innerHTML = STORIES.map(s => `<button class="cat-tab ${activeCat === s.c ? "active" : ""}" data-cat="${escAttr(s.c)}">${escapeHtml(s.l)}</button>`).join("");
+    }
     function renderStories() {
       storyStrip.innerHTML = STORIES.map(s => `<div class="story ${activeCat === s.c ? "active" : ""}" data-cat="${escAttr(s.c)}"><div class="story-ring"><div class="story-inner">${s.ico}</div></div><span>${escapeHtml(s.l)}</span></div>`).join("");
     }
@@ -520,7 +571,7 @@
       const ordered = fav ? [...use].sort((a, b) => (b.targetCategory === fav ? 1 : 0) - (a.targetCategory === fav ? 1 : 0)) : use;
       posterRail.innerHTML = ordered.map((b, i) => {
         const bg = b.photo ? `background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.78)),url('${escAttr(b.photo)}')` : "";
-        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(b.targetCategory || "সব")}"><span class="hero-tag">${escapeHtml(b.tag || "নতুন")}</span><div><div style="font-size:1.3rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.94rem;opacity:.95;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
+        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(b.targetCategory || "সব")}"><span class="hero-tag">${escapeHtml(b.tag || "নতুন")}</span><div><div style="font-size:1.25rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.9rem;opacity:.95;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
       }).join("");
     }
 
@@ -545,7 +596,7 @@
       grid.innerHTML = list.map((p, idx) => {
         const isSaved = saved.includes(String(p.id));
         const photo = (Array.isArray(p.photos) && p.photos[0]) || p.photo || FALLBACK_IMG;
-        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-pdp-idx="${idx}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}" aria-label="সেভ করুন"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button></div><div class="card-body"><div class="card-title" data-pdp-idx="${idx}">${escapeHtml(p.name || "আইটেম")}</div><div class="meta-row"><span class="pill-ok">পাওয়া যাবে</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div><div class="card-actions"><button class="btn-sm btn-bag" data-bag-idx="${idx}">+ ব্যাগ</button><button class="btn-sm btn-buy" data-pdp-idx="${idx}">বিস্তারিত</button></div></div></div>`;
+        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-pdp-idx="${idx}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}" aria-label="সেভ করুন"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button></div><div class="card-body"><div class="card-title" data-pdp-idx="${idx}">${escapeHtml(p.name || "আইটেম")}</div><div class="meta-row"><span class="pill-ok">পাওয়া যাবে</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div></div></div>`;
       }).join("");
       grid.dataset.rendered = JSON.stringify(list.map(p => ({
         id: p.id,
@@ -578,6 +629,7 @@
       fitChips.innerHTML = fits.map((f, i) => `<button class="choice-chip ${i === 0 ? "active" : ""}" data-fit="${escAttr(f)}">${escapeHtml(f)}</button>`).join("");
       setPdpZoom(1);
       pdpModal.classList.add("open");
+      pushHistory("pdp");
     }
 
     function setPdpZoom(z) {
@@ -591,13 +643,13 @@
       const base = lookbook.length ? lookbook : STARTER_LOOKS;
       const list = designCat === "সব" ? base : base.filter(x => (x.sub || "").includes(designCat) || (x.title || "").includes(designCat));
       const use = list.length ? list : base;
-      const h = use.map((x, idx) => `<div class="hero-card" style="min-width:255px;height:185px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(x.photo || FALLBACK_IMG)}')" data-pdp-look="${idx}"><span>${escapeHtml(x.sub || "ডিজাইন")}</span><div><div style="font-weight:900;font-size:1.05rem;">${escapeHtml(x.title || "ফিট")}</div></div></div>`).join("");
+      const h = use.map((x, idx) => `<div class="hero-card" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(x.photo || FALLBACK_IMG)}')" data-pdp-look="${idx}"><span>${escapeHtml(x.sub || "ডিজাইন")}</span><div><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(x.title || "ফিট")}</div></div></div>`).join("");
       looksHome.innerHTML = h; looksFull.innerHTML = h;
     }
 
     function render360() {
       const list = gallery360.length ? gallery360 : STARTER_360;
-      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:255px;height:185px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(g.photo || FALLBACK_IMG)}')" data-pdp-360="${idx}"><span>৩৬০° ভিউ</span><div style="font-weight:900;font-size:1.05rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
+      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.8)),url('${escAttr(g.photo || FALLBACK_IMG)}')" data-pdp-360="${idx}"><span>৩৬০° ভিউ</span><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
       g360Home.innerHTML = h; g360Full.innerHTML = h;
     }
 
@@ -605,7 +657,7 @@
       const src = getProductsSource();
       const sItems = src.filter(p => saved.includes(String(p.id)));
       wishlistBox.innerHTML = sItems.length
-        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.86rem;color:var(--muted);font-weight:800;">${escapeHtml(p.cat || "রকি স্টিকার ঘর")}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
+        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.84rem;color:var(--muted);font-weight:800;">${escapeHtml(p.cat || "রকি স্টিকার ঘর")}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
         : "কোনো ডিজাইন বা আইটেম সেভ করা হয়নি। কার্ডের হার্ট আইকনে চাপলে এখানে জমা থাকবে।";
     }
 
@@ -623,7 +675,7 @@
 
     function renderBag() {
       if (!bag.length) { bagBox.innerHTML = "ব্যাগ খালি আছে।"; checkoutForm.style.display = "none"; return; }
-      bagBox.innerHTML = bag.map(x => `<div class="row"><div><strong>${escapeHtml(x.name)}</strong><div style="font-size:0.9rem;color:var(--muted);font-weight:800;">${escapeHtml(x.fit)}</div></div><div class="qty-box"><button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="-1">-</button><strong>${x.qty}</strong><button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="1">+</button></div></div>`).join("");
+      bagBox.innerHTML = bag.map(x => `<div class="row"><div><strong>${escapeHtml(x.name)}</strong><div style="font-size:0.88rem;color:var(--muted);font-weight:800;">${escapeHtml(x.fit)}</div></div><div class="qty-box"><button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="-1">-</button><strong>${x.qty}</strong><button class="qty-btn" data-qty-key="${escAttr(x.key)}" data-d="1">+</button></div></div>`).join("");
       checkoutForm.style.display = "block";
       chkName.value = profile.name || "";
       chkPhone.value = profile.phone || "";
@@ -665,7 +717,7 @@
       });
       ordersBox.innerHTML = active.length ? active.map(o => {
         const cancel = o.status === "cancelled";
-        return `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.9rem;color:var(--muted);font-weight:800;">${escapeHtml(o.token)} • ${escapeHtml(o.time)}</div><div class="stepper"><span class="step">বুকড</span><span class="step ${cancel ? "cancel" : ""}">${cancel ? "বাতিল" : "৭২ ঘণ্টা পিকআপ"}</span></div></div><div style="display:flex;gap:6px;"><button class="qty-btn" style="padding:0 12px;" data-copy-token="${escAttr(o.token)}">কপি</button>${cancel ? "" : `<button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-cancel="${escAttr(o.token)}">বাতিল</button>`}</div></div>`;
+        return `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.88rem;color:var(--muted);font-weight:800;">${escapeHtml(o.token)} • ${escapeHtml(o.time)}</div><div class="stepper"><span class="step">বুকড</span><span class="step ${cancel ? "cancel" : ""}">${cancel ? "বাতিল" : "৭২ ঘণ্টা পিকআপ"}</span></div></div><div style="display:flex;gap:6px;"><button class="qty-btn" style="padding:0 12px;" data-copy-token="${escAttr(o.token)}">কপি</button>${cancel ? "" : `<button class="qty-btn" style="padding:0 12px;color:#991b1b;" data-cancel="${escAttr(o.token)}">বাতিল</button>`}</div></div>`;
       }).join("") : "এই ফিল্টারে কোনো অর্ডার নেই।";
     }
 
@@ -690,16 +742,25 @@
       renderPosters(); renderLooks(); renderProducts(); render360(); renderWishlist();
     }
 
+    // Prevent accidental pinch/double-tap zoom outside PDP gallery
+    let lastTouch = 0;
+    document.addEventListener("touchend", e => {
+      if (e.target.closest("#pdpModal .pdp-gallery")) return;
+      const now = Date.now();
+      if (now - lastTouch < 300) e.preventDefault();
+      lastTouch = now;
+    }, { passive: false });
+
     drawerOpenBtn.onclick = () => toggleDrawer(true);
-    drawerCloseBtn.onclick = () => toggleDrawer(false);
-    drawerBackdrop.onclick = () => toggleDrawer(false);
+    drawerCloseBtn.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
+    drawerBackdrop.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
     syncStatus.onclick = () => syncPublicCatalog(true);
     refreshBtn.onclick = () => syncPublicCatalog(true);
     clearBtn.onclick = () => { q.value = ""; renderProducts(); };
     q.oninput = renderProducts;
     q.onkeydown = e => { if (e.key === "Enter") saveRecentSearch(q.value); };
     fontBtn.onclick = () => { document.documentElement.classList.toggle("ultra-font"); showToast("লেখার সাইজ বদলেছে"); };
-    pdpCloseBtn.onclick = () => pdpModal.classList.remove("open");
+    pdpCloseBtn.onclick = () => { if (pdpModal.classList.contains("open")) history.back(); else pdpModal.classList.remove("open"); };
     pdpBagBtn.onclick = () => { if (activePdpItem) { addBag(activePdpItem, selectedFit); pdpModal.classList.remove("open"); } };
     pdpOrderBtn.onclick = () => { if (activePdpItem) { addBag(activePdpItem, selectedFit); pdpModal.classList.remove("open"); goTab("bag"); } };
     pdpWishBtn.onclick = () => {
@@ -743,10 +804,9 @@
       if (copyBtn) { navigator.clipboard?.writeText(copyBtn.dataset.copyToken).catch(() => {}); showToast(`টোকেন ${copyBtn.dataset.copyToken} কপি হয়েছে`); return; }
       const recent = e.target.closest("[data-recent]");
       if (recent) { q.value = recent.dataset.recent; saveRecentSearch(q.value); renderProducts(); return; }
-      const tab = e.target.closest("[data-tab]"); if (tab) { toggleDrawer(false); goTab(tab.dataset.tab); return; }
-      const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false); activeCat = cat.dataset.cat; boostInterest(activeCat); goTab("home"); renderStories(); renderPosters(); renderProducts(); return; }
+      const tab = e.target.closest("[data-tab]"); if (tab) { toggleDrawer(false, true); goTab(tab.dataset.tab); return; }
+      const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false, true); activeCat = cat.dataset.cat; boostInterest(activeCat); goTab("home"); renderCatTabs(); renderStories(); renderPosters(); renderProducts(); return; }
       const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderProducts(); renderWishlist(); renderBadges(); showToast("সেভড তালিকা আপডেট হয়েছে"); return; }
-      const bagBtn = e.target.closest("[data-bag-idx]"); if (bagBtn) { const list = JSON.parse(grid.dataset.rendered || "[]"); addBag(list[Number(bagBtn.dataset.bagIdx)]); return; }
       const pdp = e.target.closest("[data-pdp-idx]"); if (pdp) { const list = JSON.parse(grid.dataset.rendered || "[]"); openPdp(list[Number(pdp.dataset.pdpIdx)]); return; }
       const pdpL = e.target.closest("[data-pdp-look]"); if (pdpL) { const arr = lookbook.length ? lookbook : STARTER_LOOKS; const x = arr[Number(pdpL.dataset.pdpLook)]; if (x) openPdp({ id: "look-" + pdpL.dataset.pdpLook, name: x.title, cat: x.sub || "ডিজাইন", photos: [x.photo || FALLBACK_IMG] }); return; }
       const pdp3 = e.target.closest("[data-pdp-360]"); if (pdp3) { const arr = gallery360.length ? gallery360 : STARTER_360; const g = arr[Number(pdp3.dataset.pdp360)]; if (g) openPdp({ id: "360-" + pdp3.dataset.pdp360, name: g.label, cat: "দোকান ৩৬০°", photos: [g.photo || FALLBACK_IMG] }); return; }
@@ -757,7 +817,8 @@
 
     custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custAddress.value = profile.address || "";
     custPin.value = profile.pin || ""; custBike.value = profile.bike || ""; custOfferCode.value = profile.offerCode || "";
-    renderProfileSummary(); renderRecentSearches(); renderStories(); renderPosters(); renderLooks(); renderProducts(); renderWishlist(); renderOrders(); renderBadges();
+    try { history.replaceState({ rsgKey: "tab:home", depth: 1 }, ""); } catch (_) {}
+    renderProfileSummary(); renderRecentSearches(); renderCatTabs(); renderStories(); renderPosters(); renderLooks(); renderProducts(); renderWishlist(); renderOrders(); renderBadges();
     syncPublicCatalog();
     setInterval(() => syncPublicCatalog(false), 25000);
     setTimeout(() => splash.classList.add("hide"), 600);
