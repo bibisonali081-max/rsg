@@ -195,7 +195,7 @@
       <div class="top-actions">
         <button class="chip install" id="installAppBtn" type="button">ইন্সটল</button>
         <button class="chip ok" id="syncStatus" type="button">লাইভ সিঙ্ক</button>
-        <button class="chip" id="ownerToggleBtn" type="button" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(16,185,129,0.4);">RSG কন্ট্রোল</button>
+        <button class="chip" id="ownerToggleBtn" type="button" style="display:none;background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(16,185,129,0.4);">RSG কন্ট্রোল</button>
       </div>
     </div>
     <div class="search-pill">
@@ -447,6 +447,9 @@
       document.body.classList.toggle("owner-mode", active);
       ownerBadge.style.display = active ? "inline" : "none";
       if (typeof ownerToggleBtn !== "undefined" && ownerToggleBtn) { ownerToggleBtn.classList.toggle("owner", active); ownerToggleBtn.textContent = active ? "ওনার চালু" : "ওনার মোড"; }
+      if (typeof ownerToggleBtn !== "undefined" && ownerToggleBtn) {
+        ownerToggleBtn.style.display = active ? "inline-flex" : "none";
+      }
       ownerLockBox.style.display = active ? "none" : "block";
       ownerWorkspace.style.display = active ? "block" : "none";
       if (active) { syncAdminEditors(); renderOwnerStockList(); renderOwnerComments(); renderCustomBoards(); renderCustomNavs(); }
