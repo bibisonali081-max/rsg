@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>রকি স্টিকার ঘর • RSG স্টোর ও কন্ট্রোল (বিকল্প লুক)</title>
+  <title>রকি স্টিকার ঘর • RSG লাইভ স্টোর ও কন্ট্রোল</title>
   <style>
     :root {
-      --primary: #f59e0b;
-      --primary-2: #d97706;
-      --accent: #38bdf8;
-      --accent-2: #0284c7;
-      --bg-grad: radial-gradient(circle at 15% 0%, #1d263b 0%, #0b1020 55%, #060913 100%);
-      --surface: rgba(15, 23, 42, 0.84);
-      --surface-strong: rgba(15, 23, 42, 0.96);
-      --card: rgba(30, 41, 59, 0.78);
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.18);
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --err: #f87171;
-      --fs-base: 19px;
-      --r-lg: 20px;
-      --r-md: 15px;
-      --shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      --primary: #ff9900;
+      --primary-2: #e67e00;
+      --accent: #2874f0;
+      --accent-2: #1b5fd6;
+      --bg-grad: linear-gradient(180deg, #f1f5f9 0%, #eef2f7 55%, #e8eef5 100%);
+      --surface: #ffffff;
+      --surface-strong: #ffffff;
+      --card: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.11);
+      --ok: #059669;
+      --warn: #d97706;
+      --err: #dc2626;
+      --fs-base: 18px;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     body.owner-mode {
       --primary: #10b981;
@@ -42,11 +42,11 @@
     .svg-ico.fill { fill: currentColor; stroke: none; }
 
     /* App Bar (Flipkart/Amazon + Feed style) */
-    .appbar { position: sticky; top: 0; z-index: 40; background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(18px); padding: 11px 13px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+    .appbar { position: sticky; top: 0; z-index: 40; background: linear-gradient(90deg, #131921 0%, #232f3e 100%); color: #ffffff; padding: 11px 13px; border-bottom: 3px solid var(--primary); box-shadow: var(--shadow); }
     .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .appbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .icon-btn { width: 44px; height: 44px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
-    .app-title { font-size: 1.12rem; font-weight: 900; white-space: nowrap; }
+    .app-title { font-size: 1.12rem; font-weight: 900; white-space: nowrap; color: #ffffff; }
     .app-sub { font-size: 0.78rem; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 205px; }
     .top-actions { display: flex; align-items: center; gap: 6px; }
     .chip { font-size: 0.76rem; font-weight: 900; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.07); cursor: pointer; white-space: nowrap; }
@@ -56,18 +56,18 @@
     .chip.install { display: none; color: #090d16; background: linear-gradient(135deg, var(--primary), var(--primary-2)); border: none; }
     .chip.install.show { display: inline-flex; }
 
-    .search-pill { margin-top: 9px; background: rgba(30, 41, 59, 0.95); border: 1px solid var(--line); border-radius: 15px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
-    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 40px; background: transparent; font-weight: 700; }
+    .search-pill { margin-top: 9px; background: #ffffff; border: 1px solid rgba(15,23,42,0.12); border-radius: 14px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
+    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 40px; background: transparent; font-weight: 700; color: #0f172a; }
     .btn-gold { border: none; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; font-weight: 900; padding: 9px 14px; border-radius: 11px; cursor: pointer; min-height: 40px; }
-    .btn-ghost { border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--muted); font-weight: 800; padding: 9px 11px; border-radius: 11px; cursor: pointer; min-height: 40px; }
+    .btn-ghost { border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; font-weight: 800; padding: 9px 11px; border-radius: 11px; cursor: pointer; min-height: 40px; }
 
     /* Mode Banner */
-    .mode-strip { margin: 8px 8px 0; padding: 9px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(15,23,42,0.85); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; }
+    .mode-strip { margin: 8px 8px 0; padding: 9px 12px; border-radius: 14px; border: 1px solid rgba(5,150,105,0.22); background: #ecfdf5; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; }
     .mode-strip .tag-pickup { color: var(--ok); }
     .mode-strip .tag-owner { color: #6ee7b7; }
 
     /* Category Rail */
-    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,0.62); }
+    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #ffffff; }
     .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.92rem; padding: 8px 12px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
     .cat-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
@@ -81,7 +81,7 @@
 
     /* Hero */
     .hero-rail { display: flex; gap: 11px; overflow-x: auto; padding: 10px 10px 4px; scroll-snap-type: x mandatory; }
-    .hero-card { min-width: 90%; height: 170px; border-radius: var(--r-lg); padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #78350f 100%); background-size: cover; background-position: center; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
+    .hero-card { min-width: 90%; height: 174px; border-radius: var(--r-lg); padding: 16px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #2874f0 0%, #1d4ed8 55%, #f59e0b 140%); background-size: cover; background-position: center; border: none; box-shadow: var(--shadow); cursor: pointer; }
     .hero-tag { background: var(--primary); color: #090d16; font-size: 0.78rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; width: fit-content; }
 
     /* Sections & Cards */
@@ -117,14 +117,14 @@
     .feed-btn.liked { border-color: rgba(248,113,113,.6); background: rgba(248,113,113,.16); color: #fca5a5; }
     .feed-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090d16; border: none; font-weight: 900; }
     .feed-comments { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .feed-comment-item { font-size: 0.83rem; background: rgba(11,17,32,.68); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .feed-comment-item { font-size: 0.83rem; background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; color: #0f172a; }
     .feed-comment-form { display: flex; gap: 6px; }
-    .feed-comment-form input { flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #0b1120; padding: 0 10px; font-size: 0.85rem; }
+    .feed-comment-form input { flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; padding: 0 10px; font-size: 0.85rem; }
 
     /* Panels */
     .panel { display: none; margin: 10px 8px; background: var(--surface-strong); border-radius: var(--r-lg); padding: 15px 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
     .panel.open { display: block; }
-    .field { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-top: 7px; font-weight: 700; background: #0b1120; }
+    .field { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; margin-top: 7px; font-weight: 700; background: #f8fafc; color: #0f172a; }
     .json-area { width: 100%; min-height: 110px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin-top: 7px; font-family: ui-monospace, monospace; font-size: 12.5px; background: #020617; color: #e2e8f0; }
     .btn-sm { min-height: 44px; border-radius: 12px; border: none; font-weight: 900; cursor: pointer; padding: 0 13px; }
     .btn-bag { background: rgba(245,158,11,.16); color: var(--primary); border: 1px solid rgba(245,158,11,.35); }
@@ -138,19 +138,19 @@
     .qty-btn { min-width: 40px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.06); font-weight: 900; cursor: pointer; padding: 0 10px; }
 
     /* PDP */
-    .pdp-modal { display: none; position: fixed; inset: 0; z-index: 120; background: #090d16; flex-direction: column; }
+    .pdp-modal { display: none; position: fixed; inset: 0; z-index: 120; background: #f8fafc; color: #0f172a; flex-direction: column; }
     .pdp-modal.open { display: flex; }
-    .pdp-top { position: sticky; top: 0; z-index: 5; background: rgba(15,23,42,.95); border-bottom: 1px solid var(--line); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pdp-top { position: sticky; top: 0; z-index: 5; background: #131921; color: #ffffff; border-bottom: 2px solid var(--primary); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pdp-scroll { flex: 1; overflow-y: auto; padding-bottom: 104px; }
     .pdp-slide { height: 300px; display: flex; align-items: center; justify-content: center; background: #020617; }
     .pdp-slide img { width: 100%; height: 100%; object-fit: contain; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .choice-chip { padding: 7px 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); font-weight: 800; cursor: pointer; }
     .choice-chip.active { border-color: var(--primary); background: rgba(245,158,11,.18); color: var(--primary); }
-    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11,17,32,.96); border-top: 1px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #ffffff; border-top: 1px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Bottom Dock */
-    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,17,32,.95); backdrop-filter: blur(18px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 8px; gap: 2px; }
+    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #ffffff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15,23,42,0.08); display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px 8px; gap: 2px; }
     .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.88rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; justify-content: center; cursor: pointer; }
     .bnav button.active { color: var(--primary); }
     .bnav-badge { position: absolute; top: 2px; right: 12%; background: var(--accent); color: #090d16; font-size: 0.74rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; display: none; }
@@ -177,7 +177,7 @@
     <button class="d-item" data-cat="নম্বর প্লেট">পাঞ্চিং নম্বর প্লেট</button>
     <button class="d-item" data-cat="চাবি ও প্রিন্ট">বাইকের চাবি, মগ, গেঞ্জি ও জেরক্স</button>
     <button class="d-item" data-tab="orders">অর্ডার ও পিকআপ টোকেন</button>
-    <button class="d-item" data-tab="control">RSG ওনার কন্ট্রোল (পিন সুরক্ষিত)</button>
+    
     <button class="d-item" data-tab="profile">প্রোফাইল ও সেটিংস</button>
   </aside>
 
@@ -195,7 +195,7 @@
       <div class="top-actions">
         <button class="chip install" id="installAppBtn" type="button">ইন্সটল</button>
         <button class="chip ok" id="syncStatus" type="button">লাইভ সিঙ্ক</button>
-        <button class="chip" id="ownerToggleBtn" type="button">ওনার মোড</button>
+        <button class="chip" id="ownerToggleBtn" type="button" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border-color:rgba(16,185,129,0.4);">RSG কন্ট্রোল</button>
       </div>
     </div>
     <div class="search-pill">
@@ -215,6 +215,7 @@
 
   <main id="homeView">
     <div class="hero-rail" id="posterRail"></div>
+    <div id="customBoardsContainer"></div>
     <div id="categorySectionsContainer"></div>
 
     <section class="section" id="socialFeedSection">
@@ -263,7 +264,7 @@
     <div id="ownerLockBox" style="padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);">
       <strong>ওনার পিন দিয়ে আনলক করুন</strong>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <input class="field" id="ownerPinInput" type="password" placeholder="ওনার PIN (ডিফল্ট: 7860)" style="margin-top:0;" />
+        <input class="field" id="ownerPinInput" type="password" placeholder="ওনার PIN লিখুন" style="margin-top:0;" />
         <button class="btn-sm btn-ok" id="unlockOwnerBtn">আনলক</button>
       </div>
     </div>
@@ -297,7 +298,39 @@
         <button class="btn-sm btn-bag" id="addFeedPostBtn">লাইভ ফিডে পোস্ট করুন</button>
       </div>
 
-            <label style="font-weight:900;display:block;margin-top:12px;">দ্রুত স্টক অন/অফ (আউট হলে অটো রিমুভ)</label>
+            
+      <h4 style="margin-top:16px;color:var(--primary);">পার্সোনাল লেআউট ও বোর্ড বিল্ডার (শুধুমাত্র আপনার জন্য)</h4>
+      <p style="color:var(--muted);font-size:0.84rem;font-weight:700;margin:4px 0 8px;">
+        নতুন বোর্ড, আলাদা সেকশন, কাস্টম আইকন/অপশন বানান — সব আপনার ব্রাউজার ও Firestore-এ সিঙ্ক হবে।
+      </p>
+      <div class="grid-2">
+        <input class="field" id="customBoardTitle" placeholder="নতুন বোর্ড/সেকশনের নাম (যেমন: VIP র‍্যাপ বোর্ড)" />
+        <input class="field" id="customIconBadge" placeholder="আইকন/ইমোজি (যেমন: ⚡, 🎨, 🔑)" />
+      </div>
+      <textarea class="field" id="customBoardNote" rows="2" placeholder="বোর্ডের নোট বা কাস্টম অপশনের বিবরণ"></textarea>
+      <div class="grid-2">
+        <button class="btn-sm btn-ok" id="addCustomBoardBtn">নতুন বোর্ড যুক্ত করুন</button>
+        <button class="btn-sm btn-ghost" id="resetCustomBoardsBtn">বোর্ড রিসেট</button>
+      </div>
+      <div id="customBoardsList" style="margin-top:8px;"></div>
+
+      <h4 style="margin-top:14px;color:var(--primary);">কাস্টম অপশন / শর্টকাট আইকন</h4>
+      <div class="grid-2">
+        <input class="field" id="customNavLabel" placeholder="অপশনের নাম (যেমন: নম্বর প্লেট বোর্ড)" />
+        <select class="field" id="customNavTargetCat">
+          <option value="গাড়ির ডিজাইন">গাড়ির ডিজাইন</option>
+          <option value="স্টিকার">স্টিকার</option>
+          <option value="হেডলাইট ও লাইট">হেডলাইট ও লাইট</option>
+          <option value="হেলমেট">হেলমেট</option>
+          <option value="নম্বর প্লেট">নম্বর প্লেট</option>
+          <option value="চাবি ও প্রিন্ট">চাবি ও প্রিন্ট</option>
+        </select>
+      </div>
+      <button class="btn-sm btn-teal" style="width:100%;margin-top:8px;" id="addCustomNavBtn">কাস্টম অপশন / আইকন যোগ করুন</button>
+      <button class="btn-sm btn-buy" style="width:100%;margin-top:8px;" id="syncBoardsCloudBtn">বোর্ড ও মেনু Firestore-এ পুশ করুন</button>
+      <div id="customNavsList" style="margin-top:8px;"></div>
+
+      <label style="font-weight:900;display:block;margin-top:12px;">দ্রুত স্টক অন/অফ (আউট হলে অটো রিমুভ)</label>
       <div id="ownerStockListBox" style="margin-top:6px;"></div>
 
       <label style="font-weight:900;display:block;margin-top:12px;">কাস্টমার কমেন্ট মডারেশন</label>
@@ -348,7 +381,7 @@
     <button id="n-wishlist" data-tab="wishlist"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg><span>সেভড</span><i class="bnav-badge" id="wishBadge">0</i></button>
     <button id="n-bag" data-tab="bag"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7zm3-2a3 3 0 0 1 6 0v2H9V5z"/></svg><span>ব্যাগ</span><i class="bnav-badge" id="bagBadge">0</i></button>
     <button id="n-orders" data-tab="orders"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg><span>টোকেন</span></button>
-    <button id="n-control" data-tab="control"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><span>কন্ট্রোল</span></button>
+    
   </nav>
 
   <script>
@@ -413,11 +446,10 @@
       ownerUnlocked = active;
       document.body.classList.toggle("owner-mode", active);
       ownerBadge.style.display = active ? "inline" : "none";
-      ownerToggleBtn.classList.toggle("owner", active);
-      ownerToggleBtn.textContent = active ? "ওনার চালু" : "ওনার মোড";
+      if (typeof ownerToggleBtn !== "undefined" && ownerToggleBtn) { ownerToggleBtn.classList.toggle("owner", active); ownerToggleBtn.textContent = active ? "ওনার চালু" : "ওনার মোড"; }
       ownerLockBox.style.display = active ? "none" : "block";
       ownerWorkspace.style.display = active ? "block" : "none";
-      if (active) { syncAdminEditors(); renderOwnerStockList(); renderOwnerComments(); }
+      if (active) { syncAdminEditors(); renderOwnerStockList(); renderOwnerComments(); renderCustomBoards(); renderCustomNavs(); }
     }
 
     function syncAdminEditors() {
@@ -429,6 +461,57 @@
 
     function readLikes() { try { return JSON.parse(localStorage.getItem(LIKE_KEY)) || {}; } catch { return {}; } }
     function readComments() { try { return JSON.parse(localStorage.getItem(COMMENT_KEY)) || {}; } catch { return {}; } }
+
+
+    const CUSTOM_BOARDS_KEY = "rsg_custom_boards_v1";
+    const CUSTOM_NAVS_KEY = "rsg_custom_navs_v1";
+    let customBoards = JSON.parse(localStorage.getItem(CUSTOM_BOARDS_KEY) || "[]");
+    let customNavs = JSON.parse(localStorage.getItem(CUSTOM_NAVS_KEY) || "[]");
+
+    function renderCustomBoards() {
+      const box = document.getElementById("customBoardsContainer");
+      if (box) {
+        box.innerHTML = customBoards.length ? customBoards.map((b, i) => `
+          <section class="section" style="border-left:5px solid var(--ok);">
+            <div class="sec-head">
+              <h3>${escapeHtml(b.icon || "📌")} ${escapeHtml(b.title)}</h3>
+              <span class="pill-ok">পার্সোনাল বোর্ড</span>
+            </div>
+            <p style="color:var(--muted);font-weight:700;">${escapeHtml(b.note || "")}</p>
+          </section>
+        `).join("") : "";
+      }
+      const listBox = document.getElementById("customBoardsList");
+      if (listBox) {
+        listBox.innerHTML = customBoards.length ? customBoards.map((b, i) => `
+          <div class="feed-comment-item">
+            <div><strong>${escapeHtml(b.icon || "📌")} ${escapeHtml(b.title)}</strong></div>
+            <button type="button" class="qty-btn" style="color:#fca5a5;" data-del-board="${i}">✕</button>
+          </div>
+        `).join("") : `<div style="color:var(--muted);font-size:0.84rem;">কোনো কাস্টম বোর্ড নেই।</div>`;
+      }
+    }
+
+    function renderCustomNavs() {
+      // Inject into drawer
+      drawer.querySelectorAll(".d-custom").forEach(el => el.remove());
+      customNavs.forEach((n, i) => {
+        const btn = document.createElement("button");
+        btn.className = "d-item d-custom";
+        btn.dataset.cat = n.cat;
+        btn.textContent = `${n.icon || "✦"} ${n.label}`;
+        drawer.insertBefore(btn, drawer.lastElementChild);
+      });
+      const listBox = document.getElementById("customNavsList");
+      if (listBox) {
+        listBox.innerHTML = customNavs.length ? customNavs.map((n, i) => `
+          <div class="feed-comment-item">
+            <div><strong>${escapeHtml(n.label)}</strong> <span style="color:var(--muted);">→ ${escapeHtml(n.cat)}</span></div>
+            <button type="button" class="qty-btn" style="color:#fca5a5;" data-del-nav="${i}">✕</button>
+          </div>
+        `).join("") : `<div style="color:var(--muted);font-size:0.84rem;">কোনো কাস্টম অপশন নেই।</div>`;
+      }
+    }
 
     function renderOwnerStockList() {
       const list = (liveProducts.length ? liveProducts : STARTER_PRODUCTS);
@@ -591,7 +674,16 @@
         const items = JSON.parse(f.itemsJson?.stringValue || "[]").map(stripPriceItem);
         if (items.length) liveProducts = items;
         promoBanners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
+        if (f.customBoardsJson?.stringValue) {
+          customBoards = JSON.parse(f.customBoardsJson.stringValue || "[]");
+          localStorage.setItem(CUSTOM_BOARDS_KEY, JSON.stringify(customBoards));
+        }
+        if (f.customNavsJson?.stringValue) {
+          customNavs = JSON.parse(f.customNavsJson.stringValue || "[]");
+          localStorage.setItem(CUSTOM_NAVS_KEY, JSON.stringify(customNavs));
+        }
         localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, promoBanners }));
+        renderCustomBoards(); renderCustomNavs();
         syncStatus.textContent = "লাইভ সিঙ্ক"; syncStatus.className = "chip ok";
       } catch (_) {
         const cached = JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null");
@@ -612,7 +704,13 @@
         if (url) {
           const res = await fetch(url, {
             method: "PATCH", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ fields: { itemsJson: { stringValue: JSON.stringify(itemsArr) }, promoBannersJson: { stringValue: JSON.stringify(bannersArr) }, updatedAt: { stringValue: new Date().toISOString() } } })
+            body: JSON.stringify({ fields: {
+              itemsJson: { stringValue: JSON.stringify(itemsArr) },
+              promoBannersJson: { stringValue: JSON.stringify(bannersArr) },
+              customBoardsJson: { stringValue: JSON.stringify(customBoards) },
+              customNavsJson: { stringValue: JSON.stringify(customNavs) },
+              updatedAt: { stringValue: new Date().toISOString() }
+            } })
           });
           if (!res.ok) throw new Error("HTTP " + res.status);
         }
@@ -644,6 +742,38 @@
       syncPublicCatalog(true); showToast("কনফিগ সেভ হয়েছে");
     };
     pushCatalogBtn.onclick = pushCatalogToFirestore;
+
+    const addBoardBtn = document.getElementById("addCustomBoardBtn");
+    if (addBoardBtn) addBoardBtn.onclick = () => {
+      const title = (document.getElementById("customBoardTitle").value || "").trim();
+      if (!title) return showToast("বোর্ডের নাম লিখুন");
+      customBoards.unshift({
+        icon: (document.getElementById("customIconBadge").value || "📌").trim(),
+        title,
+        note: (document.getElementById("customBoardNote").value || "").trim()
+      });
+      localStorage.setItem(CUSTOM_BOARDS_KEY, JSON.stringify(customBoards));
+      document.getElementById("customBoardTitle").value = "";
+      document.getElementById("customIconBadge").value = "";
+      document.getElementById("customBoardNote").value = "";
+      renderCustomBoards(); showToast("নতুন বোর্ড যুক্ত হয়েছে");
+    };
+    const resetBoardsBtn = document.getElementById("resetCustomBoardsBtn");
+    if (resetBoardsBtn) resetBoardsBtn.onclick = () => {
+      customBoards = []; localStorage.setItem(CUSTOM_BOARDS_KEY, "[]");
+      renderCustomBoards(); showToast("বোর্ড রিসেট হয়েছে");
+    };
+    const addNavBtn = document.getElementById("addCustomNavBtn");
+    if (addNavBtn) addNavBtn.onclick = () => {
+      const label = (document.getElementById("customNavLabel").value || "").trim();
+      const cat = document.getElementById("customNavTargetCat").value;
+      if (!label) return showToast("অপশনের নাম লিখুন");
+      customNavs.push({ icon: "✦", label, cat });
+      localStorage.setItem(CUSTOM_NAVS_KEY, JSON.stringify(customNavs));
+      document.getElementById("customNavLabel").value = "";
+      renderCustomNavs(); showToast("কাস্টম অপশন যুক্ত হয়েছে");
+    };
+
     addStockItemBtn.onclick = () => {
       const name = quickName.value.trim(); if (!name) return;
       const item = { id: "rsg_" + Date.now(), name, cat: quickCat.value, ribbon: "নতুন", desc: quickDesc.value.trim() || "দোকানে পিকআপ", photos: [normalizeImage(quickPhoto.value.trim())], inStock: true };
@@ -721,13 +851,26 @@
         return;
       }
 
+
+      const delB = e.target.closest("[data-del-board]");
+      if (delB) { customBoards.splice(Number(delB.dataset.delBoard), 1); localStorage.setItem(CUSTOM_BOARDS_KEY, JSON.stringify(customBoards)); renderCustomBoards(); return; }
+      const delN = e.target.closest("[data-del-nav]");
+      if (delN) { customNavs.splice(Number(delN.dataset.delNav), 1); localStorage.setItem(CUSTOM_NAVS_KEY, JSON.stringify(customNavs)); renderCustomNavs(); return; }
+
       const delC = e.target.closest("[data-del-comment]"); if (delC) { const [pid, idx] = delC.dataset.delComment.split("__"); const m = readComments(); if (m[pid]) { m[pid].splice(Number(idx), 1); localStorage.setItem(COMMENT_KEY, JSON.stringify(m)); renderSocialFeed(); renderOwnerComments(); } }
     });
 
     custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custBike.value = profile.bike || "";
-    renderCatTabs(); renderPosters(); renderProducts(); renderSocialFeed(); renderBadges();
+    renderCatTabs(); renderPosters(); renderCustomBoards(); renderCustomNavs(); renderProducts(); renderSocialFeed(); renderBadges();
     syncPublicCatalog();
     setInterval(() => syncPublicCatalog(false), 15000);
+
+    function checkSecretOwnerHash() {
+      if (location.hash === "#rsg-owner") { goTab("control"); ownerPinInput.focus(); }
+    }
+    window.addEventListener("hashchange", checkSecretOwnerHash);
+    checkSecretOwnerHash();
+
   </script>
 </body>
 </html>
