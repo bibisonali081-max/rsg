@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>রকি স্টিকার ঘর • RSG লাইভ</title>
+  <title>রকি স্টিকার ঘর • RSG লাইভ ক্যাটালগ ও PWA</title>
   <style>
     :root {
       --primary: #f59e0b;
@@ -12,13 +12,15 @@
       --accent: #06b6d4;
       --accent-2: #0284c7;
       --bg-grad: radial-gradient(circle at 15% 0%, #1e293b 0%, #0b1120 52%, #060a14 100%);
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-strong: rgba(15, 23, 42, 0.94);
-      --card: rgba(30, 41, 59, 0.72);
+      --surface: rgba(15, 23, 42, 0.80);
+      --surface-strong: rgba(15, 23, 42, 0.96);
+      --card: rgba(30, 41, 59, 0.76);
       --ink: #f8fafc;
       --muted: #94a3b8;
       --line: rgba(148, 163, 184, 0.18);
       --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
       --fs-base: 20px;
       --r-lg: 22px;
       --r-md: 16px;
@@ -27,7 +29,7 @@
     html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; }
     html.ultra-font { --fs-base: 23px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
-    body { background: var(--bg-grad); color: var(--ink); min-height: 100vh; overflow-x: hidden; padding-bottom: 138px; line-height: 1.5; touch-action: pan-y; }
+    body { background: var(--bg-grad); color: var(--ink); min-height: 100vh; overflow-x: hidden; padding-bottom: 142px; line-height: 1.5; touch-action: pan-y; }
     button, input, textarea, select { font-size: 16px; color: var(--ink); }
     .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico.fill { fill: currentColor; stroke: none; }
@@ -38,24 +40,29 @@
     .splash-badge { width: 96px; height: 96px; border-radius: 28px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #090d16; display: grid; place-items: center; font-size: 2rem; font-weight: 900; box-shadow: 0 20px 44px rgba(6, 182, 212, 0.25); }
 
     /* App Bar */
-    .appbar { position: sticky; top: 0; z-index: 40; background: rgba(11, 17, 32, 0.84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 12px 14px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
-    .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .appbar { position: sticky; top: 0; z-index: 40; background: rgba(11, 17, 32, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 12px 14px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+    .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .icon-btn { width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
-    .app-title { font-size: 1.2rem; font-weight: 900; letter-spacing: .2px; white-space: nowrap; }
-    .app-sub { font-size: 0.84rem; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
-    .status-chip { font-size: 0.82rem; font-weight: 900; padding: 8px 13px; border-radius: 999px; background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.35); color: #67e8f9; white-space: nowrap; cursor: pointer; }
-    .search-pill { margin-top: 10px; background: rgba(30, 41, 59, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
-    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 42px; color: var(--ink); font-weight: 700; background: transparent; font-size: 0.98rem; }
+    .app-title { font-size: 1.15rem; font-weight: 900; letter-spacing: .2px; white-space: nowrap; }
+    .app-sub { font-size: 0.8rem; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .status-chip { font-size: 0.78rem; font-weight: 900; padding: 7px 11px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--ok); white-space: nowrap; cursor: pointer; }
+    .status-chip.warn { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: var(--warn); }
+    .install-chip { display: none; font-size: 0.78rem; font-weight: 900; padding: 7px 11px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; border: none; white-space: nowrap; cursor: pointer; }
+    .install-chip.show { display: inline-flex; align-items: center; gap: 4px; }
+
+    .search-pill { margin-top: 10px; background: rgba(30, 41, 59, 0.94); border: 1px solid var(--line); border-radius: 16px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
+    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 42px; color: var(--ink); font-weight: 700; background: transparent; font-size: 0.96rem; }
     .search-pill .btn-search { border: none; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; font-weight: 900; padding: 9px 14px; border-radius: 12px; cursor: pointer; min-height: 40px; }
     .search-pill .btn-clear { border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--muted); font-weight: 800; padding: 9px 11px; border-radius: 12px; cursor: pointer; min-height: 40px; }
 
     /* Bars */
-    .recent-bar { display: none; gap: 8px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,0.6); }
+    .recent-bar { display: none; gap: 8px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,0.65); }
     .recent-bar.show { display: flex; }
     .recent-chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
-    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,0.55); }
-    .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.96rem; padding: 8px 12px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
+    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,0.58); }
+    .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.94rem; padding: 8px 12px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
     .cat-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     /* Drawer */
@@ -63,7 +70,7 @@
     .drawer-backdrop.open { display: block; }
     .drawer { position: fixed; top: 0; left: 0; width: 86%; max-width: 350px; height: 100%; background: var(--surface-strong); border-right: 1px solid var(--line); z-index: 85; transform: translateX(-100%); transition: .22s; padding: 16px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
     .drawer.open { transform: translateX(0); }
-    .d-item { padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); text-align: left; font-weight: 800; font-size: 0.98rem; color: var(--ink); cursor: pointer; }
+    .d-item { padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); text-align: left; font-weight: 800; font-size: 0.96rem; color: var(--ink); cursor: pointer; }
     .d-item.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; border-color: transparent; font-weight: 900; }
 
     /* Stories & Hero */
@@ -72,7 +79,7 @@
     .story-ring { width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 20px; padding: 2px; background: linear-gradient(135deg, var(--primary), var(--accent)); }
     .story.active .story-ring { transform: scale(1.06); box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
     .story-inner { width: 100%; height: 100%; border-radius: 18px; background: #0f172a; color: var(--primary); display: grid; place-items: center; }
-    .story span { font-size: 0.86rem; font-weight: 800; }
+    .story span { font-size: 0.84rem; font-weight: 800; }
 
     .hero-rail { display: flex; gap: 12px; overflow-x: auto; padding: 10px 12px; scroll-snap-type: x mandatory; }
     .hero-card { min-width: 90%; height: 182px; border-radius: var(--r-lg); padding: 18px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #78350f 100%); background-size: cover; background-position: center; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
@@ -80,13 +87,13 @@
     .hero-tag { background: var(--primary); color: #090d16; font-size: 0.8rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; width: fit-content; }
     .hero-cta { background: #f8fafc; color: #090d16; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 900; width: fit-content; cursor: pointer; }
 
-    .trust-bar { margin: 2px 10px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 0.88rem; font-weight: 800; color: #e2e8f0; }
+    .trust-bar { margin: 2px 10px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 0.86rem; font-weight: 800; color: #e2e8f0; }
 
     /* Sections & Cards */
     .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .sec-head h3 { font-size: 1.15rem; font-weight: 900; }
-    .link-btn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--primary); font-weight: 900; font-size: 0.88rem; padding: 7px 12px; border-radius: 10px; cursor: pointer; }
+    .sec-head h3 { font-size: 1.12rem; font-weight: 900; }
+    .link-btn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--primary); font-weight: 900; font-size: 0.86rem; padding: 7px 12px; border-radius: 10px; cursor: pointer; }
 
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 900px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -94,25 +101,30 @@
     .card-img-wrap { position: relative; background: #020617; }
     .card-img-wrap img { width: 100%; height: 162px; object-fit: cover; display: block; cursor: pointer; }
     .wish-fab { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,23,42,.82); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
-    .ribbon { position: absolute; top: 8px; left: 8px; background: rgba(9,13,22,.88); color: var(--primary); font-size: 0.76rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ribbon { position: absolute; top: 8px; left: 8px; background: rgba(9,13,22,.88); color: var(--primary); font-size: 0.74rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-title { font-size: 0.98rem; font-weight: 800; line-height: 1.3; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; font-weight: 800; align-items: center; }
+    .card-title { font-size: 0.96rem; font-weight: 800; line-height: 1.3; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 800; align-items: center; }
     .pill-ok { color: var(--ok); background: rgba(52, 211, 153, 0.14); padding: 2px 8px; border-radius: 999px; }
     .pill-cat { color: var(--muted); background: rgba(148, 163, 184, 0.14); padding: 2px 8px; border-radius: 999px; }
 
-    /* Social Feed */
+    /* Social Live Feed & Reactions */
     .social-feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 900px) { .social-feed-list { grid-template-columns: repeat(2, 1fr); } }
     .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .feed-badge { font-size: 0.78rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(6,182,212,.16); color: #67e8f9; }
+    .feed-badge { font-size: 0.76rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(6,182,212,.16); color: #67e8f9; }
     .feed-badge.pin { background: rgba(245,158,11,.2); color: var(--primary); }
     .feed-date { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
     .feed-media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; background: #020617; }
-    .feed-actions { display: flex; gap: 8px; }
-    .feed-btn { flex: 1; min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font-weight: 800; font-size: 0.9rem; cursor: pointer; text-decoration: none; display: grid; place-items: center; }
+    .feed-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .feed-btn { flex: 1; min-width: 90px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--ink); font-weight: 800; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: grid; place-items: center; padding: 0 8px; }
+    .feed-btn.liked { border-color: rgba(248,113,113,.6); background: rgba(248,113,113,.16); color: #fca5a5; }
     .feed-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090d16; border: none; font-weight: 900; }
+    .feed-comments { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .feed-comment-item { font-size: 0.84rem; background: rgba(11,17,32,.65); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+    .feed-comment-form { display: flex; gap: 6px; }
+    .feed-comment-form input { flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #0b1120; padding: 0 10px; font-size: 0.86rem; }
 
     /* Panels & Controls */
     .panel { display: none; margin: 10px 8px; background: var(--surface-strong); border-radius: var(--r-lg); padding: 16px 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -151,11 +163,11 @@
     .sticky-bag { position: fixed; left: 10px; right: 10px; bottom: 84px; z-index: 55; background: rgba(30,41,59,.95); border: 1px solid var(--line); color: #fff; border-radius: 16px; padding: 10px 14px; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
     .sticky-bag.show { display: flex; }
     .sticky-bag button { background: var(--primary); color: #090d16; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 900; cursor: pointer; }
-    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,17,32,.92); backdrop-filter: blur(18px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 8px; gap: 2px; }
-    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.92rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; justify-content: center; cursor: pointer; }
-    .bnav button .svg-ico { width: 32px; height: 32px; }
+    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,17,32,.94); backdrop-filter: blur(18px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 8px; gap: 2px; }
+    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.9rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; justify-content: center; cursor: pointer; }
+    .bnav button .svg-ico { width: 30px; height: 30px; }
     .bnav button.active { color: var(--primary); }
-    .bnav-badge { position: absolute; top: 2px; right: 12%; background: var(--accent); color: #090d16; font-size: 0.78rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; display: none; }
+    .bnav-badge { position: absolute; top: 2px; right: 12%; background: var(--accent); color: #090d16; font-size: 0.76rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; display: none; }
     .bnav-badge.show { display: inline-block; }
 
     .toast { position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%) translateY(20px); background: var(--primary); color: #090d16; padding: 11px 18px; border-radius: 999px; font-size: 0.94rem; font-weight: 900; opacity: 0; pointer-events: none; transition: .22s; z-index: 250; max-width: 92vw; text-align: center; }
@@ -202,7 +214,10 @@
           <div class="app-sub" id="brandSubText">শক্তিপুর হাই স্কুল মোড় • পিকআপ</div>
         </div>
       </div>
-      <button class="status-chip" id="syncStatus" title="রিফ্রেশ করুন">স্টক আপডেট</button>
+      <div class="top-actions">
+        <button class="install-chip" id="installAppBtn" type="button">ইন্সটল</button>
+        <button class="status-chip" id="syncStatus" title="রিফ্রেশ করুন">লাইভ সিঙ্ক</button>
+      </div>
     </div>
     <div class="search-pill">
       <svg class="svg-ico" style="color:var(--muted);width:21px;height:21px;flex:0 0 auto;" viewBox="0 0 24 24">
@@ -226,20 +241,11 @@
       <div>৭২ ঘণ্টা পিকআপ</div>
     </div>
 
-    <section class="section">
-      <div class="sec-head">
-        <h3 id="stockHeading">জনপ্রিয় স্টক</h3>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span id="totalItems" style="font-size:0.92rem;color:var(--muted);font-weight:900;"></span>
-          <button class="link-btn" id="refreshBtn">রিফ্রেশ</button>
-        </div>
-      </div>
-      <div class="prod-grid" id="grid"></div>
-    </section>
+    <div id="categorySectionsContainer"></div>
 
     <section class="section" id="socialFeedSection">
       <div class="sec-head">
-        <h3>ঘরে ঘরে লাইভ ফিড</h3>
+        <h3>লাইভ পোস্ট, লাইক ও মন্তব্য</h3>
         <span id="socialFeedCount" style="font-size:0.9rem;color:var(--muted);font-weight:900;"></span>
       </div>
       <div class="social-feed-list" id="socialFeedList"></div>
@@ -318,10 +324,14 @@
   <section class="panel" id="controlView">
     <h3>বিলিং সফটওয়্যার লাইভ কন্ট্রোল</h3>
     <p style="color:var(--muted);font-weight:700;margin:6px 0 10px;">
-      স্টকে থাকা আইটেম ও পোস্ট অটো সিঙ্ক হয়; দাম কাস্টমার ভিউতে দেখানো হয় না।
+      Firestore-এর <code>shop_data</code>, <code>shops/{SHOP_ID}/public_catalog</code> এবং লোকাল স্টোরেজ থেকে স্টক অটো সিঙ্ক হয়।
     </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <input class="field" id="cfgProjectId" placeholder="Firebase Project ID" />
+      <input class="field" id="cfgShopId" placeholder="SHOP_ID" />
+    </div>
     <div class="profile-quick-actions">
-      <button class="profile-quick-btn" id="loadSampleJsonBtn">নমুনা JSON লোড</button>
+      <button class="profile-quick-btn" id="saveConfigBtn">কনফিগ সেভ ও সিঙ্ক</button>
       <button class="profile-quick-btn btn-buy" id="pushCatalogBtn">লাইভ পুশ করুন</button>
     </div>
     <label style="font-weight:900;display:block;margin-top:10px;">itemsJson</label>
@@ -349,6 +359,7 @@
     <button class="btn-sm btn-buy" style="width:100%;min-height:52px;margin-top:12px;" id="saveProfileBtn">প্রোফাইল সেভ করুন</button>
     <div id="profileMsg" style="margin-top:8px;font-weight:800;color:var(--ok);"></div>
     <div class="row" style="margin-top:14px;"><span>বড় লেখা (23px)</span><button class="btn-sm btn-teal" id="fontBtn">পরিবর্তন</button></div>
+    <div class="row"><span>অ্যাপ ইন্সটল (PWA)</span><button class="btn-sm btn-buy" id="profileInstallBtn">ইন্সটল গাইড</button></div>
     <div class="row"><span>বিলিং কন্ট্রোল প্যানেল</span><button class="btn-sm btn-bag" data-tab="control">খুলুন</button></div>
     <div class="row"><span>প্রোফাইল রিসেট</span><button class="qty-btn" style="color:#fca5a5;" id="clearProfileBtn">মুছুন</button></div>
   </section>
@@ -408,10 +419,27 @@
   </nav>
 
   <script>
-    const FIREBASE_PROJECT = "";
-    const SHOP_ID = "rocky-sticker-ghar-v4";
+    // ১. Firebase Project ID ও SHOP_ID সেট (লোকাল ওভাররাইড সমর্থিত)
+    const DEFAULT_PROJECT = "rocky-sticker-ghar";
+    const DEFAULT_SHOP_ID = "rocky-sticker-ghar-v4";
+    const CFG_KEY = "rsg_firebase_cfg_v1";
     const SUITE_KEY = "rsg_control_suite_v1";
     const LIKE_KEY = "rsg_social_likes_v1";
+    const COMMENT_KEY = "rsg_social_comments_v1";
+
+    function loadFirebaseConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
+        return {
+          projectId: String(saved?.projectId || DEFAULT_PROJECT).trim(),
+          shopId: String(saved?.shopId || DEFAULT_SHOP_ID).trim()
+        };
+      } catch {
+        return { projectId: DEFAULT_PROJECT, shopId: DEFAULT_SHOP_ID };
+      }
+    }
+    let fbCfg = loadFirebaseConfig();
+
     const ICONS = {
       grid: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
       car: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16M3 16h18v3h-2v-1H5v1H3v-3z"/></svg>',
@@ -430,6 +458,15 @@
       { l: "নম্বর প্লেট", c: "নম্বর প্লেট", ico: ICONS.plate },
       { l: "চাবি ও প্রিন্ট", c: "চাবি ও প্রিন্ট", ico: ICONS.key }
     ];
+    const CATEGORY_ORDER = [
+      "গাড়ির ডিজাইন",
+      "স্টিকার",
+      "হেডলাইট ও লাইট",
+      "হেলমেট",
+      "নম্বর প্লেট",
+      "চাবি ও প্রিন্ট"
+    ];
+
     const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#164e63'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='28' y='28' width='160' height='38' rx='10' fill='#f59e0b'/><text x='108' y='53' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='320' y='195' fill='#ffffff' font-size='32' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
     const FALLBACK_IMG = makeThumb("RSG", "রকি স্টিকার ঘর");
 
@@ -450,7 +487,7 @@
 
     let liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [], vipOffers = {}, socialPosts = [], suiteConfig = null;
     let activeCat = "সব", designCat = "সব", selectedFit = "স্ট্যান্ডার্ড ফিট", activePdpItem = null, orderFilter = "all";
-    let currentTab = "home", navStack = ["tab:home"], ignoringPop = false;
+    let currentTab = "home", navStack = ["tab:home"], ignoringPop = false, deferredInstallPrompt = null;
 
     let saved = JSON.parse(localStorage.getItem("rsg_saved") || "[]");
     let bag = JSON.parse(localStorage.getItem("rsg_cart") || "[]");
@@ -474,9 +511,29 @@
     let clientUid = localStorage.getItem("rsg_uid") || ("cust_" + Math.random().toString(36).slice(2, 10));
     localStorage.setItem("rsg_uid", clientUid);
 
-    const docUrl = p => FIREBASE_PROJECT ? `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/${p}` : "";
+    const docUrl = p => fbCfg.projectId ? `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fbCfg.projectId)}/databases/(default)/documents/${p}` : "";
+    const colUrl = p => fbCfg.projectId ? `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fbCfg.projectId)}/databases/(default)/documents/${p}` : "";
     const escAttr = s => String(s || "").replace(/"/g, "&quot;");
     const escapeHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+    function normalizeCategory(rawCat) {
+      const c = String(rawCat || "").trim();
+      if (!c) return "স্টিকার";
+      if (c.includes("গাড়ি") || c.includes("র‍্যাপ") || c.includes("car")) return "গাড়ির ডিজাইন";
+      if (c.includes("লাইট") || c.includes("হেডলাইট") || c.includes("led")) return "হেডলাইট ও লাইট";
+      if (c.includes("হেলমেট") || c.includes("সিট")) return "হেলমেট";
+      if (c.includes("প্লেট") || c.includes("পাঞ্চ")) return "নম্বর প্লেট";
+      if (c.includes("চাবি") || c.includes("মগ") || c.includes("গেঞ্জি") || c.includes("জেরক্স") || c.includes("প্রিন্ট")) return "চাবি ও প্রিন্ট";
+      if (c.includes("স্টিকার") || c.includes("স্কিন") || c.includes("ভিনাইল")) return "স্টিকার";
+      return c;
+    }
+
+    function normalizeImage(val) {
+      if (!val) return FALLBACK_IMG;
+      const s = String(val).trim();
+      if (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("data:image/")) return s;
+      return FALLBACK_IMG;
+    }
 
     function formatFeedTime(val) {
       if (!val) return "আজ";
@@ -485,7 +542,7 @@
       return d.toLocaleString("bn-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     }
 
-    function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1900); }
+    function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 2000); }
     function setFallbackImg(img) { img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; }; }
 
     function pushHistory(stateKey) {
@@ -503,7 +560,7 @@
     }
 
     function boostInterest(cat) {
-      const c = (cat || "").trim();
+      const c = normalizeCategory(cat);
       if (!c || c === "সব") return;
       interests[c] = (Number(interests[c]) || 0) + 1;
       localStorage.setItem("rsg_interest", JSON.stringify(interests));
@@ -538,6 +595,8 @@
     }
 
     function syncAdminEditors() {
+      cfgProjectId.value = fbCfg.projectId;
+      cfgShopId.value = fbCfg.shopId;
       adminItemsJson.value = JSON.stringify(getProductsSource(), null, 2);
       adminBannersJson.value = JSON.stringify(promoBanners, null, 2);
       adminLooksJson.value = JSON.stringify({ lookbook: lookbook.length ? lookbook : STARTER_LOOKS, shopGallery360: gallery360.length ? gallery360 : STARTER_360 }, null, 2);
@@ -552,15 +611,41 @@
     function readLikes() {
       try { return JSON.parse(localStorage.getItem(LIKE_KEY)) || {}; } catch { return {}; }
     }
+    function readComments() {
+      try { return JSON.parse(localStorage.getItem(COMMENT_KEY)) || {}; } catch { return {}; }
+    }
 
     function renderSocialFeed() {
       const likesMap = readLikes();
-      const stockNames = new Set(getProductsSource().filter(isInStockItem).map(x => String(x.name || "").trim().toLowerCase()));
-      const visible = (Array.isArray(socialPosts) ? socialPosts : [])
+      const commentsMap = readComments();
+      const stockItems = getProductsSource().filter(isInStockItem);
+      const stockNames = new Set(stockItems.map(x => String(x.name || "").trim().toLowerCase()));
+
+      // স্টকে থাকা আইটেম থেকেই অটো-পোস্ট তৈরি (যদি আলাদা socialPosts কম থাকে)
+      const autoStockPosts = stockItems.slice(0, 8).map(item => ({
+        id: "stock_post_" + String(item.id),
+        category: normalizeCategory(item.cat),
+        caption: `${item.name} — স্টকে আছে ও লাইভ আপডেট`,
+        imageUrl: normalizeImage((Array.isArray(item.photos) && item.photos[0]) || item.photo),
+        createdAt: item.updatedAt || new Date().toISOString(),
+        pinned: Boolean(item.pinned),
+        likes: Number(item.likes || 0),
+        isStockAuto: true
+      }));
+
+      const combined = [...(Array.isArray(socialPosts) ? socialPosts : []), ...autoStockPosts];
+      const seen = new Set();
+      const visible = combined
         .filter(p => p && p.status !== "hidden")
         .filter(p => p.inStock !== false && (typeof p.qty !== "number" || p.qty > 0))
         .filter(p => !p.requireStockMatch || stockNames.has(String(p.caption || "").trim().toLowerCase()))
-        .filter(p => activeCat === "সব" || !p.category || p.category === activeCat || (activeCat === "স্টিকার" && p.category === "বাইক স্টিকার"))
+        .filter(p => {
+          const key = String(p.id || p.caption || "");
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .filter(p => activeCat === "সব" || normalizeCategory(p.category) === activeCat)
         .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
 
       socialFeedCount.textContent = `${visible.length}টি পোস্ট`;
@@ -571,21 +656,31 @@
 
       const phone = String(suiteConfig?.ctaPhone || "").replace(/\D/g, "");
       socialFeedList.innerHTML = visible.map(p => {
-        const extra = likesMap[p.id] ? 1 : 0;
-        const count = Number(p.likes || 0) + extra;
+        const pid = String(p.id || p.caption);
+        const liked = Boolean(likesMap[pid]);
+        const count = Number(p.likes || 0) + (liked ? 1 : 0);
+        const postComments = Array.isArray(commentsMap[pid]) ? commentsMap[pid] : [];
         const waText = encodeURIComponent(`হ্যালো ${suiteConfig?.brandName || "রকি স্টিকার ঘর"}, "${p.caption || "পোস্ট"}" সম্পর্কে জানতে চাই।`);
         const orderHref = phone ? `https://wa.me/${phone}?text=${waText}` : "#ordersView";
         return `
           <article class="feed-card">
             <div class="feed-top">
-              <span class="feed-badge ${p.pinned ? "pin" : ""}">${p.pinned ? "PINNED • " : ""}${escapeHtml(p.category || "আপডেট")}</span>
+              <span class="feed-badge ${p.pinned ? "pin" : ""}">${p.pinned ? "PINNED • " : ""}${escapeHtml(normalizeCategory(p.category || "আপডেট"))}</span>
               <span class="feed-date">${escapeHtml(formatFeedTime(p.createdAt || p.time))}</span>
             </div>
-            ${p.imageUrl ? `<img class="feed-media" src="${escAttr(p.imageUrl)}" alt="" loading="lazy" />` : ""}
-            <div style="font-size:1rem;font-weight:800;line-height:1.4;">${escapeHtml(p.caption || "")}</div>
+            ${p.imageUrl ? `<img class="feed-media" src="${escAttr(normalizeImage(p.imageUrl))}" alt="" loading="lazy" />` : ""}
+            <div style="font-size:0.98rem;font-weight:800;line-height:1.4;">${escapeHtml(p.caption || "")}</div>
             <div class="feed-actions">
-              <button type="button" class="feed-btn" data-feed-like="${escAttr(p.id)}">♥ ${count}</button>
+              <button type="button" class="feed-btn ${liked ? "liked" : ""}" data-feed-like="${escAttr(pid)}">♥ ${count}</button>
+              <button type="button" class="feed-btn" data-toggle-comment="${escAttr(pid)}">মন্তব্য (${postComments.length})</button>
               <a class="feed-btn primary" href="${orderHref}" ${phone ? 'target="_blank" rel="noopener"' : 'data-tab="orders"'}>অর্ডার / তথ্য</a>
+            </div>
+            <div class="feed-comments" id="comments_${escAttr(pid)}">
+              ${postComments.slice(-3).map(c => `<div class="feed-comment-item"><strong>${escapeHtml(c.author || "কাস্টমার")}:</strong> ${escapeHtml(c.text || "")}</div>`).join("")}
+              <form class="feed-comment-form" data-comment-form="${escAttr(pid)}">
+                <input type="text" placeholder="মন্তব্য বা জিজ্ঞাসা লিখুন..." required />
+                <button type="submit" class="btn-sm btn-bag" style="min-height:38px;padding:0 12px;">পাঠান</button>
+              </form>
             </div>
           </article>
         `;
@@ -658,41 +753,79 @@
         { tag: "চাবি ও প্রিন্ট", title: "বাইকের চাবি, মগ ও গেঞ্জি", desc: "৭২ ঘণ্টার মধ্যে পিকআপ টোকেন", targetCategory: "চাবি ও প্রিন্ট" }
       ];
       const fav = topInterestCat();
-      const ordered = fav ? [...use].sort((a, b) => (b.targetCategory === fav ? 1 : 0) - (a.targetCategory === fav ? 1 : 0)) : use;
+      const ordered = fav ? [...use].sort((a, b) => (normalizeCategory(b.targetCategory) === fav ? 1 : 0) - (normalizeCategory(a.targetCategory) === fav ? 1 : 0)) : use;
       posterRail.innerHTML = ordered.map((b, i) => {
-        const bg = b.photo ? `background-image:linear-gradient(rgba(2,6,23,.45),rgba(2,6,23,.85)),url('${escAttr(b.photo)}')` : "";
-        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(b.targetCategory || "সব")}"><span class="hero-tag">${escapeHtml(b.tag || "নতুন")}</span><div><div style="font-size:1.25rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.94rem;opacity:.92;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(b.targetCategory || "সব")}">দেখুন</button></div>`;
+        const img = normalizeImage(b.photo);
+        const bg = b.photo ? `background-image:linear-gradient(rgba(2,6,23,.45),rgba(2,6,23,.85)),url('${escAttr(img)}')` : "";
+        return `<div class="hero-card ${i % 2 ? "alt" : ""}" style="${bg}" data-cat="${escAttr(normalizeCategory(b.targetCategory || "সব"))}"><span class="hero-tag">${escapeHtml(b.tag || "নতুন")}</span><div><div style="font-size:1.25rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.94rem;opacity:.92;">${escapeHtml(b.desc || "")}</div></div><button class="hero-cta" data-cat="${escAttr(normalizeCategory(b.targetCategory || "সব"))}">দেখুন</button></div>`;
       }).join("");
     }
 
+    function cardHtml(p, pdpRefKey) {
+      const isSaved = saved.includes(String(p.id));
+      const photo = normalizeImage((Array.isArray(p.photos) && p.photos[0]) || p.photo);
+      const cat = normalizeCategory(p.cat);
+      return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-pdp-key="${escAttr(pdpRefKey)}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}" aria-label="সেভ করুন"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button></div><div class="card-body"><div class="card-title" data-pdp-key="${escAttr(pdpRefKey)}">${escapeHtml(p.name || "আইটেম")}</div><div class="meta-row"><span class="pill-ok">স্টকে আছে</span><span class="pill-cat">${escapeHtml(cat)}</span></div></div></div>`;
+    }
+
+    const pdpLookup = {};
     function renderProducts() {
       const qVal = q.value.trim().toLowerCase();
-      const fav = topInterestCat();
-      stockHeading.textContent = fav && activeCat === "সব" && !qVal ? `আপনার পছন্দের (${fav}) ও চালু স্টক` : "জনপ্রিয় স্টক";
-      const source = [...getProductsSource()].sort((a, b) => (Number(interests[(b.cat || "").trim()] || 0)) - (Number(interests[(a.cat || "").trim()] || 0)));
+      const source = [...getProductsSource()].sort((a, b) => (Number(interests[normalizeCategory(b.cat)] || 0)) - (Number(interests[normalizeCategory(a.cat)] || 0)));
       const list = source.filter(isInStockItem).filter(p => {
-        const cOk = activeCat === "সব" || (p.cat || "").trim() === activeCat;
-        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || (p.cat || "").toLowerCase().includes(qVal) || (p.desc || "").toLowerCase().includes(qVal);
+        const cat = normalizeCategory(p.cat);
+        const cOk = activeCat === "সব" || cat === activeCat;
+        const qOk = !qVal || (p.name || "").toLowerCase().includes(qVal) || cat.toLowerCase().includes(qVal) || (p.desc || "").toLowerCase().includes(qVal);
         return cOk && qOk;
       });
-      totalItems.textContent = `${list.length}টি আইটেম`;
-      if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-weight:800;padding:12px;">স্টকে কোনো আইটেম নেই।</div>`;
-        grid.dataset.rendered = "[]";
+
+      Object.keys(pdpLookup).forEach(k => delete pdpLookup[k]);
+      list.forEach((p, idx) => {
+        const key = "prod_" + idx + "_" + String(p.id || idx);
+        pdpLookup[key] = {
+          id: p.id, name: p.name || "আইটেম", cat: normalizeCategory(p.cat),
+          desc: p.desc || "শক্তিপুর হাই স্কুল মোড়ে সরাসরি ফিটিং ও পিকআপ সুবিধা।",
+          photos: Array.isArray(p.photos) && p.photos.length ? p.photos.map(normalizeImage) : [normalizeImage(p.photoHd || p.photo)],
+          fitOptions: Array.isArray(p.fitOptions) && p.fitOptions.length ? p.fitOptions : ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং", "কাস্টম কাট"]
+        };
+      });
+
+      // ক্যাটাগরি অনুযায়ী আলাদা আলাদা সেকশন
+      const grouped = {};
+      list.forEach((p, idx) => {
+        const cat = normalizeCategory(p.cat);
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push({ item: p, key: "prod_" + idx + "_" + String(p.id || idx) });
+      });
+
+      const orderedCats = [
+        ...CATEGORY_ORDER.filter(c => grouped[c]?.length),
+        ...Object.keys(grouped).filter(c => !CATEGORY_ORDER.includes(c))
+      ];
+
+      const container = document.getElementById("categorySectionsContainer");
+      if (!orderedCats.length) {
+        container.innerHTML = `<section class="section"><div class="sec-head"><h3>লাইভ স্টক</h3><span>0টি আইটেম</span></div><div style="color:var(--muted);font-weight:800;padding:8px;">এই ফিল্টারে কোনো স্টক পাওয়া যায়নি।</div></section>`;
         return;
       }
-      grid.innerHTML = list.map((p, idx) => {
-        const isSaved = saved.includes(String(p.id));
-        const photo = (Array.isArray(p.photos) && p.photos[0]) || p.photo || FALLBACK_IMG;
-        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(photo)}" alt="" data-pdp-idx="${idx}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}" aria-label="সেভ করুন"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button></div><div class="card-body"><div class="card-title" data-pdp-idx="${idx}">${escapeHtml(p.name || "আইটেম")}</div><div class="meta-row"><span class="pill-ok">স্টকে আছে</span>${p.cat ? `<span class="pill-cat">${escapeHtml(p.cat)}</span>` : ""}</div></div></div>`;
+
+      container.innerHTML = orderedCats.map((cat, sIdx) => {
+        const arr = grouped[cat];
+        const headTitle = sIdx === 0 && activeCat === "সব" && !qVal && topInterestCat() ? `আপনার পছন্দের • ${cat}` : cat;
+        return `
+          <section class="section">
+            <div class="sec-head">
+              <h3>${escapeHtml(headTitle)}</h3>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span style="font-size:0.88rem;color:var(--muted);font-weight:900;">${arr.length}টি আইটেম</span>
+                <button class="link-btn" data-cat="${escAttr(cat)}">সব দেখুন</button>
+              </div>
+            </div>
+            <div class="prod-grid">${arr.map(x => cardHtml(x.item, x.key)).join("")}</div>
+          </section>
+        `;
       }).join("");
-      grid.dataset.rendered = JSON.stringify(list.map(p => ({
-        id: p.id, name: p.name || "আইটেম", cat: p.cat || "",
-        desc: p.desc || "শক্তিপুর হাই স্কুল মোড়ে সরাসরি ফিটিং ও পিকআপ সুবিধা।",
-        photos: Array.isArray(p.photos) && p.photos.length ? p.photos : [p.photoHd || p.photo || FALLBACK_IMG],
-        fitOptions: Array.isArray(p.fitOptions) && p.fitOptions.length ? p.fitOptions : ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং", "কাস্টম কাট"]
-      })));
-      grid.querySelectorAll("img").forEach(setFallbackImg);
+      container.querySelectorAll("img").forEach(setFallbackImg);
     }
 
     function openPdp(item) {
@@ -703,7 +836,7 @@
       pdpTitle.textContent = item.name;
       pdpCat.textContent = item.cat || "রকি স্টিকার ঘর";
       pdpDesc.textContent = item.desc || "";
-      const imgs = item.photos && item.photos.length ? item.photos : [FALLBACK_IMG];
+      const imgs = item.photos && item.photos.length ? item.photos.map(normalizeImage) : [FALLBACK_IMG];
       pdpGallery.innerHTML = imgs.map(src => `<div class="pdp-slide"><img src="${escAttr(src)}" alt="" /></div>`).join("");
       pdpGallery.querySelectorAll("img").forEach(setFallbackImg);
       const fits = item.fitOptions && item.fitOptions.length ? item.fitOptions : ["স্ট্যান্ডার্ড ফিট", "দোকানে ফিটিং", "কাস্টম কাট"];
@@ -715,15 +848,15 @@
 
     function renderLooks() {
       const base = lookbook.length ? lookbook : STARTER_LOOKS;
-      const list = designCat === "সব" ? base : base.filter(x => (x.sub || "").includes(designCat) || (x.title || "").includes(designCat));
+      const list = designCat === "সব" ? base : base.filter(x => normalizeCategory(x.sub || x.title).includes(designCat));
       const use = list.length ? list : base;
-      const h = use.map((x, idx) => `<div class="hero-card" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(2,6,23,.25),rgba(2,6,23,.85)),url('${escAttr(x.photo || FALLBACK_IMG)}')" data-pdp-look="${idx}"><span>${escapeHtml(x.sub || "ডিজাইন")}</span><div><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(x.title || "ফিট")}</div></div></div>`).join("");
+      const h = use.map((x, idx) => `<div class="hero-card" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(2,6,23,.25),rgba(2,6,23,.85)),url('${escAttr(normalizeImage(x.photo))}')" data-pdp-look="${idx}"><span>${escapeHtml(x.sub || "ডিজাইন")}</span><div><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(x.title || "ফিট")}</div></div></div>`).join("");
       looksHome.innerHTML = h; looksFull.innerHTML = h;
     }
 
     function render360() {
       const list = gallery360.length ? gallery360 : STARTER_360;
-      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(2,6,23,.25),rgba(2,6,23,.85)),url('${escAttr(g.photo || FALLBACK_IMG)}')" data-pdp-360="${idx}"><span>৩৬০° ভিউ</span><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
+      const h = list.map((g, idx) => `<div class="hero-card alt" style="min-width:240px;height:175px;background-image:linear-gradient(rgba(2,6,23,.25),rgba(2,6,23,.85)),url('${escAttr(normalizeImage(g.photo))}')" data-pdp-360="${idx}"><span>৩৬০° ভিউ</span><div style="font-weight:900;font-size:1.02rem;">${escapeHtml(g.label || "দোকান")}</div></div>`).join("");
       g360Home.innerHTML = h; g360Full.innerHTML = h;
     }
 
@@ -731,7 +864,7 @@
       const src = getProductsSource();
       const sItems = src.filter(p => saved.includes(String(p.id)));
       wishlistBox.innerHTML = sItems.length
-        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.88rem;color:var(--muted);font-weight:700;">${escapeHtml(p.cat || "রকি স্টিকার ঘর")}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="color:#fca5a5;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
+        ? sItems.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.88rem;color:var(--muted);font-weight:700;">${escapeHtml(normalizeCategory(p.cat))}</div></div><div style="display:flex;gap:6px;"><button class="btn-sm btn-bag" data-wish-order="${escAttr(p.id)}">ব্যাগে দিন</button><button class="qty-btn" style="color:#fca5a5;" data-wish-id="${escAttr(p.id)}">✕</button></div></div>`).join("")
         : "কোনো ডিজাইন বা আইটেম সেভ করা হয়নি।";
     }
 
@@ -763,7 +896,7 @@
       orders.unshift(rec); localStorage.setItem("rsg_orders", JSON.stringify(orders));
       bag = []; localStorage.setItem("rsg_cart", "[]"); renderBadges();
       try {
-        const url = docUrl(`shops/${encodeURIComponent(SHOP_ID)}/orders/${encodeURIComponent(token)}`);
+        const url = docUrl(`shops/${encodeURIComponent(fbCfg.shopId)}/orders/${encodeURIComponent(token)}`);
         if (url) {
           await fetch(url, {
             method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -793,7 +926,7 @@
     }
 
     function applyCatalogPayload(payload) {
-      if (Array.isArray(payload.items)) liveProducts = payload.items.map(x => ({ ...x, price: undefined }));
+      if (Array.isArray(payload.items)) liveProducts = payload.items.map(x => ({ ...x, cat: normalizeCategory(x.cat), price: undefined }));
       if (Array.isArray(payload.promoBanners)) promoBanners = payload.promoBanners;
       if (Array.isArray(payload.lookbook)) lookbook = payload.lookbook;
       if (Array.isArray(payload.shopGallery360)) gallery360 = payload.shopGallery360;
@@ -805,13 +938,13 @@
     async function pushCatalogToFirestore() {
       adminPushMsg.textContent = "লোকাল ও লাইভ আপডেট হচ্ছে...";
       try {
-        const itemsArr = JSON.parse(adminItemsJson.value || "[]").map(x => ({ ...x, price: undefined }));
+        const itemsArr = JSON.parse(adminItemsJson.value || "[]").map(x => ({ ...x, cat: normalizeCategory(x.cat), price: undefined }));
         const bannersArr = JSON.parse(adminBannersJson.value || "[]");
         const looksObj = JSON.parse(adminLooksJson.value || "{}");
         const looksArr = Array.isArray(looksObj.lookbook) ? looksObj.lookbook : STARTER_LOOKS;
         const g360Arr = Array.isArray(looksObj.shopGallery360) ? looksObj.shopGallery360 : STARTER_360;
         applyCatalogPayload({ items: itemsArr, promoBanners: bannersArr, lookbook: looksArr, shopGallery360: g360Arr });
-        const url = docUrl(`shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`);
+        const url = docUrl(`shops/${encodeURIComponent(fbCfg.shopId)}/public_catalog/items`);
         if (url) {
           const res = await fetch(url, {
             method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -846,31 +979,92 @@
 
     window.addEventListener("storage", (e) => {
       if (e.key === SUITE_KEY && e.newValue) { try { ingestControlSuitePayload(JSON.parse(e.newValue)); } catch (_) {} }
+      if (e.key === "rsg_catalog_cache" && e.newValue) {
+        try {
+          const cached = JSON.parse(e.newValue);
+          if (cached) applyCatalogPayload({
+            items: cached.liveProducts,
+            promoBanners: cached.promoBanners,
+            lookbook: cached.lookbook,
+            shopGallery360: cached.gallery360
+          });
+        } catch (_) {}
+      }
     });
 
     function loadLocalSuiteFeed() {
       try { const raw = localStorage.getItem(SUITE_KEY); if (raw) ingestControlSuitePayload(JSON.parse(raw)); } catch (_) {}
     }
 
+    function parseFirestoreDocFields(f = {}) {
+      const items = JSON.parse(f.itemsJson?.stringValue || "[]").map(x => ({ ...x, cat: normalizeCategory(x.cat), price: undefined }));
+      const g360 = JSON.parse(f.shopGallery360Json?.stringValue || "[]");
+      const banners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
+      const looks = JSON.parse(f.lookbookJson?.stringValue || "[]");
+      return { items, g360, banners, looks };
+    }
+
     async function syncPublicCatalog(manual = false) {
-      if (manual) syncStatus.textContent = "রিফ্রেশ হচ্ছে...";
+      if (manual) syncStatus.textContent = "সিঙ্ক হচ্ছে...";
+      syncStatus.classList.remove("warn");
+      let syncedFromCloud = false;
+
+      // ১. প্রধান পাথ: shops/{shopId}/public_catalog/items
       try {
-        const url = docUrl(`shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`);
-        if (!url) throw new Error("NO_PROJECT");
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const f = (await res.json()).fields || {};
-        liveProducts = JSON.parse(f.itemsJson?.stringValue || "[]").map(x => ({ ...x, price: undefined }));
-        gallery360 = JSON.parse(f.shopGallery360Json?.stringValue || "[]");
-        promoBanners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
-        lookbook = JSON.parse(f.lookbookJson?.stringValue || "[]");
+        const url = docUrl(`shops/${encodeURIComponent(fbCfg.shopId)}/public_catalog/items`);
+        if (url) {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
+            const parsed = parseFirestoreDocFields((await res.json()).fields || {});
+            if (parsed.items.length || parsed.banners.length || parsed.looks.length) {
+              liveProducts = parsed.items; gallery360 = parsed.g360; promoBanners = parsed.banners; lookbook = parsed.looks;
+              syncedFromCloud = true;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // ২. Fallback পাথ: shop_data কালেকশন (আগের Firestore স্ক্রিনশটে দেখা পাথ)
+      if (!syncedFromCloud) {
+        try {
+          const url = colUrl("shop_data?pageSize=20");
+          if (url) {
+            const res = await fetch(url, { cache: "no-store" });
+            if (res.ok) {
+              const data = await res.json();
+              const docs = Array.isArray(data.documents) ? data.documents : [];
+              const mapped = docs.map((d, i) => {
+                const fields = d.fields || {};
+                const name = fields.shop_name?.stringValue || fields.name?.stringValue || fields.title?.stringValue || "";
+                if (!name) return null;
+                return {
+                  id: d.name?.split("/").pop() || ("shop_doc_" + i),
+                  name,
+                  cat: normalizeCategory(fields.category?.stringValue || fields.cat?.stringValue || "স্টিকার"),
+                  desc: fields.desc?.stringValue || fields.address?.stringValue || "রকি স্টিকার ঘর লাইভ আপডেট",
+                  photos: [normalizeImage(fields.imageUrl?.stringValue || fields.photo?.stringValue)],
+                  inStock: fields.inStock?.booleanValue !== false
+                };
+              }).filter(Boolean);
+              if (mapped.length) {
+                liveProducts = mapped;
+                syncedFromCloud = true;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (syncedFromCloud) {
         localStorage.setItem("rsg_catalog_cache", JSON.stringify({ liveProducts, gallery360, promoBanners, lookbook }));
-        syncStatus.textContent = "স্টক আপডেট";
-      } catch (_) {
+        syncStatus.textContent = "লাইভ সিঙ্ক";
+      } else {
         const cached = JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null");
         if (cached) ({ liveProducts = [], gallery360 = [], promoBanners = [], lookbook = [] } = cached);
         syncStatus.textContent = "লোকাল সিঙ্ক";
+        syncStatus.classList.add("warn");
       }
+
       loadLocalSuiteFeed();
       renderPosters(); renderLooks(); renderProducts(); render360(); renderWishlist(); renderSocialFeed();
     }
@@ -880,14 +1074,50 @@
       if (currentTab !== "home") goTab("home");
       if (val.length >= 2) saveRecentSearch(val);
       renderProducts();
-      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("categorySectionsContainer").scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+    // PWA Install Prompt
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn.classList.add("show");
+    });
+    async function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installAppBtn.classList.remove("show");
+      } else {
+        showToast("ব্রাউজার মেনু (⋮) থেকে 'Add to Home screen' চাপুন");
+      }
+    }
+    installAppBtn.onclick = triggerInstall;
+    profileInstallBtn.onclick = triggerInstall;
+
+    // Inline Web App Manifest (একক HTML ফাইলেই ইন্সটলযোগ্য)
+    try {
+      const manifest = {
+        name: "রকি স্টিকার ঘর • RSG লাইভ",
+        short_name: "RSG লাইভ",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{ src: FALLBACK_IMG, sizes: "512x512", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch (_) {}
 
     drawerOpenBtn.onclick = () => toggleDrawer(true);
     drawerCloseBtn.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
     drawerBackdrop.onclick = () => { if (drawer.classList.contains("open")) history.back(); else toggleDrawer(false); };
     syncStatus.onclick = () => syncPublicCatalog(true);
-    refreshBtn.onclick = () => syncPublicCatalog(true);
     searchBtn.onclick = runSearch;
     clearBtn.onclick = () => { q.value = ""; renderProducts(); };
     q.oninput = () => { if (currentTab !== "home" && q.value.trim()) goTab("home"); renderProducts(); renderSocialFeed(); };
@@ -905,7 +1135,15 @@
       showToast("সেভড তালিকা আপডেট হয়েছে");
     };
     checkoutBtn.onclick = checkoutBag;
-    loadSampleJsonBtn.onclick = syncAdminEditors;
+    saveConfigBtn.onclick = () => {
+      fbCfg = {
+        projectId: (cfgProjectId.value || DEFAULT_PROJECT).trim(),
+        shopId: (cfgShopId.value || DEFAULT_SHOP_ID).trim()
+      };
+      localStorage.setItem(CFG_KEY, JSON.stringify(fbCfg));
+      showToast("Firebase কনফিগ সেভ হয়েছে");
+      syncPublicCatalog(true);
+    };
     pushCatalogBtn.onclick = pushCatalogToFirestore;
     fitChips.onclick = e => { const ch = e.target.closest("[data-fit]"); if (!ch) return; selectedFit = ch.dataset.fit; document.querySelectorAll("#fitChips .choice-chip").forEach(x => x.classList.toggle("active", x === ch)); };
     designFilterChips.onclick = e => { const ch = e.target.closest("[data-design-cat]"); if (!ch) return; designCat = ch.dataset.designCat; document.querySelectorAll("#designFilterChips .choice-chip").forEach(x => x.classList.toggle("active", x === ch)); renderLooks(); };
@@ -928,9 +1166,39 @@
       reqNote.value = ""; reqMsg.textContent = `টোকেন: ${token}`; renderOrders(); showToast("অনুরোধ সেভ হয়েছে");
     };
 
+    document.addEventListener("submit", e => {
+      const form = e.target.closest("[data-comment-form]");
+      if (!form) return;
+      e.preventDefault();
+      const pid = form.dataset.commentForm;
+      const input = form.querySelector("input");
+      const text = (input?.value || "").trim();
+      if (!text) return;
+      const map = readComments();
+      if (!Array.isArray(map[pid])) map[pid] = [];
+      map[pid].push({ author: profile.name || "কাস্টমার", text, time: new Date().toISOString() });
+      localStorage.setItem(COMMENT_KEY, JSON.stringify(map));
+      input.value = "";
+      renderSocialFeed();
+      showToast("মন্তব্য যুক্ত হয়েছে");
+    });
+
     document.addEventListener("click", e => {
       const likeBtn = e.target.closest("[data-feed-like]");
-      if (likeBtn) { const id = likeBtn.dataset.feedLike; const m = readLikes(); m[id] = !m[id]; localStorage.setItem(LIKE_KEY, JSON.stringify(m)); renderSocialFeed(); return; }
+      if (likeBtn) {
+        const id = likeBtn.dataset.feedLike;
+        const m = readLikes();
+        m[id] = !m[id];
+        localStorage.setItem(LIKE_KEY, JSON.stringify(m));
+        renderSocialFeed();
+        return;
+      }
+      const cToggle = e.target.closest("[data-toggle-comment]");
+      if (cToggle) {
+        const box = document.getElementById("comments_" + cToggle.dataset.toggleComment);
+        box?.querySelector("input")?.focus();
+        return;
+      }
       const filterBtn = e.target.closest("[data-order-filter]");
       if (filterBtn) { orderFilter = filterBtn.dataset.orderFilter; document.querySelectorAll("[data-order-filter]").forEach(b => b.classList.toggle("active", b === filterBtn)); renderOrders(); return; }
       const copyBtn = e.target.closest("[data-copy-token]");
@@ -938,11 +1206,11 @@
       const recent = e.target.closest("[data-recent]");
       if (recent) { q.value = recent.dataset.recent; runSearch(); return; }
       const tab = e.target.closest("[data-tab]"); if (tab) { toggleDrawer(false, true); goTab(tab.dataset.tab); return; }
-      const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false, true); activeCat = cat.dataset.cat; boostInterest(activeCat); goTab("home"); renderCatTabs(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); return; }
+      const cat = e.target.closest("[data-cat]"); if (cat) { toggleDrawer(false, true); activeCat = normalizeCategory(cat.dataset.cat); boostInterest(activeCat); goTab("home"); renderCatTabs(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); return; }
       const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderProducts(); renderWishlist(); renderBadges(); showToast("সেভড তালিকা আপডেট হয়েছে"); return; }
-      const pdp = e.target.closest("[data-pdp-idx]"); if (pdp) { const list = JSON.parse(grid.dataset.rendered || "[]"); openPdp(list[Number(pdp.dataset.pdpIdx)]); return; }
-      const pdpL = e.target.closest("[data-pdp-look]"); if (pdpL) { const arr = lookbook.length ? lookbook : STARTER_LOOKS; const x = arr[Number(pdpL.dataset.pdpLook)]; if (x) openPdp({ id: "look-" + pdpL.dataset.pdpLook, name: x.title, cat: x.sub || "ডিজাইন", photos: [x.photo || FALLBACK_IMG] }); return; }
-      const pdp3 = e.target.closest("[data-pdp-360]"); if (pdp3) { const arr = gallery360.length ? gallery360 : STARTER_360; const g = arr[Number(pdp3.dataset.pdp360)]; if (g) openPdp({ id: "360-" + pdp3.dataset.pdp360, name: g.label, cat: "দোকান ৩৬০°", photos: [g.photo || FALLBACK_IMG] }); return; }
+      const pdpKeyEl = e.target.closest("[data-pdp-key]"); if (pdpKeyEl) { openPdp(pdpLookup[pdpKeyEl.dataset.pdpKey]); return; }
+      const pdpL = e.target.closest("[data-pdp-look]"); if (pdpL) { const arr = lookbook.length ? lookbook : STARTER_LOOKS; const x = arr[Number(pdpL.dataset.pdpLook)]; if (x) openPdp({ id: "look-" + pdpL.dataset.pdpLook, name: x.title, cat: normalizeCategory(x.sub || "ডিজাইন"), photos: [normalizeImage(x.photo)] }); return; }
+      const pdp3 = e.target.closest("[data-pdp-360]"); if (pdp3) { const arr = gallery360.length ? gallery360 : STARTER_360; const g = arr[Number(pdp3.dataset.pdp360)]; if (g) openPdp({ id: "360-" + pdp3.dataset.pdp360, name: g.label, cat: "দোকান ৩৬০°", photos: [normalizeImage(g.photo)] }); return; }
       const qt = e.target.closest("[data-qty-key]"); if (qt) { bag = bag.map(x => x.key === qt.dataset.qtyKey ? { ...x, qty: x.qty + Number(qt.dataset.d) } : x).filter(x => x.qty > 0); localStorage.setItem("rsg_cart", JSON.stringify(bag)); renderBadges(); renderBag(); return; }
       const cn = e.target.closest("[data-cancel]"); if (cn) { orders = orders.map(o => o.token === cn.dataset.cancel ? { ...o, status: "cancelled" } : o); localStorage.setItem("rsg_orders", JSON.stringify(orders)); renderOrders(); showToast("অর্ডার বাতিল হয়েছে"); return; }
       const wo = e.target.closest("[data-wish-order]"); if (wo) { const p = getProductsSource().find(x => String(x.id) === String(wo.dataset.wishOrder)); if (p) { addBag(p); goTab("bag"); } }
@@ -954,7 +1222,7 @@
     loadLocalSuiteFeed();
     renderProfileSummary(); renderRecentSearches(); renderCatTabs(); renderStories(); renderPosters(); renderLooks(); renderProducts(); renderWishlist(); renderOrders(); renderBadges(); renderSocialFeed();
     syncPublicCatalog();
-    setInterval(() => syncPublicCatalog(false), 25000);
+    setInterval(() => syncPublicCatalog(false), 15000);
     setTimeout(() => splash.classList.add("hide"), 600);
   </script>
 </body>
