@@ -109,7 +109,7 @@
     .q-tile span.ico { font-size: 1.5rem; }
 
     /* Sections & Cards */
-    .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); max-height: none; overflow: visible; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 8px; flex-wrap: wrap; }
     .sec-head h3 { font-size: 1.08rem; font-weight: 900; }
     .link-btn { background: rgba(40, 116, 240, 0.1); border: 1px solid rgba(40, 116, 240, 0.25); color: var(--accent); font-weight: 900; font-size: 0.84rem; padding: 6px 11px; border-radius: 10px; cursor: pointer; text-decoration: none; }
@@ -133,22 +133,24 @@
     .combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     @media (max-width: 640px) { .combo-grid { grid-template-columns: 1fr; } }
     .combo-box { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .combo-preview { font-size: 0.78rem; color: var(--ok); font-weight: 800; }
 
     /* Landmark 360 Box */
-    .map-box { margin-top: 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; }
+    .map-box { margin-top: 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; position: relative; cursor: pointer; }
     .map-box iframe { width: 100%; height: 230px; border: 0; display: block; }
+    .map-box::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
 
     /* Compare Bar */
     .compare-bar { position: fixed; left: 8px; right: 8px; bottom: 74px; z-index: 65; background: #131921; color: #fff; border: 2px solid var(--primary); border-radius: 16px; padding: 10px 12px; display: none; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); }
     .compare-bar.show { display: flex; }
 
     /* Live Feed */
-    .social-feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .social-feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; max-height: none; overflow: visible; }
     @media (min-width: 900px) { .social-feed-list { grid-template-columns: repeat(2, 1fr); } }
     .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .feed-badge { font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(40,116,240,.14); color: var(--accent); }
-    .feed-date { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .feed-date { font-size: 0.76rem; color: var(--ok); font-weight: 900; }
     .feed-media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; background: #e2e8f0; cursor: pointer; transform: translateZ(0); backface-visibility: hidden; }
     .feed-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     .feed-btn { flex: 1; min-width: 82px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #ffffff; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: grid; place-items: center; padding: 0 8px; }
@@ -167,6 +169,7 @@
     .rsg-sec-logo { font-size: 1.65rem; line-height: 1.1; }
     .rsg-sec-name { font-weight: 900; font-size: 0.96rem; color: #ffffff; }
     .rsg-sec-dest { font-size: 0.76rem; color: #fbbf24; font-weight: 800; background: rgba(0,0,0,0.28); padding: 3px 8px; border-radius: 999px; margin-top: 2px; }
+    .rsg-sec-posted { font-size: 0.76rem; color: #34d399; font-weight: 900; }
 
     /* Panels */
     .panel { display: none; margin: 10px 8px; background: var(--surface-strong); border-radius: var(--r-lg); padding: 15px 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -299,9 +302,9 @@
     <div class="icon-strip" id="quickIconStrip">
       <button class="q-tile" data-cat="স্টিকার"><span class="ico">🏍️</span><span>Bike Stickers</span></button>
       <button class="q-tile" data-cat="হেডলাইট ও লাইট"><span class="ico">💡</span><span>LED & Fog</span></button>
-      <button class="q-tile" data-cat="হেলমেট"><span class="ico">🪑</span><span>Seat & Helmet</span></button>
+      <button class="q-tile" data-cat="হেলমেট"><span class="ico">🛡️</span><span>Helmet & Seat</span></button>
       <button class="q-tile" data-cat="নম্বর প্লেট"><span class="ico">🔢</span><span>Number Plate</span></button>
-      <button class="q-tile" data-cat="চাবি ও প্রিন্ট"><span class="ico">☕</span><span>Mugs & Tees</span></button>
+      <button class="q-tile" data-cat="চাবি ও প্রিন্ট"><span class="ico">🔑</span><span>Keys & Print</span></button>
       <button class="q-tile" data-cat="গাড়ির ডিজাইন"><span class="ico">🚗</span><span>Car Wraps</span></button>
     </div>
 
@@ -311,9 +314,9 @@
         <button class="btn-sm btn-buy" id="comboTokenBtn" type="button">Add Combo to Bag</button>
       </div>
       <div class="combo-grid">
-        <div class="combo-box"><strong>1. Sticker / Wrap</strong><select class="field" id="comboSticker"></select></div>
-        <div class="combo-box"><strong>2. LED / Fog Light</strong><select class="field" id="comboLight"></select></div>
-        <div class="combo-box"><strong>3. Seat / Helmet / Print</strong><select class="field" id="comboExtra"></select></div>
+        <div class="combo-box"><strong>1. Sticker / Wrap</strong><select class="field" id="comboSticker"></select><span class="combo-preview" id="comboStickerTag"></span></div>
+        <div class="combo-box"><strong>2. LED / Fog Light</strong><select class="field" id="comboLight"></select><span class="combo-preview" id="comboLightTag"></span></div>
+        <div class="combo-box"><strong>3. Helmet / Seat / Print</strong><select class="field" id="comboExtra"></select><span class="combo-preview" id="comboExtraTag"></span></div>
       </div>
     </section>
 
@@ -328,7 +331,7 @@
     <section class="section" id="socialFeedSection">
       <div class="sec-head">
         <h3 id="feedTitle">Live Feed, Likes & Comments</h3>
-        <span id="socialFeedCount" style="font-size:0.86rem;color:var(--muted);font-weight:900;"></span>
+        <span id="socialFeedCount" style="font-size:0.86rem;color:var(--ok);font-weight:900;"></span>
       </div>
       <div class="social-feed-list" id="socialFeedList"></div>
     </section>
@@ -355,7 +358,7 @@
         <h3 id="mapTitle">Shop Location Map</h3>
         <a id="openMapsExternal" class="link-btn" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
-      <div class="map-box">
+      <div class="map-box" id="rsgMapBox">
         <iframe id="rsgMapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
@@ -394,7 +397,7 @@
   <section class="panel" id="controlView">
     <h3>RSG ওনার মাস্টার কন্ট্রোল (বাংলা সেকশন বক্স)</h3>
     <p style="color:var(--muted);font-size:0.88rem;font-weight:700;margin:4px 0 10px;">
-      আগে গন্তব্য সিলেক্ট করুন (বড় ব্যানার, ছোট কার্ড/বোর্ড, নতুন বোর্ড বা লাইভ ফিড), তারপর ছবি দিলেই অটো-কম্প্রেস ও পুশ হবে।
+      আগে গন্তব্য সিলেক্ট করুন (বড় ব্যানার, ছোট কার্ড/বোর্ড, নতুন বোর্ড বা লাইভ ফিড), তারপর ছবি দিলেই সাথে সাথে ডিসপ্লেতে পোস্ট হবে ও ক্লাউডে সিঙ্ক হবে।
     </p>
 
     <div id="ownerLockBox" style="padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);">
@@ -546,7 +549,8 @@
   <script>
     const DEFAULT_PROJECT = "rocky-sticker-ghar";
     const DEFAULT_SHOP_ID = "rocky-sticker-ghar-v4";
-    const DEFAULT_MAPS_SHARE_URL = "https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA";
+    const LOCKED_MAPS_URL = "https://maps.app.goo.gl/f8hnXuTAeH42Y7oU9";
+    const DEFAULT_MAPS_SHARE_URL = LOCKED_MAPS_URL;
     const DEFAULT_MAP_EMBED = "https://www.google.com/maps?q=Shaktipur+High+School+More+Murshidabad&output=embed";
     const CFG_KEY = "rsg_firebase_cfg_v1";
     const LIKE_KEY = "rsg_social_likes_v1";
@@ -559,6 +563,7 @@
     const LANG_KEY = "rsg_lang_v1";
     const LANDMARK_KEY = "rsg_landmark_photos_v1";
     const CUSTOM_BOARDS_KEY = "rsg_custom_boards_v1";
+    const POSTED_BOX_KEY = "rsg_posted_boxes_v1";
 
     const CATEGORY_ORDER = ["গাড়ির ডিজাইন", "স্টিকার", "হেডলাইট ও লাইট", "হেলমেট", "নম্বর প্লেট", "চাবি ও প্রিন্ট"];
     const CAT_EN = { "সব": "All", "গাড়ির ডিজাইন": "Car Wraps & Styling", "স্টিকার": "Bike Stickers & Skins", "হেডলাইট ও লাইট": "LED & Fog Lights", "হেলমেট": "Helmets & Seat Covers", "নম্বর প্লেট": "Number Plates", "চাবি ও প্রিন্ট": "Keys, Mugs & Print" };
@@ -572,7 +577,7 @@
       { logo: "🖼️", name: "হিরো ব্যানার", dest: "→ যাবে: ব্যানার / নির্বাচিত স্থানে", cat: "গাড়ির ডিজাইন", ribbon: "ব্যানার", isBanner: true },
       { logo: "🏍️", name: "বাইক স্টিকার", dest: "→ যাবে: Bike Stickers / নির্বাচিত বোর্ডে", cat: "স্টিকার", ribbon: "নতুন" },
       { logo: "💡", name: "LED ও ফগ লাইট", dest: "→ যাবে: LED & Fog / নির্বাচিত বোর্ডে", cat: "হেডলাইট ও লাইট", ribbon: "ফিটিং" },
-      { logo: "🪑", name: "সিট কভার ও হেলমেট", dest: "→ যাবে: Helmets & Seat / নির্বাচিত বোর্ডে", cat: "হেলমেট", ribbon: "ফিটিং" },
+      { logo: "🛡️", name: "হেলমেট ও বাইক সিট", dest: "→ যাবে: Helmet & Seat / নির্বাচিত বোর্ডে", cat: "হেলমেট", ribbon: "ফিটিং" },
       { logo: "🔢", name: "নাম্বার প্লেট", dest: "→ যাবে: Number Plates / নির্বাচিত বোর্ডে", cat: "নম্বর প্লেট", ribbon: "পাঞ্চিং" },
       { logo: "🔑", name: "চাবি কাটিং", dest: "→ যাবে: Keys & Print / নির্বাচিত বোর্ডে", cat: "চাবি ও প্রিন্ট", ribbon: "সার্ভিস" },
       { logo: "☕", name: "মগ প্রিন্ট", dest: "→ যাবে: Mugs & Print / নির্বাচিত বোর্ডে", cat: "চাবি ও প্রিন্ট", ribbon: "কাস্টম" },
@@ -616,13 +621,14 @@
         shopId: (s?.shopId || DEFAULT_SHOP_ID).trim(),
         customerTitle: (s?.customerTitle || "Rocky Sticker Ghar").trim(),
         address: (s?.address || "Shaktipur High School More").trim(),
-        mapUrl: (s?.mapUrl || DEFAULT_MAPS_SHARE_URL).trim()
+        mapUrl: LOCKED_MAPS_URL
       };
     })();
 
     let currentLang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
     let liveProducts = [], promoBanners = [], socialPosts = [], compareIds = [];
     let landmarkPhotos = safeRead(LANDMARK_KEY, []);
+    let postedBoxes = safeRead(POSTED_BOX_KEY, {});
     let activeAngle = "front", activeLandmarkIdx = 0;
     let activeCat = "সব", activeFilter = "all", activeSort = "default", activePdpItem = null, selectedFit = "Shop Fitting", ownerUnlocked = false, deferredInstallPrompt = null;
     let activeViewerPhoto = null;
@@ -644,7 +650,7 @@
     const catLabel = c => currentLang === "en" ? (CAT_EN[c] || c) : c;
     function showToast(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1900); }
 
-    function compressImageToDataUrl(file, maxW = 640, quality = 0.55) {
+    function compressImageToDataUrl(file, maxW = 520, quality = 0.45) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -667,9 +673,10 @@
     }
 
     function initRsgMap() {
-      const raw = (fbCfg.mapUrl || "").trim();
-      openMapsExternal.href = raw || DEFAULT_MAPS_SHARE_URL;
-      rsgMapFrame.src = (raw.includes("embed") || raw.includes("output=embed")) ? raw : DEFAULT_MAP_EMBED;
+      fbCfg.mapUrl = LOCKED_MAPS_URL;
+      safeWrite(CFG_KEY, fbCfg);
+      openMapsExternal.href = LOCKED_MAPS_URL;
+      rsgMapFrame.src = DEFAULT_MAP_EMBED;
     }
 
     function applyLanguageUI() {
@@ -764,22 +771,30 @@
     }
 
     function renderControlBoxes() {
-      rsgSectionBoxes.innerHTML = RSG_SECTION_BOXES.map((b, i) => `
+      rsgSectionBoxes.innerHTML = RSG_SECTION_BOXES.map((b, i) => {
+        const cnt = Number(postedBoxes["sec_" + i] || 0);
+        return `
         <label class="rsg-sec-box">
           <div class="rsg-sec-logo">${b.logo}</div>
           <div class="rsg-sec-name">${b.name}</div>
           <div class="rsg-sec-dest">${b.dest}</div>
+          <div class="rsg-sec-posted">${cnt ? `✓ পোস্ট করা আছে (${cnt})` : "পোস্টের জন্য ট্যাপ করুন"}</div>
           <input type="file" accept="image/*" multiple data-sec-box="${i}" />
         </label>
-      `).join("");
-      rsgLandmarkBoxes.innerHTML = RSG_LANDMARK_BOXES.map(b => `
+      `;
+      }).join("");
+      rsgLandmarkBoxes.innerHTML = RSG_LANDMARK_BOXES.map(b => {
+        const cnt = Number(postedBoxes["lm_" + b.angle] || 0);
+        return `
         <label class="rsg-sec-box">
           <div class="rsg-sec-logo">${b.logo}</div>
           <div class="rsg-sec-name">${b.name}</div>
           <div class="rsg-sec-dest">${b.dest}</div>
+          <div class="rsg-sec-posted">${cnt ? `✓ পোস্ট করা আছে (${cnt})` : "পোস্টের জন্য ট্যাপ করুন"}</div>
           <input type="file" accept="image/*" multiple data-lm-angle="${b.angle}" />
         </label>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function renderLandmarkSection() {
@@ -824,7 +839,7 @@
       cfgProjectId.value = fbCfg.projectId; cfgShopId.value = fbCfg.shopId;
       cfgCustomerTitle.value = fbCfg.customerTitle || "Rocky Sticker Ghar";
       cfgAddress.value = fbCfg.address || "Shaktipur High School More";
-      cfgMapUrl.value = fbCfg.mapUrl || DEFAULT_MAPS_SHARE_URL;
+      cfgMapUrl.value = LOCKED_MAPS_URL;
       adminItemsJson.value = JSON.stringify(liveProducts.length ? liveProducts : STARTER_PRODUCTS, null, 2);
       adminBannersJson.value = JSON.stringify(promoBanners, null, 2);
     }
@@ -868,12 +883,19 @@
       storyRail.querySelectorAll("img").forEach(setFallbackImg);
     }
 
+    function syncComboTags() {
+      comboStickerTag.textContent = comboSticker.value ? `✓ ${comboSticker.value}` : "";
+      comboLightTag.textContent = comboLight.value ? `✓ ${comboLight.value}` : "";
+      comboExtraTag.textContent = comboExtra.value ? `✓ ${comboExtra.value}` : "";
+    }
+
     function renderComboBuilder() {
       const src = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
       const fill = (sel, items) => { const list = items.length ? items : src; sel.innerHTML = list.map(p => `<option value="${escAttr(p.name)}">${escapeHtml(p.name)}</option>`).join(""); };
       fill(comboSticker, src.filter(p => ["স্টিকার", "গাড়ির ডিজাইন"].includes(normalizeCategory(p.cat))));
       fill(comboLight, src.filter(p => normalizeCategory(p.cat) === "হেডলাইট ও লাইট"));
       fill(comboExtra, src.filter(p => ["হেলমেট", "চাবি ও প্রিন্ট", "নম্বর প্লেট"].includes(normalizeCategory(p.cat))));
+      syncComboTags();
     }
 
     function renderPosters() {
@@ -926,12 +948,12 @@
     function renderSocialFeed() {
       const likesMap = readLikes(), commentsMap = readComments();
       const stockItems = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
-      const autoPosts = stockItems.slice(0, 12).map(item => ({ id: "stock_" + item.id, category: normalizeCategory(item.cat), caption: currentLang === "en" ? `${item.name} — Shop Pickup` : `${item.name} — দোকানে পিকআপ`, imageUrl: normalizeImage((item.photos && item.photos[0]) || item.photo), likes: Number(item.likes || 0) }));
+      const autoPosts = stockItems.map(item => ({ id: "stock_" + item.id, category: normalizeCategory(item.cat), caption: currentLang === "en" ? `${item.name} — Shop Pickup` : `${item.name} — দোকানে পিকআপ`, imageUrl: normalizeImage((item.photos && item.photos[0]) || item.photo), likes: Number(item.likes || 0) }));
       const combined = [...socialPosts, ...autoPosts].filter(p => activeCat === "সব" || normalizeCategory(p.category) === activeCat);
-      socialFeedCount.textContent = `${combined.length}`;
+      socialFeedCount.textContent = currentLang === "bn" ? `পোস্ট করা আছে: ${combined.length}` : `Posted: ${combined.length}`;
       socialFeedList.innerHTML = combined.map(p => {
         const pid = String(p.id), liked = Boolean(likesMap[pid]), count = Number(p.likes || 0) + (liked ? 1 : 0), cs = commentsMap[pid] || [], cat = normalizeCategory(p.category);
-        return `<article class="feed-card"><div class="feed-top"><span class="feed-badge">${escapeHtml(catLabel(cat))}</span><span class="feed-date">RSG</span></div><img class="feed-media" src="${escAttr(normalizeImage(p.imageUrl))}" alt="" loading="lazy" data-view-photo="${escAttr(normalizeImage(p.imageUrl))}" data-like-id="${escAttr(pid)}" data-base-likes="${count - (liked ? 1 : 0)}" /><div style="font-weight:800;">${escapeHtml(p.caption)}</div><div class="feed-actions"><button type="button" class="feed-btn ${liked ? "liked" : ""}" data-feed-like="${escAttr(pid)}">♥ ${count}</button><button type="button" class="feed-btn primary" data-feed-token="${escAttr(p.caption)}">${currentLang === "en" ? "Pickup Token" : "পিকআপ টোকেন"}</button></div><div class="feed-comments">${cs.slice(-3).map(c => `<div class="feed-comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`).join("")}<form class="feed-comment-form" data-comment-form="${escAttr(pid)}"><input type="text" placeholder="${currentLang === "en" ? "Write a comment..." : "মন্তব্য লিখুন..."}" required /><button type="submit" class="btn-sm btn-bag" style="min-height:36px;">${currentLang === "en" ? "Post" : "পাঠান"}</button></form></div></article>`;
+        return `<article class="feed-card"><div class="feed-top"><span class="feed-badge">${escapeHtml(catLabel(cat))}</span><span class="feed-date">✓ পোস্ট করা আছে</span></div><img class="feed-media" src="${escAttr(normalizeImage(p.imageUrl))}" alt="" loading="lazy" data-view-photo="${escAttr(normalizeImage(p.imageUrl))}" data-like-id="${escAttr(pid)}" data-base-likes="${count - (liked ? 1 : 0)}" /><div style="font-weight:800;">${escapeHtml(p.caption)}</div><div class="feed-actions"><button type="button" class="feed-btn ${liked ? "liked" : ""}" data-feed-like="${escAttr(pid)}">♥ ${count}</button><button type="button" class="feed-btn primary" data-feed-token="${escAttr(p.caption)}">${currentLang === "en" ? "Pickup Token" : "পিকআপ টোকেন"}</button></div><div class="feed-comments">${cs.slice(-3).map(c => `<div class="feed-comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`).join("")}<form class="feed-comment-form" data-comment-form="${escAttr(pid)}"><input type="text" placeholder="${currentLang === "en" ? "Write a comment..." : "মন্তব্য লিখুন..."}" required /><button type="submit" class="btn-sm btn-bag" style="min-height:36px;">${currentLang === "en" ? "Post" : "পাঠান"}</button></form></div></article>`;
       }).join("");
       socialFeedList.querySelectorAll("img").forEach(setFallbackImg);
     }
@@ -1009,7 +1031,7 @@
         if (f.customBoardsJson?.stringValue) { customBoards = JSON.parse(f.customBoardsJson.stringValue || "[]"); safeWrite(CUSTOM_BOARDS_KEY, customBoards); }
         if (f.customerTitle?.stringValue) fbCfg.customerTitle = f.customerTitle.stringValue;
         if (f.address?.stringValue) fbCfg.address = f.address.stringValue;
-        if (f.mapUrl?.stringValue) fbCfg.mapUrl = f.mapUrl.stringValue;
+        fbCfg.mapUrl = LOCKED_MAPS_URL;
         safeWrite(CFG_KEY, fbCfg);
         safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
         applyBrandHeader(); initRsgMap();
@@ -1047,15 +1069,15 @@
               customBoardsJson: { stringValue: JSON.stringify(customBoards) },
               customerTitle: { stringValue: fbCfg.customerTitle || "Rocky Sticker Ghar" },
               address: { stringValue: fbCfg.address || "Shaktipur High School More" },
-              mapUrl: { stringValue: fbCfg.mapUrl || DEFAULT_MAPS_SHARE_URL },
+              mapUrl: { stringValue: LOCKED_MAPS_URL },
               updatedAt: { stringValue: new Date().toISOString() }
             } })
           });
           if (!res.ok) throw new Error("HTTP " + res.status);
         }
-        adminPushMsg.textContent = "Firestore-এ লাইভ আপডেট হয়েছে।";
-        renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); renderCustomBoards(); showToast("লাইভ পুশ সম্পন্ন");
-      } catch (e) { adminPushMsg.textContent = "লোকাল সেভ হয়েছে; ক্লাউড: " + e.message; }
+        adminPushMsg.textContent = "✓ পোস্ট করা আছে — Firestore-এ লাইভ আপডেট হয়েছে।";
+        showToast("লাইভ পুশ সম্পন্ন");
+      } catch (e) { adminPushMsg.textContent = "✓ লোকাল পোস্ট করা আছে; ক্লাউড: " + e.message; }
     }
 
     /* Real Pull-to-Replace Gesture */
@@ -1114,13 +1136,17 @@
     document.addEventListener("change", async e => {
       const secInp = e.target.closest("[data-sec-box]");
       if (secInp) {
-        const box = RSG_SECTION_BOXES[Number(secInp.dataset.secBox)];
+        const boxIdx = Number(secInp.dataset.secBox);
+        const box = RSG_SECTION_BOXES[boxIdx];
         const mode = uploadTargetMode.value || "card";
         const boardIdx = uploadBoardSelect.value;
-        for (const file of Array.from(secInp.files || [])) {
-          const img = await compressImageToDataUrl(file);
+        const files = Array.from(secInp.files || []);
+        if (!files.length) return;
+        showToast("হাই-স্পিড পোস্ট হচ্ছে...");
+        for (const file of files) {
+          const img = await compressImageToDataUrl(file, 520, 0.45);
           if (mode === "feed" || box.feedOnly) {
-            socialPosts = [{ id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2,5), category: box.cat, caption: `${box.name} — নতুন আপডেট`, imageUrl: img, likes: 0 }, ...socialPosts];
+            socialPosts = [{ id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2,5), category: box.cat, caption: `${box.name} — পোস্ট করা আছে`, imageUrl: img, likes: 0 }, ...socialPosts];
           } else if (mode === "banner" || box.isBanner) {
             promoBanners = [{ tag: "RSG", title: box.name, desc: fbCfg.address, photo: img, targetCategory: box.cat, active: true }, ...promoBanners];
           } else if (mode === "new_board") {
@@ -1133,32 +1159,42 @@
           } else {
             liveProducts = [{ id: "rsg_" + Date.now() + "_" + Math.random().toString(36).slice(2,5), name: box.name, cat: box.cat, ribbon: box.ribbon, desc: `${box.name} — Shop Pickup`, photos: [img], inStock: true, createdAt: Date.now() }, ...(liveProducts.length ? liveProducts : STARTER_PRODUCTS)];
           }
+          postedBoxes["sec_" + boxIdx] = Number(postedBoxes["sec_" + boxIdx] || 0) + 1;
         }
         secInp.value = "";
+        safeWrite(POSTED_BOX_KEY, postedBoxes);
         safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
         safeWrite("rsg_social_posts_cache", socialPosts);
         lastSyncHash = "";
-        syncAdminEditors(); renderOwnerStockList(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed();
-        await pushCatalogToFirestore();
+        renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed();
+        pushCatalogToFirestore();
         return;
       }
       const lmInp = e.target.closest("[data-lm-angle]");
       if (lmInp) {
         const angle = lmInp.dataset.lmAngle;
-        for (const file of Array.from(lmInp.files || [])) {
-          const img = await compressImageToDataUrl(file);
+        const files = Array.from(lmInp.files || []);
+        if (!files.length) return;
+        for (const file of files) {
+          const img = await compressImageToDataUrl(file, 520, 0.45);
           landmarkPhotos.unshift({ id: "lm_" + Date.now(), angle, photo: img });
+          postedBoxes["lm_" + angle] = Number(postedBoxes["lm_" + angle] || 0) + 1;
         }
+        safeWrite(POSTED_BOX_KEY, postedBoxes);
         safeWrite(LANDMARK_KEY, landmarkPhotos);
         lmInp.value = "";
         activeAngle = angle; activeLandmarkIdx = 0;
-        renderLandmarkSection(); await pushCatalogToFirestore();
+        renderControlBoxes(); renderLandmarkSection();
+        pushCatalogToFirestore();
       }
     });
 
+    comboSticker.onchange = comboLight.onchange = comboExtra.onchange = syncComboTags;
+    rsgMapBox.addEventListener("click", e => { if (e.target.closest("a")) return; window.open(LOCKED_MAPS_URL, "_blank", "noopener"); });
+
     function toggleLang() { currentLang = currentLang === "en" ? "bn" : "en"; localStorage.setItem(LANG_KEY, currentLang); applyLanguageUI(); applyBrandHeader(); renderCatTabs(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); }
     langToggleBtn.onclick = profileLangBtn.onclick = toggleLang;
-    comboTokenBtn.onclick = () => { addBag({ id: "combo_" + Date.now(), name: `Combo: ${comboSticker.value} + ${comboLight.value} + ${comboExtra.value}` }, profile.bike || "Shop Fitting"); goTab("bag"); renderBag(); };
+    comboTokenBtn.onclick = () => { syncComboTags(); addBag({ id: "combo_" + Date.now(), name: `Combo: ${comboSticker.value} + ${comboLight.value} + ${comboExtra.value}` }, profile.bike || "Shop Fitting"); goTab("bag"); renderBag(); };
     openCompareBtn.onclick = () => { const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS; alert("Compare:\n" + compareIds.map(id => src.find(p => String(p.id) === String(id))).filter(Boolean).map(p => `• ${p.name}`).join("\n")); };
     clearCompareBtn.onclick = () => { compareIds = []; compareBar.classList.remove("show"); renderProducts(); };
     drawerOpenBtn.onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
@@ -1167,7 +1203,7 @@
     ownerToggleBtn.onclick = () => { if (ownerUnlocked) { setOwnerMode(false); showToast("Customer Mode"); } else { goTab("control"); ownerPinInput.focus(); } };
     unlockOwnerBtn.onclick = () => { if ((ownerPinInput.value || "").trim() === (localStorage.getItem(PIN_KEY) || "7860")) { setOwnerMode(true); showToast("RSG ওনার মোড আনলক হয়েছে"); } else showToast("ভুল PIN"); };
     changePinBtn.onclick = () => { const next = prompt("Enter new 4-digit Owner PIN:"); if (next && next.trim().length >= 4) { localStorage.setItem(PIN_KEY, next.trim()); showToast("PIN updated"); } };
-    saveConfigBtn.onclick = () => { fbCfg = { projectId: (cfgProjectId.value || DEFAULT_PROJECT).trim(), shopId: (cfgShopId.value || DEFAULT_SHOP_ID).trim(), customerTitle: (cfgCustomerTitle.value || "Rocky Sticker Ghar").trim(), address: (cfgAddress.value || "Shaktipur High School More").trim(), mapUrl: (cfgMapUrl.value || DEFAULT_MAPS_SHARE_URL).trim() }; safeWrite(CFG_KEY, fbCfg); applyBrandHeader(); initRsgMap(); syncPublicCatalog(true); showToast("কনফিগ ও ম্যাপ সেভ হয়েছে"); };
+    saveConfigBtn.onclick = () => { fbCfg = { projectId: (cfgProjectId.value || DEFAULT_PROJECT).trim(), shopId: (cfgShopId.value || DEFAULT_SHOP_ID).trim(), customerTitle: (cfgCustomerTitle.value || "Rocky Sticker Ghar").trim(), address: (cfgAddress.value || "Shaktipur High School More").trim(), mapUrl: LOCKED_MAPS_URL }; safeWrite(CFG_KEY, fbCfg); applyBrandHeader(); initRsgMap(); syncPublicCatalog(true); showToast("কনফিগ ও ম্যাপ সেভ হয়েছে"); };
     pushCatalogBtn.onclick = pushCatalogToFirestore;
     addCustomBoardBtn.onclick = () => { const title = (customBoardTitle.value || "").trim(); if (!title) return; customBoards.unshift({ icon: (customIconBadge.value || "📌").trim(), title, note: (customBoardNote.value || "").trim(), photos: [] }); safeWrite(CUSTOM_BOARDS_KEY, customBoards); customBoardTitle.value = customIconBadge.value = customBoardNote.value = ""; renderCustomBoards(); pushCatalogToFirestore(); showToast("বোর্ড যুক্ত হয়েছে"); };
     resetCustomBoardsBtn.onclick = () => { customBoards = []; safeWrite(CUSTOM_BOARDS_KEY, []); renderCustomBoards(); pushCatalogToFirestore(); };
