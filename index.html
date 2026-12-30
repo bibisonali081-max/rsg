@@ -33,19 +33,20 @@
       --accent-2: #d97706;
       --bg-grad: radial-gradient(circle at 15% 0%, #0f2922 0%, #091518 55%, #050c0f 100%);
     }
-    html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior-y: contain; touch-action: pan-y; background: #f1f5f9; }
+    html { font-size: var(--fs-base); overscroll-behavior-y: auto; background: #f1f5f9; }
     html.ultra-font { --fs-base: 22px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-grad); color: var(--ink); min-height: 100vh; overflow-x: hidden; overscroll-behavior-y: contain; padding-bottom: 148px; line-height: 1.5; touch-action: pan-y; }
+    body { background: var(--bg-grad); color: var(--ink); min-height: 100vh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: auto; padding-bottom: 170px; line-height: 1.5; touch-action: manipulation; }
     button, input, textarea, select { font-size: 16px; color: var(--ink); }
     .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico.fill { fill: currentColor; stroke: none; }
 
-    /* Pull-to-Refresh Circle Indicator */
+    /* Pull-to-Refresh Circle & Banner */
     .ptr-indicator { position: fixed; top: 68px; left: 50%; transform: translate(-50%, -70px) rotate(0deg); width: 44px; height: 44px; border-radius: 999px; background: #131921; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; z-index: 95; opacity: 0; transition: opacity .15s ease; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
     .ptr-indicator.show { opacity: 1; }
     .ptr-indicator.spinning { animation: ptrSpin .75s linear infinite; }
     @keyframes ptrSpin { to { transform: translate(-50%, 10px) rotate(360deg); } }
+    #ptrBanner { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -140%); z-index: 94; background: #131921; color: #ff9900; border: 2px solid #ff9900; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; transition: transform .15s ease; pointer-events: none; white-space: nowrap; }
 
     /* App Bar */
     .appbar { position: sticky; top: 0; z-index: 40; background: linear-gradient(90deg, #131921 0%, #232f3e 100%); color: #ffffff; padding: 12px 13px; border-bottom: 3px solid var(--primary); box-shadow: var(--shadow); transform: translateZ(0); }
@@ -108,14 +109,14 @@
     .q-tile span.ico { font-size: 1.5rem; }
 
     /* Sections & Cards */
-    .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); content-visibility: auto; contain-intrinsic-size: 320px; }
+    .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 8px; flex-wrap: wrap; }
     .sec-head h3 { font-size: 1.08rem; font-weight: 900; }
     .link-btn { background: rgba(40, 116, 240, 0.1); border: 1px solid rgba(40, 116, 240, 0.25); color: var(--accent); font-weight: 900; font-size: 0.84rem; padding: 6px 11px; border-radius: 10px; cursor: pointer; text-decoration: none; }
 
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 900px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
-    .card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); overflow: hidden; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: 230px; }
+    .card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
     .card-img-wrap { position: relative; background: #e2e8f0; }
     .card-img-wrap img { width: 100%; height: 172px; object-fit: cover; display: block; cursor: pointer; transform: translateZ(0); backface-visibility: hidden; }
     .wish-fab { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,23,42,.82); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
@@ -144,7 +145,7 @@
     /* Live Feed */
     .social-feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 900px) { .social-feed-list { grid-template-columns: repeat(2, 1fr); } }
-    .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; content-visibility: auto; contain-intrinsic-size: 290px; }
+    .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .feed-badge { font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(40,116,240,.14); color: var(--accent); }
     .feed-date { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
@@ -191,20 +192,22 @@
     .pdp-slide { height: 58vh; min-height: 340px; max-height: 520px; display: flex; align-items: center; justify-content: center; background: #090d16; overflow: hidden; position: relative; }
     .pdp-slide img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
     .rating-bar { display: flex; align-items: center; gap: 7px; margin: 10px 0; flex-wrap: wrap; }
-    .star-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 10px; font-weight: 900; cursor: pointer; }
+    .star-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 12px; padding: 8px 12px; font-weight: 900; cursor: pointer; }
     .star-btn.active { background: #ff9900; color: #090d16; border-color: #e67e00; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .choice-chip { padding: 7px 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); font-weight: 800; cursor: pointer; }
     .choice-chip.active { border-color: var(--accent); background: rgba(40,116,240,.14); color: var(--accent); }
     .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #ffffff; border-top: 1px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* One-Click Fullscreen Photo Viewer (Like + Love + Rating + Close) */
+    /* One-Click Fullscreen Photo Viewer (Large Like + Love + Rating + Close) */
     .photo-viewer { display: none; position: fixed; inset: 0; z-index: 260; background: #000000; flex-direction: column; justify-content: space-between; }
     .photo-viewer.open { display: flex; }
     .photo-viewer-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; }
     .photo-viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .photo-viewer-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 14px 14px 24px; background: rgba(0,0,0,0.88); }
-    .pv-btn { min-height: 48px; padding: 0 18px; border-radius: 999px; border: none; font-weight: 900; font-size: 0.98rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .photo-viewer-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 14px 10px 26px; background: rgba(0,0,0,0.92); }
+    .photo-viewer-bar .pv-btn,
+    .photo-viewer-bar .star-btn { min-height: 50px; padding: 8px 12px; border-radius: 14px; border: none; font-weight: 900; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    #pvRatingGroup { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
     .pv-like { background: #1e293b; color: #ffffff; }
     .pv-like.liked { background: #e11d48; color: #ffffff; }
     .pv-close { background: #ffffff; color: #0f172a; }
@@ -222,6 +225,7 @@
 </head>
 <body>
   <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">↻</div>
+  <div id="ptrBanner">নিচে টানুন — নতুন আপডেট আসবে</div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
@@ -519,7 +523,7 @@
     <div class="photo-viewer-bar">
       <button type="button" class="pv-btn pv-like" id="pvLikeBtn">👍 <span id="pvLikeCount">0</span></button>
       <button type="button" class="pv-btn pv-like" id="pvLoveBtn">♥ <span id="pvLoveCount">0</span></button>
-      <div id="pvRatingGroup" style="display:flex;gap:4px;align-items:center;">
+      <div id="pvRatingGroup">
         <button type="button" class="star-btn" data-pv-rate="1">★1</button>
         <button type="button" class="star-btn" data-pv-rate="2">★2</button>
         <button type="button" class="star-btn" data-pv-rate="3">★3</button>
@@ -968,6 +972,28 @@
       alertsBox.innerHTML = alerts.length ? alerts.map(a => `<div class="row"><span>${escapeHtml(a)}</span><span class="pill-match">Alert On</span></div>`).join("") : "No alerts set.";
     }
 
+    function forceFullDisplayReplace() {
+      const cacheBust = Date.now();
+      const bust = src => (!src || src.startsWith("data:") || src.startsWith("blob:")) ? src : (src + (src.includes("?") ? "&" : "?") + "v=" + cacheBust);
+      liveProducts = (liveProducts || []).map(p => ({
+        ...p,
+        photos: Array.isArray(p.photos) ? p.photos.map(bust) : p.photos,
+        photo: p.photo ? bust(p.photo) : p.photo
+      }));
+      promoBanners = (promoBanners || []).map(b => ({ ...b, photo: b.photo ? bust(b.photo) : b.photo }));
+      socialPosts = (socialPosts || []).map(s => ({ ...s, imageUrl: s.imageUrl ? bust(s.imageUrl) : s.imageUrl }));
+      applyBrandHeader();
+      initRsgMap();
+      renderCatTabs();
+      renderCustomBoards();
+      renderStories();
+      renderPosters();
+      renderProducts();
+      renderSocialFeed();
+      renderLandmarkSection();
+      renderBadges();
+    }
+
     async function syncPublicCatalog(manual = false) {
       if (manual) { syncStatus.textContent = "Syncing..."; ptrIndicator.classList.add("show", "spinning"); }
       try {
@@ -993,7 +1019,7 @@
           renderStories(); renderLandmarkSection(); renderCustomBoards(); renderPosters(); renderProducts(); renderSocialFeed();
         }
         syncStatus.textContent = "Live Sync"; syncStatus.className = "chip ok";
-        if (manual) showToast("রিপ্লেস / রিফ্রেশ সম্পন্ন");
+        if (manual) showToast("ডিসপ্লে রিপ্লেস / রিফ্রেশ সম্পন্ন");
       } catch (_) {
         const cached = safeRead("rsg_catalog_cache", null);
         if (cached?.liveProducts?.length) liveProducts = cached.liveProducts;
@@ -1032,29 +1058,50 @@
       } catch (e) { adminPushMsg.textContent = "লোকাল সেভ হয়েছে; ক্লাউড: " + e.message; }
     }
 
-    /* Pull-to-Refresh Touch Gesture */
-    let ptrStartY = 0, ptrPulling = false;
-    window.addEventListener("touchstart", e => {
-      if (window.scrollY <= 2 && e.touches.length === 1) { ptrStartY = e.touches[0].clientY; ptrPulling = true; }
-    }, { passive: true });
-    window.addEventListener("touchmove", e => {
-      if (!ptrPulling) return;
-      const dy = e.touches[0].clientY - ptrStartY;
-      if (dy > 18 && window.scrollY <= 2) {
-        const clamped = Math.min(82, dy * 0.55);
-        ptrIndicator.classList.add("show");
-        ptrIndicator.style.transform = `translate(-50%, ${clamped - 28}px) rotate(${clamped * 4}deg)`;
+    /* Real Pull-to-Replace Gesture */
+    let ptrStartY = 0, ptrStartX = 0, ptrActive = false, ptrReady = false;
+    const ptrBanner = document.getElementById("ptrBanner");
+    function getScrollTopNow() { return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
+    function resetPtrUI() {
+      ptrActive = false; ptrReady = false;
+      ptrIndicator.classList.remove("show");
+      ptrIndicator.style.transform = "translate(-50%, -70px) rotate(0deg)";
+      if (ptrBanner) ptrBanner.style.transform = "translate(-50%, -140%)";
+    }
+    document.addEventListener("touchstart", e => {
+      if (photoViewer.classList.contains("open") || pdpModal.classList.contains("open")) return;
+      if (getScrollTopNow() <= 6 && e.touches.length === 1) {
+        ptrStartY = e.touches[0].clientY; ptrStartX = e.touches[0].clientX; ptrActive = true; ptrReady = false;
       }
-    }, { passive: true });
-    window.addEventListener("touchend", e => {
-      if (!ptrPulling) return;
-      const dy = (e.changedTouches[0]?.clientY || ptrStartY) - ptrStartY;
-      ptrPulling = false;
-      if (dy > 95 && window.scrollY <= 2) syncPublicCatalog(true);
-      else { ptrIndicator.classList.remove("show"); ptrIndicator.style.transform = "translate(-50%, -70px)"; }
-    }, { passive: true });
+    }, { passive: true, capture: true });
+    document.addEventListener("touchmove", e => {
+      if (!ptrActive || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - ptrStartY;
+      const dx = Math.abs(e.touches[0].clientX - ptrStartX);
+      if (getScrollTopNow() > 6 || dx > dy) { resetPtrUI(); return; }
+      if (dy > 16) {
+        const pull = Math.min(115, dy * 0.65);
+        ptrReady = dy >= 95;
+        ptrIndicator.classList.add("show");
+        ptrIndicator.style.transform = `translate(-50%, ${pull - 24}px) rotate(${pull * 4}deg)`;
+        if (ptrBanner) { ptrBanner.style.transform = "translate(-50%, 0)"; ptrBanner.textContent = ptrReady ? "ছেড়ে দিন — ডিসপ্লে রিপ্লেস হচ্ছে" : "আরও নিচে টানুন..."; }
+      }
+    }, { passive: true, capture: true });
+    document.addEventListener("touchend", async () => {
+      if (!ptrActive) return;
+      const shouldReplace = ptrReady && getScrollTopNow() <= 12;
+      resetPtrUI();
+      if (shouldReplace) {
+        ptrIndicator.classList.add("show", "spinning");
+        if (ptrBanner) { ptrBanner.style.transform = "translate(-50%, 0)"; ptrBanner.textContent = "নতুন আপডেট আনা হচ্ছে..."; }
+        lastSyncHash = "";
+        await syncPublicCatalog(true);
+        forceFullDisplayReplace();
+        if (ptrBanner) ptrBanner.style.transform = "translate(-50%, -140%)";
+      }
+    }, { passive: true, capture: true });
 
-    /* Android / Browser Back Button Trap (Never exits app) */
+    /* Android / Browser Back Button Trap */
     try { history.replaceState({ rsgTab: "home" }, "", "#tab-home"); } catch (_) {}
     window.addEventListener("popstate", () => {
       if (photoViewer.classList.contains("open")) { photoViewer.classList.remove("open"); }
@@ -1088,7 +1135,11 @@
           }
         }
         secInp.value = "";
-        syncAdminEditors(); renderOwnerStockList(); await pushCatalogToFirestore();
+        safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
+        safeWrite("rsg_social_posts_cache", socialPosts);
+        lastSyncHash = "";
+        syncAdminEditors(); renderOwnerStockList(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed();
+        await pushCatalogToFirestore();
         return;
       }
       const lmInp = e.target.closest("[data-lm-angle]");
@@ -1112,7 +1163,7 @@
     clearCompareBtn.onclick = () => { compareIds = []; compareBar.classList.remove("show"); renderProducts(); };
     drawerOpenBtn.onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
     drawerCloseBtn.onclick = drawerBackdrop.onclick = () => { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); };
-    syncStatus.onclick = () => syncPublicCatalog(true);
+    syncStatus.onclick = async () => { lastSyncHash = ""; await syncPublicCatalog(true); forceFullDisplayReplace(); };
     ownerToggleBtn.onclick = () => { if (ownerUnlocked) { setOwnerMode(false); showToast("Customer Mode"); } else { goTab("control"); ownerPinInput.focus(); } };
     unlockOwnerBtn.onclick = () => { if ((ownerPinInput.value || "").trim() === (localStorage.getItem(PIN_KEY) || "7860")) { setOwnerMode(true); showToast("RSG ওনার মোড আনলক হয়েছে"); } else showToast("ভুল PIN"); };
     changePinBtn.onclick = () => { const next = prompt("Enter new 4-digit Owner PIN:"); if (next && next.trim().length >= 4) { localStorage.setItem(PIN_KEY, next.trim()); showToast("PIN updated"); } };
