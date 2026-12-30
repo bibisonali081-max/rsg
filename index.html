@@ -1,231 +1,220 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Rocky Sticker Ghar • RSG Store & Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#131921" />
+  <title>রকি স্টিকার ঘর • RSG</title>
   <style>
     :root {
       --primary: #ff9900;
       --primary-2: #e67e00;
       --accent: #2874f0;
-      --accent-2: #1b5fd6;
-      --bg-grad: linear-gradient(180deg, #f1f5f9 0%, #eef2f7 55%, #e8eef5 100%);
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --surface-strong: #ffffff;
       --card: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
       --line: rgba(15, 23, 42, 0.12);
       --ok: #059669;
-      --fs-base: 19px;
-      --r-lg: 18px;
-      --r-md: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --fs-base: 18px;
+      --r-lg: 16px;
+      --r-md: 13px;
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
     }
-    body.owner-mode {
-      --primary: #10b981;
-      --primary-2: #059669;
-      --accent: #f59e0b;
-      --accent-2: #d97706;
-      --bg-grad: radial-gradient(circle at 15% 0%, #0f2922 0%, #091518 55%, #050c0f 100%);
-    }
-    html { font-size: var(--fs-base); overflow-x: hidden; overscroll-behavior: none; touch-action: pan-y; background: #f1f5f9; }
-    html.ultra-font { --fs-base: 22px; }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-grad); color: var(--ink); min-height: 100vh; overflow-x: hidden; padding-bottom: 148px; line-height: 1.5; }
+    html { font-size: var(--fs-base); background: var(--bg); }
+    html.ultra-font { --fs-base: 21px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 112px; line-height: 1.45; }
     button, input, textarea, select { font-size: 16px; color: var(--ink); }
-    .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .svg-ico.fill { fill: currentColor; stroke: none; }
 
-    .appbar { position: sticky; top: 0; z-index: 40; background: linear-gradient(90deg, #131921 0%, #232f3e 100%); color: #fff; padding: 12px 13px; border-bottom: 3px solid var(--primary); box-shadow: var(--shadow); }
+    /* Pull-to-refresh indicator (Facebook style) */
+    .ptr-bar {
+      position: fixed; top: 0; left: 50%; transform: translate(-50%, -64px);
+      z-index: 95; background: #131921; color: #fff; border: 2px solid var(--primary);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 900;
+      display: flex; align-items: center; gap: 8px; transition: transform .18s ease;
+      box-shadow: var(--shadow); pointer-events: none;
+    }
+    .ptr-bar.show { transform: translate(-50%, 14px); }
+    .ptr-spin { width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.25); border-top-color: var(--primary); border-radius: 50%; }
+    .ptr-bar.refreshing .ptr-spin { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .appbar { position: sticky; top: 0; z-index: 40; background: #131921; color: #fff; padding: 11px 12px; border-bottom: 3px solid var(--primary); }
     .appbar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .appbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .icon-btn { width: 46px; height: 46px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
-    .app-title { font-size: 1.12rem; font-weight: 900; white-space: nowrap; }
-    .app-sub { font-size: 0.78rem; color: var(--primary); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px; }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-    .chip { font-size: 0.78rem; font-weight: 900; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.09); color: #fff; cursor: pointer; white-space: nowrap; }
-    .chip.lang { color: #090d16; background: #ff9900; border: none; }
-    .chip.owner { color: #052e16; background: linear-gradient(135deg, #34d399, #10b981); border: none; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; font-size: 1.15rem; font-weight: 900; cursor: pointer; flex: 0 0 auto; }
+    .app-title { font-size: 1.08rem; font-weight: 900; }
+    .app-sub { font-size: 0.76rem; color: var(--primary); font-weight: 700; }
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 900; padding: 7px 10px; border-radius: 999px; border: none; background: var(--primary); color: #090d16; text-decoration: none; cursor: pointer; }
+    .chip.dark { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2); }
 
-    .search-pill { margin-top: 9px; background: #fff; border-radius: 14px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
-    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 42px; background: transparent; font-weight: 700; color: #0f172a; }
-    .btn-gold { border: none; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; font-weight: 900; padding: 9px 14px; border-radius: 11px; cursor: pointer; min-height: 42px; }
-    .btn-ghost { border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; font-weight: 800; padding: 9px 11px; border-radius: 11px; cursor: pointer; min-height: 42px; }
+    .search-pill { margin-top: 8px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 6px; }
+    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 40px; font-weight: 700; }
+    .btn-gold { border: none; background: var(--primary); color: #090d16; font-weight: 900; padding: 0 13px; border-radius: 10px; min-height: 40px; cursor: pointer; }
+    .btn-ghost { border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: 800; padding: 0 10px; border-radius: 10px; min-height: 40px; cursor: pointer; }
 
-    .mode-strip { margin: 8px 8px 0; padding: 10px 13px; border-radius: 14px; border: 1px solid rgba(5,150,105,0.28); background: #ecfdf5; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 900; }
-    .mode-strip .tag-pickup { color: var(--ok); }
-    .filter-strip { display: flex; gap: 7px; overflow-x: auto; padding: 9px 10px; background: #f8fafc; border-bottom: 1px solid var(--line); align-items: center; }
-    .filter-pill { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 800; font-size: 0.84rem; padding: 7px 12px; border-radius: 999px; white-space: nowrap; cursor: pointer; }
-    .filter-pill.active { background: #131921; color: #fff; border-color: #131921; }
-
-    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fff; }
-    .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.92rem; padding: 8px 12px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
+    .mode-strip { margin: 8px; padding: 10px 12px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5,150,105,.25); color: var(--ok); font-weight: 900; font-size: 0.9rem; }
+    .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    .cat-tab { border: none; background: transparent; color: var(--muted); font-weight: 900; font-size: 0.9rem; padding: 7px 11px; border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
     .cat-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.72); display: none; z-index: 80; }
-    .drawer-backdrop.open { display: block; }
-    .drawer { position: fixed; top: 0; left: 0; width: 86%; max-width: 350px; height: 100%; background: #fff; z-index: 85; transform: translateX(-100%); transition: .22s; padding: 16px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
-    .drawer.open { transform: translateX(0); }
-    .d-item { padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; text-align: left; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+    .filter-strip { display: flex; gap: 7px; overflow-x: auto; padding: 8px 10px; background: #f8fafc; border-bottom: 1px solid var(--line); align-items: center; }
+    .filter-pill { border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; cursor: pointer; }
+    .filter-pill.active { background: #131921; color: #fff; border-color: #131921; }
 
-    .story-rail { display: flex; gap: 11px; overflow-x: auto; padding: 10px 10px 2px; }
-    .story-chip { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 80px; cursor: pointer; }
-    .story-ring { width: 66px; height: 66px; border-radius: 999px; padding: 2.5px; background: linear-gradient(135deg, #ff9900, #2874f0, #10b981); }
-    .story-ring img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; border: 2px solid #fff; background: #0f172a; }
-    .story-lbl { font-size: 0.75rem; font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .story-rail { display: flex; gap: 10px; overflow-x: auto; padding: 10px 10px 2px; }
+    .story-chip { flex: 0 0 auto; width: 78px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .story-ring { width: 64px; height: 64px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #ff9900, #2874f0, #10b981); }
+    .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #fff; background: #0f172a; }
+    .story-lbl { font-size: 0.74rem; font-weight: 800; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .hero-rail { display: flex; gap: 11px; overflow-x: auto; padding: 10px 10px 4px; scroll-snap-type: x mandatory; }
-    .hero-card { min-width: 92%; height: 186px; border-radius: var(--r-lg); padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #2874f0 0%, #1d4ed8 55%, #f59e0b 140%); background-size: cover; background-position: center; border: none; box-shadow: var(--shadow); cursor: pointer; }
-    .hero-tag { background: var(--primary); color: #090d16; font-size: 0.8rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; width: fit-content; }
+    .hero-rail { display: flex; gap: 10px; overflow-x: auto; padding: 10px; scroll-snap-type: x mandatory; }
+    .hero-card { min-width: 92%; height: 176px; border-radius: var(--r-lg); padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #1e3a8a, #0f172a); background-size: cover; background-position: center; cursor: pointer; box-shadow: var(--shadow); }
+    .hero-tag { background: var(--primary); color: #090d16; font-size: 0.78rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; width: fit-content; }
 
-    .icon-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 8px 0; background: #fff; padding: 11px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
-    @media (max-width: 640px) { .icon-strip { grid-template-columns: repeat(3, 1fr); } }
-    .q-tile { border: 1px solid var(--line); background: #f8fafc; border-radius: 13px; padding: 11px 6px; text-align: center; cursor: pointer; font-weight: 900; font-size: 0.84rem; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .icon-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px; background: #fff; padding: 10px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    @media (min-width: 720px) { .icon-strip { grid-template-columns: repeat(6, 1fr); } }
+    .q-tile { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 6px; text-align: center; font-weight: 900; font-size: 0.84rem; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; color: var(--ink); }
 
-    .section { background: var(--surface); margin: 10px 8px 0; padding: 14px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 8px; flex-wrap: wrap; }
-    .sec-head h3 { font-size: 1.08rem; font-weight: 900; }
-    .link-btn { background: rgba(40,116,240,.1); border: 1px solid rgba(40,116,240,.25); color: var(--accent); font-weight: 900; font-size: 0.84rem; padding: 6px 11px; border-radius: 10px; cursor: pointer; text-decoration: none; }
+    .section { background: var(--surface); margin: 9px 8px 0; padding: 13px 12px; border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .sec-head h3 { font-size: 1.06rem; font-weight: 900; }
 
-    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (min-width: 900px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
     .card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
     .card-img-wrap { position: relative; background: #e2e8f0; }
-    .card-img-wrap img { width: 100%; height: 172px; object-fit: cover; display: block; cursor: pointer; }
-    .wish-fab { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,23,42,.82); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
-    .ribbon { position: absolute; top: 8px; left: 8px; background: rgba(9,13,22,.88); color: var(--primary); font-size: 0.74rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
-    .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .card-title { font-size: 0.94rem; font-weight: 800; line-height: 1.3; cursor: pointer; }
-    .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.76rem; font-weight: 800; }
-    .pill-ok { color: var(--ok); background: rgba(5,150,105,.14); padding: 2px 8px; border-radius: 999px; }
-    .pill-cat { color: var(--muted); background: rgba(148,163,184,.18); padding: 2px 8px; border-radius: 999px; }
+    .card-img-wrap img { width: 100%; height: 168px; object-fit: cover; display: block; cursor: pointer; }
+    .wish-fab { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(15,23,42,.82); color: var(--primary); font-size: 1.05rem; cursor: pointer; }
+    .ribbon { position: absolute; top: 8px; left: 8px; background: rgba(9,13,22,.88); color: var(--primary); font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
+    .card-body { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 5px; }
+    .card-title { font-size: 0.92rem; font-weight: 800; cursor: pointer; }
 
-    .map-card { margin-top: 8px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
-    .map-open-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(135deg, #2874f0, #1b5fd6); color: #fff; font-weight: 900; text-decoration: none; }
-
-    .social-feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 900px) { .social-feed-list { grid-template-columns: repeat(2, 1fr); } }
-    .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .feed-media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; background: #e2e8f0; }
+    .feed-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 900px) { .feed-list { grid-template-columns: repeat(2, 1fr); } }
+    .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .feed-media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 11px; background: #e2e8f0; }
     .feed-actions { display: flex; gap: 7px; }
-    .feed-btn { flex: 1; min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 800; cursor: pointer; }
-    .feed-btn.liked { border-color: rgba(220,38,38,.5); background: rgba(220,38,38,.12); color: #dc2626; }
-    .feed-btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; border: none; font-weight: 900; }
-    .feed-comment-item { font-size: 0.84rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .feed-btn { flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 800; cursor: pointer; }
+    .feed-btn.liked { border-color: #dc2626; background: rgba(220,38,38,.12); color: #dc2626; }
+    .feed-btn.primary { background: var(--primary); color: #090d16; border: none; font-weight: 900; }
+    .feed-comment-item { font-size: 0.84rem; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .feed-comment-form { display: flex; gap: 6px; margin-top: 6px; }
-    .feed-comment-form input { flex: 1; min-height: 38px; border-radius: 10px; border: 1px solid #cbd5e1; padding: 0 10px; }
+    .feed-comment-form input { flex: 1; min-height: 36px; border-radius: 9px; border: 1px solid #cbd5e1; padding: 0 9px; }
 
-    /* Control Boxes + Line Selector */
-    .rsg-box-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .map-card { padding: 13px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; }
+    .map-open-btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px; border-radius: 11px; background: var(--accent); color: #fff; font-weight: 900; text-decoration: none; }
+
+    /* Control Panel */
+    .rsg-box-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
     @media (min-width: 720px) { .rsg-box-grid { grid-template-columns: repeat(3, 1fr); } }
-    .rsg-sec-box { border: 2px dashed #10b981; background: #0f2922; color: #ecfdf5; border-radius: 15px; padding: 12px 10px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
-    .rsg-sec-pick { display: inline-block; background: #10b981; color: #052e16; font-weight: 900; font-size: 0.82rem; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
+    .rsg-sec-box { border: 2px dashed #10b981; background: #0f2922; color: #ecfdf5; border-radius: 14px; padding: 11px 9px; text-align: center; display: flex; flex-direction: column; gap: 5px; }
+    .rsg-sec-pick { display: inline-block; background: #10b981; color: #052e16; font-weight: 900; font-size: 0.82rem; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
     .rsg-sec-pick input { display: none; }
-    .rsg-line-select { width: 100%; min-height: 36px; border-radius: 9px; border: 1px solid #34d399; background: #052e16; color: #ecfdf5; font-weight: 800; padding: 0 8px; }
-    .rsg-sec-dest { font-size: 0.75rem; color: #fbbf24; font-weight: 800; }
+    .rsg-line-select { width: 100%; min-height: 34px; border-radius: 8px; border: 1px solid #34d399; background: #052e16; color: #ecfdf5; font-weight: 800; padding: 0 6px; }
+    .rsg-sec-dest { font-size: 0.74rem; color: #fbbf24; font-weight: 800; }
 
-    .panel { display: none; margin: 10px 8px; background: #fff; border-radius: var(--r-lg); padding: 15px 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .panel { display: none; margin: 9px 8px; background: #fff; border-radius: var(--r-lg); padding: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
     .panel.open { display: block; }
-    .field { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; margin-top: 7px; font-weight: 700; background: #f8fafc; }
-    .btn-sm { min-height: 44px; border-radius: 12px; border: none; font-weight: 900; cursor: pointer; padding: 0 13px; }
-    .btn-bag { background: rgba(245,158,11,.16); color: #b45309; border: 1px solid rgba(245,158,11,.35); }
-    .btn-buy { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; }
-    .btn-teal { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
-    .btn-ok { background: linear-gradient(135deg, #34d399, #10b981); color: #052e16; }
+    .field { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 11px; margin-top: 7px; font-weight: 700; background: #f8fafc; }
+    .btn-sm { min-height: 42px; border-radius: 11px; border: none; font-weight: 900; cursor: pointer; padding: 0 12px; }
+    .btn-bag { background: rgba(245,158,11,.18); color: #b45309; }
+    .btn-buy { background: var(--primary); color: #090d16; }
+    .btn-teal { background: var(--accent); color: #fff; }
+    .btn-ok { background: #10b981; color: #052e16; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .qty-btn { min-width: 40px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #f1f5f9; font-weight: 900; cursor: pointer; padding: 0 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 
-    /* PDP Side-Slide Gallery + Double-Tap Fullscreen Zoom + 1-5 Stars */
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.65); display: none; z-index: 80; }
+    .drawer-backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; left: 0; width: 84%; max-width: 330px; height: 100%; background: #fff; z-index: 85; transform: translateX(-100%); transition: transform .2s; padding: 14px 12px; display: flex; flex-direction: column; gap: 7px; overflow-y: auto; }
+    .drawer.open { transform: translateX(0); }
+    .d-item { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; text-align: left; font-weight: 800; text-decoration: none; color: var(--ink); cursor: pointer; }
+
+    /* PDP Modal */
     .pdp-modal { display: none; position: fixed; inset: 0; z-index: 120; background: #f8fafc; flex-direction: column; }
     .pdp-modal.open { display: flex; }
     .pdp-top { background: #131921; color: #fff; border-bottom: 2px solid var(--primary); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pdp-scroll { flex: 1; overflow-y: auto; padding-bottom: 108px; }
-    .pdp-slide { height: 60vh; min-height: 340px; max-height: 540px; display: flex; align-items: center; justify-content: center; background: #090d16; overflow: hidden; position: relative; }
-    .pdp-slide img { width: 100%; height: 100%; object-fit: contain; transition: transform .22s ease; cursor: zoom-in; }
+    .pdp-scroll { flex: 1; overflow-y: auto; padding-bottom: 96px; }
+    .pdp-slide { height: 60vh; min-height: 320px; max-height: 520px; display: flex; align-items: center; justify-content: center; background: #090d16; overflow: hidden; position: relative; }
+    .pdp-slide img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease; cursor: zoom-in; }
     .pdp-slide.zoomed { position: fixed; inset: 0; z-index: 220; height: 100vh; max-height: 100vh; }
     .pdp-slide.zoomed img { transform: scale(1.25); cursor: zoom-out; }
-    .pdp-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 999px; border: none; background: rgba(19,25,33,0.78); color: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer; z-index: 4; }
+    .pdp-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(19,25,33,.78); color: #fff; font-size: 1.25rem; font-weight: 900; cursor: pointer; }
     .pdp-nav-btn.prev { left: 10px; }
     .pdp-nav-btn.next { right: 10px; }
-    .rating-bar { display: flex; align-items: center; gap: 7px; margin: 10px 0; flex-wrap: wrap; }
-    .star-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 7px 10px; font-weight: 900; cursor: pointer; }
-    .star-btn.active { background: #ff9900; color: #090d16; border-color: #e67e00; }
-    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .rating-bar { display: flex; align-items: center; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
+    .star-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 9px; padding: 6px 10px; font-weight: 900; cursor: pointer; }
+    .star-btn.active { background: var(--primary); color: #090d16; border-color: var(--primary-2); }
+    .pdp-bottom { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 9px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 
-    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 8px; }
-    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.8rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 56px; justify-content: center; cursor: pointer; }
+    .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 4px 7px; }
+    .bnav button { position: relative; background: none; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; justify-content: center; cursor: pointer; }
     .bnav button.active { color: var(--accent); }
-    .bnav-badge { position: absolute; top: 2px; right: 12%; background: var(--primary); color: #090d16; font-size: 0.72rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; display: none; }
+    .bnav-badge { position: absolute; top: 2px; right: 14%; background: var(--primary); color: #090d16; font-size: 0.7rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; display: none; }
     .bnav-badge.show { display: inline-block; }
-    .toast { position: fixed; left: 50%; bottom: 114px; transform: translateX(-50%) translateY(20px); background: #131921; color: #fff; border: 2px solid var(--primary); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 900; opacity: 0; pointer-events: none; transition: .22s; z-index: 250; }
+    .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(16px); background: #131921; color: #fff; border: 2px solid var(--primary); padding: 9px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 900; opacity: 0; pointer-events: none; transition: .2s; z-index: 250; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <div class="ptr-bar" id="ptrBar"><span class="ptr-spin"></span><span id="ptrText">টেনে রিফ্রেশ করুন</span></div>
+
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-      <strong id="drawerBrand" style="font-size:1.12rem;color:var(--accent);">Rocky Sticker Ghar</strong>
-      <button class="qty-btn" id="drawerCloseBtn">✕</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:var(--accent);">রকি স্টিকার ঘর</strong>
+      <button class="btn-ghost" id="drawerCloseBtn">✕</button>
     </div>
-    <small id="drawerSub" style="color:var(--muted);font-weight:800;margin-bottom:6px;">Shaktipur High School More • Pickup Only</small>
-    <button class="d-item" data-tab="home">Home & Live Catalog</button>
-    <button class="d-item" data-tab="wishlist">Saved Designs</button>
-    <button class="d-item" data-cat="গাড়ির ডিজাইন">Car Wraps & Styling</button>
-    <button class="d-item" data-cat="স্টিকার">Bike Stickers & Skins</button>
-    <button class="d-item" data-cat="হেডলাইট ও লাইট">LED & Fog Lights</button>
-    <button class="d-item" data-cat="হেলমেট">Helmets & Seat Covers</button>
-    <button class="d-item" data-cat="নম্বর প্লেট">Punched Number Plates</button>
-    <button class="d-item" data-cat="চাবি ও প্রিন্ট">Keys, Mugs, Tees & Print</button>
-    <a class="d-item" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">📍 Google Maps (Direct)</a>
-    <button class="d-item" data-tab="orders">Orders & Pickup Tokens</button>
-    <button class="d-item" data-tab="profile">My Profile & Garage</button>
+    <button class="d-item" data-tab="home">হোম ও ডিজাইন</button>
+    <button class="d-item" data-tab="wishlist">সেভড ডিজাইন</button>
+    <button class="d-item" data-cat="গাড়ির ডিজাইন">গাড়ির র‍্যাপ ও স্টাইলিং</button>
+    <button class="d-item" data-cat="স্টিকার">বাইক স্টিকার ও মোবাইল স্কিন</button>
+    <button class="d-item" data-cat="হেডলাইট ও লাইট">বাইকের LED ও ফগ লাইট</button>
+    <button class="d-item" data-cat="হেলমেট">বাইকের সিট কভার ও হেলমেট</button>
+    <button class="d-item" data-cat="নম্বর প্লেট">পাঞ্চিং নাম্বার প্লেট</button>
+    <button class="d-item" data-cat="চাবি ও প্রিন্ট">চাবি কাটিং, মগ ও গেঞ্জি</button>
+    <a class="d-item" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">📍 Google Maps লোকেশন</a>
+    <button class="d-item" data-tab="orders">পিকআপ টোকেন</button>
+    <button class="d-item" data-tab="profile">প্রোফাইল</button>
   </aside>
 
   <header class="appbar">
     <div class="appbar-top">
-      <div class="appbar-left">
-        <button class="icon-btn" id="drawerOpenBtn" aria-label="Menu">
-          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+        <button class="icon-btn" id="drawerOpenBtn" aria-label="Menu">☰</button>
         <div>
-          <div class="app-title" id="brandTitleText">Rocky Sticker Ghar</div>
-          <div class="app-sub" id="brandSubText">Shaktipur High School More • Pickup Only</div>
+          <div class="app-title">রকি স্টিকার ঘর</div>
+          <div class="app-sub">শক্তিপুর হাই স্কুল মোড় • পিকআপ ও ফিটিং</div>
         </div>
       </div>
       <div class="top-actions">
-        <button class="chip lang" id="langToggleBtn" type="button">বাংলা</button>
-        <a class="chip" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">Map</a>
-        <button class="chip" id="ownerToggleBtn" type="button" style="display:none;">RSG কন্ট্রোল</button>
+        <button class="chip" id="langToggleBtn" type="button">EN</button>
+        <a class="chip dark" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">ম্যাপ</a>
       </div>
     </div>
     <div class="search-pill">
-      <input id="q" type="search" placeholder="Search wraps, stickers, keys, plates, mugs..." autocomplete="off" />
-      <button class="btn-gold" id="searchBtn" type="button">Search</button>
-      <button class="btn-ghost" id="clearBtn" type="button">Clear</button>
+      <input id="q" type="search" placeholder="স্টিকার, ফগ লাইট, সিট কভার, চাবি, মগ খুঁজুন..." autocomplete="off" />
+      <button class="btn-gold" id="searchBtn" type="button">খুঁজুন</button>
+      <button class="btn-ghost" id="clearBtn" type="button">সাফ</button>
     </div>
   </header>
 
-  <div class="mode-strip">
-    <span class="tag-pickup">পছন্দ হলে চলে আসুন শক্তিপুর হাই স্কুল মোড়ে, রকি স্টিকার ঘরে!</span>
-    <span id="ownerBadge" style="display:none;color:#059669;">★ RSG ওনার মোড সক্রিয়</span>
-  </div>
-
+  <div class="mode-strip">পছন্দ হলে চলে আসুন শক্তিপুর হাই স্কুল মোড়ে, রকি স্টিকার ঘরে!</div>
   <div class="cat-tabs" id="catTabs"></div>
 
   <div class="filter-strip">
-    <button class="filter-pill active" data-filter="all">All Styles</button>
-    <button class="filter-pill" data-filter="new">New Arrivals</button>
-    <button class="filter-pill" data-filter="fitting">Shop Fitting</button>
-    <button class="filter-pill" data-filter="custom">Custom Print</button>
+    <button class="filter-pill active" data-filter="all">সব ডিজাইন</button>
+    <button class="filter-pill" data-filter="new">নতুন কাজ</button>
+    <button class="filter-pill" data-filter="fitting">শপ ফিটিং</button>
+    <button class="filter-pill" data-filter="custom">কাস্টম প্রিন্ট</button>
     <select id="sortSelect" class="filter-pill" style="margin-left:auto;">
-      <option value="default">Sort: Featured</option>
-      <option value="az">Sort: A → Z</option>
-      <option value="recent">Sort: Latest</option>
+      <option value="default">সাজান: বিশেষ</option>
+      <option value="az">নাম: ক → য়</option>
+      <option value="recent">নতুন আগে</option>
     </select>
   </div>
 
@@ -233,74 +222,71 @@
     <div class="story-rail" id="storyRail"></div>
     <div class="hero-rail" id="posterRail"></div>
 
-    <div class="icon-strip" id="quickIconStrip">
-      <button class="q-tile" data-cat="স্টিকার"><span>🏍️</span><span>Bike Stickers</span></button>
-      <button class="q-tile" data-cat="হেডলাইট ও লাইট"><span>💡</span><span>LED & Fog</span></button>
-      <button class="q-tile" data-cat="হেলমেট"><span>🪑</span><span>Seat & Helmet</span></button>
-      <button class="q-tile" data-cat="নম্বর প্লেট"><span>🔢</span><span>Number Plate</span></button>
-      <button class="q-tile" data-cat="চাবি ও প্রিন্ট"><span>☕</span><span>Mugs & Tees</span></button>
-      <a class="q-tile" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener" style="text-decoration:none;"><span>📍</span><span>Google Map</span></a>
+    <div class="icon-strip">
+      <button class="q-tile" data-cat="স্টিকার"><span>🏍️</span><span>বাইক স্টিকার</span></button>
+      <button class="q-tile" data-cat="হেডলাইট ও লাইট"><span>🔦</span><span>LED ও ফগ লাইট</span></button>
+      <button class="q-tile" data-cat="হেলমেট"><span>🪖</span><span>সিট ও হেলমেট</span></button>
+      <button class="q-tile" data-cat="নম্বর প্লেট"><span>🔢</span><span>নাম্বার প্লেট</span></button>
+      <button class="q-tile" data-cat="চাবি ও প্রিন্ট"><span>🔑</span><span>চাবি ও প্রিন্ট</span></button>
+      <a class="q-tile" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener"><span>📍</span><span>Google Map</span></a>
     </div>
 
     <div id="categorySectionsContainer"></div>
 
-    <section class="section" id="socialFeedSection">
+    <section class="section">
       <div class="sec-head">
-        <h3>Live Feed, Likes & Comments</h3>
-        <span id="socialFeedCount" style="font-size:0.86rem;color:var(--muted);font-weight:900;"></span>
+        <h3>লাইভ পোস্ট, লাইক ও মন্তব্য</h3>
+        <span id="feedCount" style="font-size:0.84rem;color:var(--muted);font-weight:900;"></span>
       </div>
-      <div class="social-feed-list" id="socialFeedList"></div>
+      <div class="feed-list" id="feedList"></div>
     </section>
 
     <section class="section" id="landmarkViewSection">
       <div class="sec-head">
-        <h3 id="landmarkTitle">How to Spot the Shop</h3>
+        <h3>দোকান চেনার উপায়</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="landmarkAngleTabs">
-          <button type="button" class="filter-pill active" data-angle="front">Front</button>
-          <button type="button" class="filter-pill" data-angle="entry">Entry Road</button>
-          <button type="button" class="filter-pill" data-angle="exit">Exit Road</button>
-          <button type="button" class="filter-pill" data-angle="side">Landmark</button>
+          <button type="button" class="filter-pill active" data-angle="front">সামনে</button>
+          <button type="button" class="filter-pill" data-angle="entry">ঢোকার রাস্তা</button>
+          <button type="button" class="filter-pill" data-angle="exit">বেরোনোর রাস্তা</button>
+          <button type="button" class="filter-pill" data-angle="side">ল্যান্ডমার্ক</button>
         </div>
       </div>
-      <div id="landmarkStage" style="position:relative;border-radius:14px;overflow:hidden;background:#0f172a;min-height:220px;">
-        <img id="landmarkImg" src="" alt="" style="width:100%;height:240px;object-fit:cover;display:block;cursor:pointer;" />
-        <div id="landmarkCaption" style="position:absolute;left:10px;bottom:10px;background:rgba(9,13,22,0.85);color:#fff;padding:6px 12px;border-radius:10px;font-size:0.84rem;font-weight:800;"></div>
+      <div style="position:relative;border-radius:13px;overflow:hidden;background:#0f172a;min-height:210px;">
+        <img id="landmarkImg" src="" alt="" style="width:100%;height:230px;object-fit:cover;display:block;" />
+        <div id="landmarkCaption" style="position:absolute;left:10px;bottom:10px;background:rgba(9,13,22,.85);color:#fff;padding:5px 11px;border-radius:9px;font-size:0.82rem;font-weight:800;"></div>
       </div>
-      <div id="landmarkThumbs" style="display:flex;gap:8px;overflow-x:auto;margin-top:8px;"></div>
+      <div id="landmarkThumbs" style="display:flex;gap:7px;overflow-x:auto;margin-top:8px;"></div>
     </section>
 
-    <section class="section" id="shopMapSection">
-      <div class="sec-head">
-        <h3>Google Maps Location</h3>
-      </div>
+    <section class="section">
+      <div class="sec-head"><h3>গুগল ম্যাপ লোকেশন</h3></div>
       <div class="map-card">
-        <strong>রকি স্টিকার ঘর (RSG) • শক্তিপুর হাই স্কুল মোড়</strong>
-        <span style="font-size:0.88rem;color:var(--muted);font-weight:700;">নিচের বাটনে চাপলেই সরাসরি আপনার Google Maps লোকেশন খুলবে।</span>
-        <a id="openMapsExternal" class="map-open-btn" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">📍 Open Google Maps</a>
+        <strong>রকি স্টিকার ঘর • শক্তিপুর হাই স্কুল মোড়</strong>
+        <a class="map-open-btn" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">📍 Google Maps-এ সরাসরি খুলুন</a>
       </div>
     </section>
   </main>
 
   <section class="panel" id="wishlistView">
-    <h3>Saved Designs</h3>
-    <div id="wishlistBox" style="margin-top:8px;">No saved designs yet.</div>
+    <h3>সেভড ডিজাইন</h3>
+    <div id="wishlistBox" style="margin-top:8px;">এখনও কোনো ডিজাইন সেভ করা হয়নি।</div>
   </section>
 
   <section class="panel" id="bagView">
-    <h3>Bag & Shop Pickup Token</h3>
-    <div id="bagBox" style="margin-top:8px;">Your bag is empty.</div>
-    <button class="btn-sm btn-buy" style="width:100%;margin-top:10px;display:none;" id="checkoutBtn">Generate Pickup Token</button>
+    <h3>ব্যাগ ও পিকআপ টোকেন</h3>
+    <div id="bagBox" style="margin-top:8px;">ব্যাগ খালি।</div>
+    <button class="btn-sm btn-buy" style="width:100%;margin-top:10px;display:none;" id="checkoutBtn">পিকআপ টোকেন তৈরি করুন</button>
   </section>
 
   <section class="panel" id="ordersView">
-    <h3>My Pickup Tokens</h3>
-    <div id="ordersBox" style="margin-top:8px;">No pickup tokens yet.</div>
+    <h3>আমার পিকআপ টোকেন</h3>
+    <div id="ordersBox" style="margin-top:8px;">কোনো টোকেন নেই।</div>
   </section>
 
   <section class="panel" id="controlView">
-    <h3>RSG ওনার মাস্টার কন্ট্রোল (বক্স + লাইন নম্বর)</h3>
-    <div id="ownerLockBox" style="padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:8px;">
-      <strong>ওনার PIN দিয়ে আনলক করুন</strong>
+    <h3>RSG ওনার কন্ট্রোল প্যানেল</h3>
+    <div id="ownerLockBox" style="padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:8px;">
+      <strong>PIN দিয়ে আনলক করুন</strong>
       <div style="display:flex;gap:8px;margin-top:8px;">
         <input class="field" id="ownerPinInput" type="password" placeholder="PIN (ডিফল্ট: 7860)" style="margin-top:0;" />
         <button class="btn-sm btn-ok" id="unlockOwnerBtn">আনলক</button>
@@ -308,37 +294,31 @@
     </div>
 
     <div id="ownerWorkspace" style="display:none;">
-      <input class="field" id="cfgMapUrl" placeholder="Google Maps লিঙ্ক" />
-      <div class="grid-2">
-        <button class="btn-sm btn-teal" id="saveConfigBtn">ম্যাপ লিঙ্ক সেভ</button>
-        <button class="btn-sm btn-buy" id="pushCatalogBtn">🚀 লাইভ পুশ</button>
-      </div>
-
-      <h4 style="margin-top:16px;color:#059669;">১. আলাদা বক্স + কত নম্বর লাইনে যাবে</h4>
+      <h4 style="margin-top:12px;color:#059669;">১. আলাদা বক্স + কত নম্বর লাইনে যাবে</h4>
       <div class="rsg-box-grid" id="rsgSectionBoxes"></div>
 
-      <h4 style="margin-top:16px;color:#059669;">২. দোকান চেনার উপায় (৪ দিক)</h4>
+      <h4 style="margin-top:14px;color:#059669;">২. দোকান চেনার উপায় (৪ দিক)</h4>
       <div class="rsg-box-grid" id="rsgLandmarkBoxes"></div>
       <div id="ownerLandmarkList" style="margin-top:8px;"></div>
-      <div id="adminPushMsg" style="margin-top:8px;font-weight:900;color:#059669;"></div>
+
+      <h4 style="margin-top:14px;color:#059669;">৩. আপলোড করা আইটেম ডিলিট</h4>
+      <div id="ownerStockList" style="margin-top:6px;"></div>
     </div>
   </section>
 
   <section class="panel" id="profileView">
-    <h3>My Profile & Garage</h3>
-    <input class="field" id="custName" placeholder="Full Name" />
-    <input class="field" id="custPhone" placeholder="Mobile Number" />
-    <input class="field" id="custBike" placeholder="Bike / Car Model" />
-    <button class="btn-sm btn-buy" style="width:100%;margin-top:10px;" id="saveProfileBtn">Save Profile</button>
-    <div class="row" style="margin-top:10px;"><span>Language / ভাষা</span><button class="btn-sm btn-teal" id="profileLangBtn">EN / বাংলা</button></div>
-    <div class="row"><span>Large Text Mode</span><button class="btn-sm btn-teal" id="fontBtn">Toggle</button></div>
+    <h3>প্রোফাইল</h3>
+    <input class="field" id="custName" placeholder="আপনার নাম" />
+    <input class="field" id="custPhone" placeholder="মোবাইল নম্বর" />
+    <input class="field" id="custBike" placeholder="বাইক / গাড়ির মডেল" />
+    <button class="btn-sm btn-buy" style="width:100%;margin-top:10px;" id="saveProfileBtn">সেভ করুন</button>
+    <div class="row" style="margin-top:10px;"><span>বড় লেখা</span><button class="btn-sm btn-teal" id="fontBtn">চালু/বন্ধ</button></div>
   </section>
 
-  <!-- PDP Modal with Side-Slide Gallery + Double-Tap Fullscreen + 1-5 Stars -->
   <div class="pdp-modal" id="pdpModal">
     <div class="pdp-top">
       <button class="icon-btn" id="pdpCloseBtn">←</button>
-      <strong id="pdpTopTitle" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Details</strong>
+      <strong id="pdpTopTitle" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">বিস্তারিত</strong>
       <button class="icon-btn" id="pdpWishBtn">♥</button>
     </div>
     <div class="pdp-scroll">
@@ -347,9 +327,8 @@
         <img id="pdpImg" src="" alt="" />
         <button type="button" class="pdp-nav-btn next" id="pdpNextBtn">›</button>
       </div>
-      <div style="padding:14px;">
-        <div class="meta-row"><span class="pill-ok">In Stock</span><span class="pill-cat" id="pdpCat"></span></div>
-        <h2 id="pdpTitle" style="margin-top:8px;font-size:1.25rem;font-weight:900;"></h2>
+      <div style="padding:13px;">
+        <h2 id="pdpTitle" style="font-size:1.2rem;font-weight:900;"></h2>
         <div class="rating-bar" id="pdpRatingBar">
           <button type="button" class="star-btn" data-rate="1">★ 1</button>
           <button type="button" class="star-btn" data-rate="2">★ 2</button>
@@ -358,121 +337,130 @@
           <button type="button" class="star-btn" data-rate="5">★ 5</button>
           <span id="pdpRatingSummary" style="font-weight:800;color:var(--muted);">0.0 / 5</span>
         </div>
-        <p id="pdpDesc" style="margin-top:6px;color:var(--muted);font-weight:700;"></p>
+        <p id="pdpDesc" style="color:var(--muted);font-weight:700;"></p>
       </div>
     </div>
     <div class="pdp-bottom">
-      <button class="btn-sm btn-bag" id="pdpBagBtn">Add to Bag</button>
-      <a class="btn-sm btn-teal" style="display:grid;place-items:center;text-decoration:none;" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">Google Map</a>
-      <button class="btn-sm btn-buy" id="pdpOrderBtn">Pickup Token</button>
+      <button class="btn-sm btn-bag" id="pdpBagBtn">ব্যাগে দিন</button>
+      <a class="btn-sm btn-teal" style="display:grid;place-items:center;text-decoration:none;" href="https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA" target="_blank" rel="noopener">ম্যাপ</a>
+      <button class="btn-sm btn-buy" id="pdpOrderBtn">পিকআপ টোকেন</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
   <nav class="bnav">
-    <button class="active" data-tab="home"><span>🏠</span><span>Home</span></button>
-    <button data-tab="wishlist"><span>♥</span><span>Saved</span><i class="bnav-badge" id="wishBadge">0</i></button>
-    <button data-tab="bag"><span>🛍️</span><span>Bag</span><i class="bnav-badge" id="bagBadge">0</i></button>
-    <button data-tab="orders"><span>🎫</span><span>Tokens</span></button>
-    <button data-tab="profile"><span>👤</span><span>Profile</span></button>
+    <button class="active" data-tab="home"><span>🏠</span><span>হোম</span></button>
+    <button data-tab="wishlist"><span>♥</span><span>সেভড</span><i class="bnav-badge" id="wishBadge">0</i></button>
+    <button data-tab="bag"><span>🛍️</span><span>ব্যাগ</span><i class="bnav-badge" id="bagBadge">0</i></button>
+    <button data-tab="orders"><span>🎫</span><span>টোকেন</span></button>
+    <button data-tab="profile"><span>👤</span><span>প্রোফাইল</span></button>
   </nav>
 
   <script>
-    const DEFAULT_MAP_LINK = "https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA";
-    const CATEGORY_ORDER = ["গাড়ির ডিজাইন", "স্টিকার", "হেডলাইট ও লাইট", "হেলমেট", "নম্বর প্লেট", "চাবি ও প্রিন্ট"];
-    const CAT_EN = { "সব": "All", "গাড়ির ডিজাইন": "Car Wraps", "স্টিকার": "Bike Stickers", "হেডলাইট ও লাইট": "LED & Fog", "হেলমেট": "Helmets & Seat", "নম্বর প্লেট": "Number Plates", "চাবি ও প্রিন্ট": "Keys & Print" };
-    const RSG_SECTION_BOXES = [
-      { logo: "🖼️", name: "হিরো ব্যানার", dest: "→ ব্যানার", cat: "গাড়ির ডিজাইন", isBanner: true },
-      { logo: "🏍️", name: "বাইক স্টিকার", dest: "→ স্টিকার", cat: "স্টিকার" },
-      { logo: "💡", name: "LED ও ফগ লাইট", dest: "→ লাইট", cat: "হেডলাইট ও লাইট" },
-      { logo: "🪑", name: "সিট ও হেলমেট", dest: "→ হেলমেট", cat: "হেলমেট" },
-      { logo: "🔢", name: "নাম্বার প্লেট", dest: "→ প্লেট", cat: "নম্বর প্লেট" },
-      { logo: "☕", name: "মগ, গেঞ্জি ও চাবি", dest: "→ প্রিন্ট", cat: "চাবি ও প্রিন্ট" },
-      { logo: "📣", name: "লাইভ ফিড পোস্ট", dest: "→ ফিড", cat: "স্টিকার", feedOnly: true }
+    const MAP_URL = "https://maps.app.goo.gl/zPNeDdcTzbzuKy6BA";
+    const CATS = ["গাড়ির ডিজাইন", "স্টিকার", "হেডলাইট ও লাইট", "হেলমেট", "নম্বর প্লেট", "চাবি ও প্রিন্ট"];
+    const BOXES = [
+      { logo: "🖼️", name: "হিরো ব্যানার", dest: "→ উপরের ব্যানারে", cat: "গাড়ির ডিজাইন", isBanner: true },
+      { logo: "🏍️", name: "বাইক স্টিকার", dest: "→ বাইক স্টিকারে", cat: "স্টিকার" },
+      { logo: "🔦", name: "LED ও ফগ লাইট", dest: "→ লাইট সেকশনে", cat: "হেডলাইট ও লাইট" },
+      { logo: "🪖", name: "সিট কভার ও হেলমেট", dest: "→ সিট/হেলমেটে", cat: "হেলমেট" },
+      { logo: "🔢", name: "পাঞ্চিং নাম্বার প্লেট", dest: "→ নাম্বার প্লেটে", cat: "নম্বর প্লেট" },
+      { logo: "🔑", name: "চাবি, মগ ও গেঞ্জি", dest: "→ চাবি ও প্রিন্টে", cat: "চাবি ও প্রিন্ট" },
+      { logo: "📣", name: "লাইভ পোস্ট", dest: "→ লাইভ ফিডে", cat: "স্টিকার", feedOnly: true }
     ];
-    const RSG_LANDMARK_BOXES = [
-      { angle: "front", logo: "🏪", name: "সামনের ভিউ", dest: "→ Front" },
-      { angle: "entry", logo: "➡️", name: "ঢোকার রাস্তা", dest: "→ Entry" },
-      { angle: "exit", logo: "⬅️", name: "বেরোনোর রাস্তা", dest: "→ Exit" },
-      { angle: "side", logo: "📍", name: "পাশের ল্যান্ডমার্ক", dest: "→ Landmark" }
+    const LM_BOXES = [
+      { angle: "front", logo: "🏪", name: "সামনের ভিউ", dest: "→ সামনে" },
+      { angle: "entry", logo: "➡️", name: "ঢোকার রাস্তা", dest: "→ ঢোকার রাস্তা" },
+      { angle: "exit", logo: "⬅️", name: "বেরোনোর রাস্তা", dest: "→ বেরোনোর রাস্তা" },
+      { angle: "side", logo: "📍", name: "ল্যান্ডমার্ক", dest: "→ ল্যান্ডমার্ক" }
     ];
-    const ANGLE_META = { front: { en: "Front View", bn: "সামনের ভিউ" }, entry: { en: "Entry Road", bn: "ঢোকার রাস্তা" }, exit: { en: "Exit Road", bn: "বেরোনোর রাস্তা" }, side: { en: "Landmark", bn: "পাশের ল্যান্ডমার্ক" } };
-    const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><rect width='100%25' height='100%25' fill='#0f172a'/><rect x='28' y='28' width='150' height='38' rx='10' fill='#ff9900'/><text x='103' y='53' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='320' y='195' fill='#fff' font-size='32' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
-    const FALLBACK_IMG = makeThumb("RSG", "Rocky Sticker Ghar");
-    const STARTER_PRODUCTS = [
-      { id: "p1", name: "Bike Vinyl Stickers & Skins", cat: "স্টিকার", desc: "Precision vinyl cutting at RSG.", photos: [makeThumb("DECAL", "Bike Stickers"), makeThumb("SKIN", "G2 Cut")] },
-      { id: "p2", name: "LED Headlight & Fog Lamps", cat: "হেডলাইট ও লাইট", desc: "Shop fitting available.", photos: [makeThumb("LED", "Fog Lights")] },
-      { id: "p3", name: "Custom Car Wraps", cat: "গাড়ির ডিজাইন", desc: "Full wrap & styling.", photos: [makeThumb("WRAP", "Car Styling")] },
-      { id: "p4", name: "Keys, Mugs & Tee Print", cat: "চাবি ও প্রিন্ট", desc: "Instant pickup.", photos: [makeThumb("PRINT", "Mugs & Keys")] }
+    const LM_LABEL = { front: "সামনের ভিউ", entry: "ঢোকার রাস্তা", exit: "বেরোনোর রাস্তা", side: "ল্যান্ডমার্ক" };
+    const makeImg = (t, s) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><rect width='100%25' height='100%25' fill='#0f172a'/><rect x='28' y='28' width='150' height='38' rx='10' fill='#ff9900'/><text x='103' y='53' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${t}</text><text x='320' y='195' fill='#fff' font-size='30' font-weight='800' font-family='sans-serif' text-anchor='middle'>${s}</text></svg>`);
+    const STARTER = [
+      { id: "p1", name: "বাইক স্টিকার ও মোবাইল স্কিন", cat: "স্টিকার", desc: "G2 Mark কাটিং ও ভিনাইল স্টিকার।", photos: [makeImg("RSG", "Bike Sticker")] },
+      { id: "p2", name: "বাইকের LED ও ফগ লাইট", cat: "হেডলাইট ও লাইট", desc: "শক্তিপুর হাই স্কুল মোড়ে ফিটিং।", photos: [makeImg("LED", "Fog Light")] },
+      { id: "p3", name: "বাইকের সিট কভার ও হেলমেট", cat: "হেলমেট", desc: "আরামদায়ক সিট কভার।", photos: [makeImg("SEAT", "Seat Cover")] },
+      { id: "p4", name: "চাবি কাটিং, মগ ও গেঞ্জি", cat: "চাবি ও প্রিন্ট", desc: "কাস্টম প্রিন্ট ও চাবি কাটিং।", photos: [makeImg("PRINT", "Keys & Mug")] }
     ];
 
-    let currentLang = localStorage.getItem("rsg_lang_v1") === "bn" ? "bn" : "en";
-    let mapLink = localStorage.getItem("rsg_map_link_v1") || DEFAULT_MAP_LINK;
-    let liveProducts = JSON.parse(localStorage.getItem("rsg_live_products_v1") || "[]");
-    let promoBanners = JSON.parse(localStorage.getItem("rsg_banners_v1") || "[]");
-    let socialPosts = JSON.parse(localStorage.getItem("rsg_posts_v1") || "[]");
-    let landmarkPhotos = JSON.parse(localStorage.getItem("rsg_landmark_photos_v1") || "[]");
-    let saved = JSON.parse(localStorage.getItem("rsg_saved") || "[]");
-    let bag = JSON.parse(localStorage.getItem("rsg_cart") || "[]");
-    let orders = JSON.parse(localStorage.getItem("rsg_orders") || "[]");
-    let profile = JSON.parse(localStorage.getItem("rsg_profile") || "{}");
-    let activeCat = "সব", activeFilter = "all", activeSort = "default", activeAngle = "front", activeLandmarkIdx = 0;
-    let activePdpItem = null, pdpPhotoIdx = 0, ownerUnlocked = false, lastTap = 0, touchStartX = 0;
-
+    const readJson = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+    const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const catLabel = c => currentLang === "en" ? (CAT_EN[c] || c) : c;
-    const showToast = m => { toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 1800); };
+    const toast = m => { const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 1700); };
 
-    function applyMapLinks() {
-      const url = (mapLink || DEFAULT_MAP_LINK).trim();
-      openMapsExternal.href = url; cfgMapUrl.value = url;
-      document.querySelectorAll('a[href*="maps.app.goo.gl"], a[href*="google.com/maps"]').forEach(a => { a.href = url; });
+    let liveProducts = readJson("rsg_live_products_v1", []);
+    let promoBanners = readJson("rsg_banners_v1", []);
+    let socialPosts = readJson("rsg_posts_v1", []);
+    let landmarkPhotos = readJson("rsg_landmark_photos_v1", []);
+    let saved = readJson("rsg_saved", []);
+    let bag = readJson("rsg_cart", []);
+    let orders = readJson("rsg_orders", []);
+    let profile = readJson("rsg_profile", {});
+
+    let activeCat = "সব", activeFilter = "all", activeSort = "default", activeAngle = "front", activeLandmarkIdx = 0;
+    let activePdp = null, pdpIdx = 0, lastTap = 0, touchX = 0, ownerUnlocked = false;
+    let navStack = ["home"];
+
+    function saveAll() {
+      writeJson("rsg_live_products_v1", liveProducts);
+      writeJson("rsg_banners_v1", promoBanners);
+      writeJson("rsg_posts_v1", socialPosts);
+      writeJson("rsg_landmark_photos_v1", landmarkPhotos);
     }
 
-    function navigateStep(state, push = true) {
-      if (push) history.pushState(state, "", location.hash || "#home");
-      if (state.view === "pdp" && state.item) {
-        activePdpItem = state.item; pdpPhotoIdx = 0;
-        pdpTopTitle.textContent = state.item.name; pdpTitle.textContent = state.item.name;
-        pdpCat.textContent = catLabel(state.item.cat); pdpDesc.textContent = state.item.desc || "";
-        renderPdpPhoto(); renderPdpRating(state.item.id);
-        pdpSlide.classList.remove("zoomed"); pdpModal.classList.add("open");
-      } else {
-        pdpSlide.classList.remove("zoomed"); pdpModal.classList.remove("open");
-        goTab(state.tab || "home");
-      }
-    }
-    window.addEventListener("popstate", e => {
-      if (pdpSlide.classList.contains("zoomed")) { pdpSlide.classList.remove("zoomed"); return; }
-      if (pdpModal.classList.contains("open")) { pdpModal.classList.remove("open"); return; }
-      navigateStep(e.state || { view: "tab", tab: "home" }, false);
-    });
-
-    function renderPdpPhoto() {
-      const photos = activePdpItem?.photos?.length ? activePdpItem.photos : [FALLBACK_IMG];
-      pdpPhotoIdx = ((pdpPhotoIdx % photos.length) + photos.length) % photos.length;
-      pdpImg.src = photos[pdpPhotoIdx];
-    }
-
-    function goTab(tab) {
-      ["home", "wishlist", "bag", "orders", "control", "profile"].forEach(t => {
-        const el = document.getElementById(t + "View"); if (!el) return;
-        if (t === "home") el.style.display = tab === "home" ? "block" : "none"; else el.classList.toggle("open", tab === t);
+    function goTab(tab, push = true) {
+      ["home","wishlist","bag","orders","control","profile"].forEach(t => {
+        const el = document.getElementById(t + "View");
+        if (!el) return;
+        if (t === "home") el.style.display = tab === "home" ? "block" : "none";
+        else el.classList.toggle("open", tab === t);
       });
       document.querySelectorAll(".bnav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (push && navStack[navStack.length - 1] !== tab) {
+        navStack.push(tab);
+        history.pushState({ tab }, "", "#" + tab);
+      }
       if (tab === "wishlist") renderWishlist();
       if (tab === "bag") renderBag();
       if (tab === "orders") renderOrders();
     }
 
+    function openPdp(item) {
+      activePdp = item; pdpIdx = 0;
+      pdpTopTitle.textContent = item.name; pdpTitle.textContent = item.name; pdpDesc.textContent = item.desc || "";
+      renderPdpImg(); renderPdpRating(item.id);
+      pdpSlide.classList.remove("zoomed"); pdpModal.classList.add("open");
+      history.pushState({ pdp: true }, "", "#pdp");
+    }
+
+    function renderPdpImg() {
+      const photos = activePdp?.photos?.length ? activePdp.photos : [STARTER[0].photos[0]];
+      pdpIdx = ((pdpIdx % photos.length) + photos.length) % photos.length;
+      pdpImg.src = photos[pdpIdx];
+    }
+
+    window.addEventListener("popstate", () => {
+      if (pdpSlide.classList.contains("zoomed")) { pdpSlide.classList.remove("zoomed"); return; }
+      if (pdpModal.classList.contains("open")) { pdpModal.classList.remove("open"); return; }
+      navStack.pop();
+      const prev = navStack[navStack.length - 1] || "home";
+      goTab(prev, false);
+    });
+
+    function placeByLine(arr, item, lineVal) {
+      if (lineVal === "top") arr.unshift(item);
+      else if (lineVal === "bottom") arr.push(item);
+      else arr.splice(Math.min(Math.max(Number(lineVal) - 1, 0), arr.length), 0, item);
+    }
+
     function renderControlBoxes() {
-      rsgSectionBoxes.innerHTML = RSG_SECTION_BOXES.map((b, i) => `
+      rsgSectionBoxes.innerHTML = BOXES.map((b, i) => `
         <div class="rsg-sec-box">
-          <div style="font-size:1.5rem;">${b.logo}</div>
+          <div style="font-size:1.45rem;">${b.logo}</div>
           <div style="font-weight:900;">${b.name}</div>
           <div class="rsg-sec-dest">${b.dest}</div>
           <select class="rsg-line-select" id="secLine_${i}">
-            <option value="top">লাইন #১ (একদম উপরে)</option>
+            <option value="top">লাইন #১ (উপরে)</option>
             <option value="2">লাইন #২</option>
             <option value="3">লাইন #৩</option>
             <option value="bottom">শেষের লাইনে</option>
@@ -480,9 +468,9 @@
           <label class="rsg-sec-pick">📷 ছবি দিন<input type="file" accept="image/*" multiple data-sec-box="${i}" /></label>
         </div>
       `).join("");
-      rsgLandmarkBoxes.innerHTML = RSG_LANDMARK_BOXES.map(b => `
+      rsgLandmarkBoxes.innerHTML = LM_BOXES.map(b => `
         <div class="rsg-sec-box">
-          <div style="font-size:1.5rem;">${b.logo}</div>
+          <div style="font-size:1.45rem;">${b.logo}</div>
           <div style="font-weight:900;">${b.name}</div>
           <div class="rsg-sec-dest">${b.dest}</div>
           <label class="rsg-sec-pick">📷 ছবি দিন<input type="file" accept="image/*" multiple data-lm-angle="${b.angle}" /></label>
@@ -490,77 +478,119 @@
       `).join("");
     }
 
-    function placeByLine(arr, item, lineVal) {
-      if (lineVal === "top") arr.unshift(item);
-      else if (lineVal === "bottom") arr.push(item);
-      else { const idx = Math.min(Math.max(Number(lineVal) - 1, 0), arr.length); arr.splice(idx, 0, item); }
-    }
-
     function renderAll() {
-      const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
-      catTabs.innerHTML = ["সব", ...CATEGORY_ORDER].map(c => `<button class="cat-tab ${activeCat === c ? "active" : ""}" data-cat="${esc(c)}">${esc(catLabel(c))}</button>`).join("");
-      storyRail.innerHTML = src.slice(0, 8).map(p => `<div class="story-chip" data-open-id="${esc(p.id)}"><div class="story-ring"><img src="${esc(p.photos?.[0] || FALLBACK_IMG)}" alt="" /></div><div class="story-lbl">${esc(p.name)}</div></div>`).join("");
-      const banners = promoBanners.length ? promoBanners : [{ tag: "RSG", title: "Rocky Sticker Ghar", desc: "Shaktipur High School More • Pickup Only", targetCategory: "সব" }];
-      posterRail.innerHTML = banners.map(b => `<div class="hero-card" style="${b.photo ? `background-image:linear-gradient(rgba(2,6,23,.45),rgba(2,6,23,.85)),url('${esc(b.photo)}')` : ""}" data-cat="${esc(b.targetCategory || "সব")}"><span class="hero-tag">${esc(b.tag || "RSG")}</span><div><div style="font-size:1.2rem;font-weight:900;">${esc(b.title)}</div><div style="font-size:0.88rem;">${esc(b.desc || "")}</div></div></div>`).join("");
+      const src = liveProducts.length ? liveProducts : STARTER;
+      catTabs.innerHTML = ["সব", ...CATS].map(c => `<button class="cat-tab ${activeCat === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+      storyRail.innerHTML = src.slice(0, 8).map(p => `<div class="story-chip" data-open-id="${esc(p.id)}"><div class="story-ring"><img src="${esc(p.photos?.[0] || STARTER[0].photos[0])}" alt="" /></div><div class="story-lbl">${esc(p.name)}</div></div>`).join("");
+
+      const banners = promoBanners.length ? promoBanners : [{ title: "রকি স্টিকার ঘর", desc: "শক্তিপুর হাই স্কুল মোড় • পিকআপ ও ফিটিং", targetCategory: "সব" }];
+      posterRail.innerHTML = banners.map(b => `<div class="hero-card" style="${b.photo ? `background-image:linear-gradient(rgba(2,6,23,.4),rgba(2,6,23,.82)),url('${esc(b.photo)}')` : ""}" data-cat="${esc(b.targetCategory || "সব")}"><span class="hero-tag">RSG</span><div><div style="font-size:1.18rem;font-weight:900;">${esc(b.title)}</div><div style="font-size:0.86rem;">${esc(b.desc || "")}</div></div></div>`).join("");
 
       const qv = q.value.trim().toLowerCase();
-      const filtered = src.filter(p => (activeCat === "সব" || p.cat === activeCat) && (!qv || `${p.name} ${p.desc || ""}`.toLowerCase().includes(qv)));
-      const grouped = {};
-      filtered.forEach(p => (grouped[p.cat || "স্টিকার"] = grouped[p.cat || "স্টিকার"] || []).push(p));
-      categorySectionsContainer.innerHTML = Object.entries(grouped).map(([cat, list]) => `<section class="section"><div class="sec-head"><h3>${esc(catLabel(cat))}</h3></div><div class="prod-grid">${list.map(p => `<div class="card"><div class="card-img-wrap"><span class="ribbon">${esc(catLabel(cat))}</span><img src="${esc(p.photos?.[0] || FALLBACK_IMG)}" alt="" data-open-id="${esc(p.id)}" /><button class="wish-fab" data-wish-id="${esc(p.id)}">${saved.includes(String(p.id)) ? "♥" : "♡"}</button></div><div class="card-body"><div class="card-title" data-open-id="${esc(p.id)}">${esc(p.name)}</div><div class="meta-row"><span class="pill-ok">In Stock</span></div></div></div>`).join("")}</div></section>`).join("");
+      let list = src.filter(p => (activeCat === "সব" || p.cat === activeCat) && (!qv || `${p.name} ${p.desc || ""}`.toLowerCase().includes(qv)));
+      if (activeFilter === "fitting") list = list.filter(p => ["হেডলাইট ও লাইট","হেলমেট","গাড়ির ডিজাইন"].includes(p.cat));
+      if (activeFilter === "custom") list = list.filter(p => ["চাবি ও প্রিন্ট","স্টিকার"].includes(p.cat));
+      if (activeSort === "az") list = [...list].sort((a,b) => String(a.name).localeCompare(String(b.name), "bn"));
+      if (activeSort === "recent") list = [...list].reverse();
 
-      const posts = [...socialPosts, ...src.slice(0, 6).map(p => ({ id: "s_" + p.id, caption: p.name, imageUrl: p.photos?.[0] || FALLBACK_IMG }))];
-      socialFeedCount.textContent = `${posts.length}`;
-      const likes = JSON.parse(localStorage.getItem("rsg_likes") || "{}"), comments = JSON.parse(localStorage.getItem("rsg_comments") || "{}");
-      socialFeedList.innerHTML = posts.map(p => `<article class="feed-card"><img class="feed-media" src="${esc(p.imageUrl)}" alt="" /><div style="font-weight:800;">${esc(p.caption)}</div><div class="feed-actions"><button class="feed-btn ${likes[p.id] ? "liked" : ""}" data-like="${esc(p.id)}">♥ ${likes[p.id] ? 1 : 0}</button><button class="feed-btn primary" data-tok="${esc(p.caption)}">Pickup Token</button></div><div>${(comments[p.id] || []).slice(-2).map(c => `<div class="feed-comment-item"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}</div><form class="feed-comment-form" data-cform="${esc(p.id)}"><input placeholder="মন্তব্য লিখুন..." required /><button class="btn-sm btn-bag" style="min-height:36px;">Post</button></form></article>`).join("");
+      const grouped = {};
+      list.forEach(p => (grouped[p.cat || "স্টিকার"] = grouped[p.cat || "স্টিকার"] || []).push(p));
+      categorySectionsContainer.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+        <section class="section">
+          <div class="sec-head"><h3>${esc(cat)}</h3></div>
+          <div class="prod-grid">${items.map(p => `
+            <div class="card">
+              <div class="card-img-wrap">
+                <span class="ribbon">${esc(cat)}</span>
+                <img src="${esc(p.photos?.[0] || STARTER[0].photos[0])}" alt="" loading="lazy" data-open-id="${esc(p.id)}" />
+                <button class="wish-fab" data-wish-id="${esc(p.id)}">${saved.includes(String(p.id)) ? "♥" : "♡"}</button>
+              </div>
+              <div class="card-body"><div class="card-title" data-open-id="${esc(p.id)}">${esc(p.name)}</div></div>
+            </div>
+          `).join("")}</div>
+        </section>
+      `).join("");
+
+      const posts = [...socialPosts, ...src.slice(0, 4).map(p => ({ id: "s_" + p.id, caption: p.name, imageUrl: p.photos?.[0] || STARTER[0].photos[0] }))];
+      feedCount.textContent = `${posts.length}`;
+      const likes = readJson("rsg_likes", {}), comments = readJson("rsg_comments", {});
+      feedList.innerHTML = posts.map(p => `
+        <article class="feed-card">
+          <img class="feed-media" src="${esc(p.imageUrl)}" alt="" loading="lazy" />
+          <div style="font-weight:800;">${esc(p.caption)}</div>
+          <div class="feed-actions">
+            <button class="feed-btn ${likes[p.id] ? "liked" : ""}" data-like="${esc(p.id)}">♥ ${likes[p.id] ? 1 : 0}</button>
+            <button class="feed-btn primary" data-tok="${esc(p.caption)}">পিকআপ টোকেন</button>
+          </div>
+          <div>${(comments[p.id] || []).slice(-2).map(c => `<div class="feed-comment-item"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}</div>
+          <form class="feed-comment-form" data-cform="${esc(p.id)}"><input placeholder="মন্তব্য লিখুন..." required /><button class="btn-sm btn-bag" style="min-height:36px;">Post</button></form>
+        </article>
+      `).join("");
 
       const lmList = landmarkPhotos.filter(p => p.angle === activeAngle);
       const curLm = (lmList.length ? lmList : landmarkPhotos)[activeLandmarkIdx] || null;
-      landmarkImg.src = curLm ? curLm.photo : FALLBACK_IMG;
-      landmarkCaption.textContent = ANGLE_META[activeAngle]?.[currentLang === "bn" ? "bn" : "en"] || activeAngle;
-      landmarkThumbs.innerHTML = (lmList.length ? lmList : landmarkPhotos).map((p, i) => `<img src="${esc(p.photo)}" data-lm-idx="${i}" style="width:74px;height:54px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid ${i === activeLandmarkIdx ? "#ff9900" : "transparent"};" />`).join("");
-      ownerLandmarkList.innerHTML = landmarkPhotos.map((p, i) => `<div class="feed-comment-item"><span>${ANGLE_META[p.angle]?.bn || p.angle} #${i + 1}</span><button class="qty-btn" style="color:#dc2626;" data-del-lm="${i}">🗑️</button></div>`).join("");
+      landmarkImg.src = curLm ? curLm.photo : STARTER[0].photos[0];
+      landmarkCaption.textContent = LM_LABEL[activeAngle] || activeAngle;
+      landmarkThumbs.innerHTML = (lmList.length ? lmList : landmarkPhotos).map((p, i) => `<img src="${esc(p.photo)}" data-lm-idx="${i}" style="width:74px;height:54px;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid ${i === activeLandmarkIdx ? "#ff9900" : "transparent"};" />`).join("");
+      ownerLandmarkList.innerHTML = landmarkPhotos.map((p, i) => `<div class="feed-comment-item"><span>${LM_LABEL[p.angle] || p.angle} #${i+1}</span><button class="btn-ghost" data-del-lm="${i}">🗑️</button></div>`).join("");
 
-      bagBadge.textContent = String(bag.reduce((s, x) => s + x.qty, 0)); bagBadge.classList.toggle("show", bag.length > 0);
+      if (ownerUnlocked) {
+        ownerStockList.innerHTML = liveProducts.map((p, i) => `<div class="feed-comment-item"><span>${esc(p.name)}</span><button class="btn-ghost" data-del-prod="${i}">🗑️</button></div>`).join("") || "<small>কাস্টম আপলোড নেই</small>";
+      }
+
       wishBadge.textContent = String(saved.length); wishBadge.classList.toggle("show", saved.length > 0);
+      bagBadge.textContent = String(bag.reduce((s,x) => s + x.qty, 0)); bagBadge.classList.toggle("show", bag.length > 0);
     }
 
-    function renderPdpRating(pid) {
-      const score = JSON.parse(localStorage.getItem("rsg_ratings") || "{}")[String(pid)] || 0;
+    function renderPdpRating(id) {
+      const score = readJson("rsg_ratings", {})[String(id)] || 0;
       document.querySelectorAll("#pdpRatingBar .star-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.rate) <= score));
       pdpRatingSummary.textContent = score ? `${score}.0 / 5` : "0.0 / 5";
     }
-
     function renderWishlist() {
-      const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
-      wishlistBox.innerHTML = src.filter(p => saved.includes(String(p.id))).map(p => `<div class="row"><strong>${esc(p.name)}</strong><button class="btn-sm btn-bag" data-add-id="${esc(p.id)}">Add</button></div>`).join("") || "No saved designs yet.";
+      const src = liveProducts.length ? liveProducts : STARTER;
+      wishlistBox.innerHTML = src.filter(p => saved.includes(String(p.id))).map(p => `<div class="row"><strong>${esc(p.name)}</strong><button class="btn-sm btn-bag" data-add-id="${esc(p.id)}">ব্যাগে দিন</button></div>`).join("") || "এখনও কোনো ডিজাইন সেভ করা হয়নি।";
     }
     function renderBag() {
       checkoutBtn.style.display = bag.length ? "block" : "none";
-      bagBox.innerHTML = bag.length ? bag.map(x => `<div class="row"><strong>${esc(x.name)}</strong><span>x${x.qty}</span></div>`).join("") : "Your bag is empty.";
+      bagBox.innerHTML = bag.length ? bag.map(x => `<div class="row"><strong>${esc(x.name)}</strong><span>x${x.qty}</span></div>`).join("") : "ব্যাগ খালি।";
     }
     function renderOrders() {
-      ordersBox.innerHTML = orders.length ? orders.map(o => `<div class="row"><strong>${esc(o.token)}</strong><span>${esc(o.name)}</span></div>`).join("") : "No pickup tokens yet.";
+      ordersBox.innerHTML = orders.length ? orders.map(o => `<div class="row"><strong>${esc(o.token)}</strong><span>${esc(o.name)}</span></div>`).join("") : "কোনো টোকেন নেই।";
     }
+
+    // Pull-to-refresh (Facebook style)
+    let ptrStartY = 0, ptrPulling = false;
+    window.addEventListener("touchstart", e => { if (window.scrollY <= 0) { ptrStartY = e.touches[0].clientY; ptrPulling = true; } }, { passive: true });
+    window.addEventListener("touchmove", e => {
+      if (!ptrPulling) return;
+      const dy = e.touches[0].clientY - ptrStartY;
+      if (dy > 65 && window.scrollY <= 0) { ptrBar.classList.add("show"); ptrText.textContent = "ছেড়ে দিন রিফ্রেশ হবে"; }
+    }, { passive: true });
+    window.addEventListener("touchend", () => {
+      if (ptrBar.classList.contains("show")) {
+        ptrBar.classList.add("refreshing"); ptrText.textContent = "রিফ্রেশ হচ্ছে...";
+        renderAll();
+        setTimeout(() => { ptrBar.classList.remove("show", "refreshing"); toast("রিফ্রেশ সম্পন্ন"); }, 450);
+      }
+      ptrPulling = false;
+    });
 
     document.addEventListener("change", e => {
       const secInp = e.target.closest("[data-sec-box]");
       if (secInp) {
-        const idx = Number(secInp.dataset.secBox), box = RSG_SECTION_BOXES[idx], lineVal = document.getElementById("secLine_" + idx)?.value || "top";
+        const idx = Number(secInp.dataset.secBox), box = BOXES[idx], line = document.getElementById("secLine_" + idx)?.value || "top";
         Array.from(secInp.files || []).forEach(file => {
           const r = new FileReader();
           r.onload = ev => {
             const img = ev.target.result;
-            if (box.feedOnly) placeByLine(socialPosts, { id: "post_" + Date.now(), caption: box.name, imageUrl: img }, lineVal);
-            else if (box.isBanner) placeByLine(promoBanners, { tag: "RSG", title: box.name, desc: "Shaktipur High School More", photo: img, targetCategory: box.cat }, lineVal);
+            if (box.feedOnly) placeByLine(socialPosts, { id: "post_" + Date.now() + Math.random(), caption: box.name, imageUrl: img }, line);
+            else if (box.isBanner) placeByLine(promoBanners, { title: box.name, desc: "শক্তিপুর হাই স্কুল মোড়", photo: img, targetCategory: box.cat }, line);
             else {
-              if (!liveProducts.length) liveProducts = [...STARTER_PRODUCTS];
-              placeByLine(liveProducts, { id: "p_" + Date.now(), name: box.name, cat: box.cat, desc: "Shop Pickup", photos: [img] }, lineVal);
+              if (!liveProducts.length) liveProducts = [...STARTER];
+              placeByLine(liveProducts, { id: "p_" + Date.now() + Math.random(), name: box.name, cat: box.cat, desc: "রকি স্টিকার ঘর • পিকআপ ও ফিটিং", photos: [img] }, line);
             }
-            localStorage.setItem("rsg_live_products_v1", JSON.stringify(liveProducts));
-            localStorage.setItem("rsg_banners_v1", JSON.stringify(promoBanners));
-            localStorage.setItem("rsg_posts_v1", JSON.stringify(socialPosts));
-            renderAll(); showToast(`${box.name} আপডেট হয়েছে`);
+            saveAll(); renderAll(); toast(`${box.name} সেভ হয়েছে`);
           };
           r.readAsDataURL(file);
         });
@@ -571,11 +601,7 @@
         const angle = lmInp.dataset.lmAngle;
         Array.from(lmInp.files || []).forEach(file => {
           const r = new FileReader();
-          r.onload = ev => {
-            landmarkPhotos.unshift({ id: "lm_" + Date.now(), angle, photo: ev.target.result });
-            localStorage.setItem("rsg_landmark_photos_v1", JSON.stringify(landmarkPhotos));
-            activeAngle = angle; activeLandmarkIdx = 0; renderAll();
-          };
+          r.onload = ev => { landmarkPhotos.unshift({ id: "lm_" + Date.now(), angle, photo: ev.target.result }); activeAngle = angle; activeLandmarkIdx = 0; saveAll(); renderAll(); };
           r.readAsDataURL(file);
         });
         lmInp.value = "";
@@ -585,48 +611,53 @@
     document.addEventListener("submit", e => {
       const f = e.target.closest("[data-cform]"); if (!f) return; e.preventDefault();
       const inp = f.querySelector("input"), txt = (inp.value || "").trim(); if (!txt) return;
-      const m = JSON.parse(localStorage.getItem("rsg_comments") || "{}"); (m[f.dataset.cform] = m[f.dataset.cform] || []).push({ author: profile.name || "Customer", text: txt });
-      localStorage.setItem("rsg_comments", JSON.stringify(m)); inp.value = ""; renderAll();
+      const m = readJson("rsg_comments", {}); (m[f.dataset.cform] = m[f.dataset.cform] || []).push({ author: profile.name || "কাস্টমার", text: txt });
+      writeJson("rsg_comments", m); inp.value = ""; renderAll();
     });
 
     document.addEventListener("click", e => {
-      const rate = e.target.closest("[data-rate]"); if (rate && activePdpItem) { const m = JSON.parse(localStorage.getItem("rsg_ratings") || "{}"); m[String(activePdpItem.id)] = Number(rate.dataset.rate); localStorage.setItem("rsg_ratings", JSON.stringify(m)); renderPdpRating(activePdpItem.id); return; }
+      const rate = e.target.closest("[data-rate]"); if (rate && activePdp) { const m = readJson("rsg_ratings", {}); m[String(activePdp.id)] = Number(rate.dataset.rate); writeJson("rsg_ratings", m); renderPdpRating(activePdp.id); return; }
       const ang = e.target.closest("#landmarkAngleTabs [data-angle]"); if (ang) { activeAngle = ang.dataset.angle; activeLandmarkIdx = 0; renderAll(); return; }
       const lmTh = e.target.closest("[data-lm-idx]"); if (lmTh) { activeLandmarkIdx = Number(lmTh.dataset.lmIdx); renderAll(); return; }
-      const delLm = e.target.closest("[data-del-lm]"); if (delLm) { landmarkPhotos.splice(Number(delLm.dataset.delLm), 1); localStorage.setItem("rsg_landmark_photos_v1", JSON.stringify(landmarkPhotos)); renderAll(); return; }
-      const tab = e.target.closest("[data-tab]"); if (tab) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); navigateStep({ view: "tab", tab: tab.dataset.tab }); return; }
-      const cat = e.target.closest("[data-cat]"); if (cat) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); activeCat = cat.dataset.cat; navigateStep({ view: "tab", tab: "home" }); renderAll(); return; }
-      const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; localStorage.setItem("rsg_saved", JSON.stringify(saved)); renderAll(); return; }
-      const openId = e.target.closest("[data-open-id]"); if (openId) { const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS; const p = src.find(x => String(x.id) === String(openId.dataset.openId)); if (p) navigateStep({ view: "pdp", item: p }); return; }
-      const like = e.target.closest("[data-like]"); if (like) { const m = JSON.parse(localStorage.getItem("rsg_likes") || "{}"); m[like.dataset.like] = !m[like.dataset.like]; localStorage.setItem("rsg_likes", JSON.stringify(m)); renderAll(); return; }
-      const tok = e.target.closest("[data-tok]"); if (tok) { bag.push({ name: tok.dataset.tok, qty: 1 }); localStorage.setItem("rsg_cart", JSON.stringify(bag)); navigateStep({ view: "tab", tab: "bag" }); return; }
-      const addId = e.target.closest("[data-add-id]"); if (addId) { const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS; const p = src.find(x => String(x.id) === String(addId.dataset.addId)); if (p) { bag.push({ name: p.name, qty: 1 }); localStorage.setItem("rsg_cart", JSON.stringify(bag)); navigateStep({ view: "tab", tab: "bag" }); } }
+      const delLm = e.target.closest("[data-del-lm]"); if (delLm) { landmarkPhotos.splice(Number(delLm.dataset.delLm), 1); saveAll(); renderAll(); return; }
+      const delP = e.target.closest("[data-del-prod]"); if (delP) { liveProducts.splice(Number(delP.dataset.delProd), 1); saveAll(); renderAll(); return; }
+      const flt = e.target.closest("[data-filter]"); if (flt) { activeFilter = flt.dataset.filter; document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === flt)); renderAll(); return; }
+      const tab = e.target.closest("[data-tab]"); if (tab) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); goTab(tab.dataset.tab); return; }
+      const cat = e.target.closest("[data-cat]"); if (cat) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); activeCat = cat.dataset.cat; goTab("home"); renderAll(); return; }
+      const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; writeJson("rsg_saved", saved); renderAll(); return; }
+      const openId = e.target.closest("[data-open-id]"); if (openId) { const src = liveProducts.length ? liveProducts : STARTER; const p = src.find(x => String(x.id) === String(openId.dataset.openId)); if (p) openPdp(p); return; }
+      const like = e.target.closest("[data-like]"); if (like) { const m = readJson("rsg_likes", {}); m[like.dataset.like] = !m[like.dataset.like]; writeJson("rsg_likes", m); renderAll(); return; }
+      const tok = e.target.closest("[data-tok]"); if (tok) { bag.push({ name: tok.dataset.tok, qty: 1 }); writeJson("rsg_cart", bag); goTab("bag"); return; }
+      const addId = e.target.closest("[data-add-id]"); if (addId) { const src = liveProducts.length ? liveProducts : STARTER; const p = src.find(x => String(x.id) === String(addId.dataset.addId)); if (p) { bag.push({ name: p.name, qty: 1 }); writeJson("rsg_cart", bag); goTab("bag"); } }
     });
 
-    pdpPrevBtn.onclick = () => { pdpPhotoIdx -= 1; renderPdpPhoto(); };
-    pdpNextBtn.onclick = () => { pdpPhotoIdx += 1; renderPdpPhoto(); };
-    pdpSlide.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    pdpSlide.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 40) { pdpPhotoIdx += dx < 0 ? 1 : -1; renderPdpPhoto(); } }, { passive: true });
+    pdpPrevBtn.onclick = () => { pdpIdx -= 1; renderPdpImg(); };
+    pdpNextBtn.onclick = () => { pdpIdx += 1; renderPdpImg(); };
+    pdpSlide.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    pdpSlide.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 40) { pdpIdx += dx < 0 ? 1 : -1; renderPdpImg(); } }, { passive: true });
     pdpImg.onclick = () => { const now = Date.now(); if (now - lastTap < 320) pdpSlide.classList.toggle("zoomed"); lastTap = now; };
     pdpCloseBtn.onclick = () => history.back();
-    pdpBagBtn.onclick = () => { if (activePdpItem) { bag.push({ name: activePdpItem.name, qty: 1 }); localStorage.setItem("rsg_cart", JSON.stringify(bag)); renderAll(); showToast("Added to Bag"); } };
-    pdpOrderBtn.onclick = () => { if (activePdpItem) { bag.push({ name: activePdpItem.name, qty: 1 }); localStorage.setItem("rsg_cart", JSON.stringify(bag)); navigateStep({ view: "tab", tab: "bag" }); } };
-    checkoutBtn.onclick = () => { const token = "RSG-" + String(Date.now()).slice(-6); orders.unshift({ token, name: bag.map(x => x.name).join(", ") }); localStorage.setItem("rsg_orders", JSON.stringify(orders)); bag = []; localStorage.setItem("rsg_cart", "[]"); navigateStep({ view: "tab", tab: "orders" }); showToast(token); };
+    pdpBagBtn.onclick = () => { if (activePdp) { bag.push({ name: activePdp.name, qty: 1 }); writeJson("rsg_cart", bag); renderAll(); toast("ব্যাগে যুক্ত হয়েছে"); } };
+    pdpOrderBtn.onclick = () => { if (activePdp) { bag.push({ name: activePdp.name, qty: 1 }); writeJson("rsg_cart", bag); goTab("bag"); } };
+    checkoutBtn.onclick = () => { const token = "RSG-" + String(Date.now()).slice(-6); orders.unshift({ token, name: bag.map(x => x.name).join(", ") }); writeJson("rsg_orders", orders); bag = []; writeJson("rsg_cart", []); goTab("orders"); toast(token); };
 
     drawerOpenBtn.onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
     drawerCloseBtn.onclick = drawerBackdrop.onclick = () => { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); };
-    langToggleBtn.onclick = profileLangBtn.onclick = () => { currentLang = currentLang === "en" ? "bn" : "en"; localStorage.setItem("rsg_lang_v1", currentLang); langToggleBtn.textContent = currentLang === "en" ? "বাংলা" : "EN"; renderAll(); };
+    langToggleBtn.onclick = () => { const en = langToggleBtn.textContent === "EN"; langToggleBtn.textContent = en ? "বাংলা" : "EN"; toast(en ? "English mode" : "বাংলা মোড"); };
     fontBtn.onclick = () => document.documentElement.classList.toggle("ultra-font");
-    saveProfileBtn.onclick = () => { profile = { name: custName.value.trim(), phone: custPhone.value.trim(), bike: custBike.value.trim() }; localStorage.setItem("rsg_profile", JSON.stringify(profile)); showToast("Saved"); };
-    unlockOwnerBtn.onclick = () => { if ((ownerPinInput.value || "").trim() === (localStorage.getItem("rsg_owner_pin_v1") || "7860")) { ownerUnlocked = true; document.body.classList.add("owner-mode"); ownerBadge.style.display = "inline"; ownerToggleBtn.style.display = "inline-flex"; ownerToggleBtn.classList.add("owner"); ownerLockBox.style.display = "none"; ownerWorkspace.style.display = "block"; renderControlBoxes(); showToast("RSG ওনার মোড চালু"); } else showToast("ভুল PIN"); };
-    saveConfigBtn.onclick = () => { mapLink = (cfgMapUrl.value || DEFAULT_MAP_LINK).trim(); localStorage.setItem("rsg_map_link_v1", mapLink); applyMapLinks(); showToast("ম্যাপ লিঙ্ক সেভ হয়েছে"); };
-    pushCatalogBtn.onclick = () => { localStorage.setItem("rsg_live_products_v1", JSON.stringify(liveProducts)); localStorage.setItem("rsg_banners_v1", JSON.stringify(promoBanners)); localStorage.setItem("rsg_posts_v1", JSON.stringify(socialPosts)); adminPushMsg.textContent = "লাইভ আপডেট সেভ হয়েছে।"; renderAll(); };
+    saveProfileBtn.onclick = () => { profile = { name: custName.value.trim(), phone: custPhone.value.trim(), bike: custBike.value.trim() }; writeJson("rsg_profile", profile); toast("সেভ হয়েছে"); };
+    unlockOwnerBtn.onclick = () => {
+      if ((ownerPinInput.value || "").trim() === (localStorage.getItem("rsg_owner_pin_v1") || "7860")) {
+        ownerUnlocked = true; ownerLockBox.style.display = "none"; ownerWorkspace.style.display = "block";
+        renderControlBoxes(); renderAll(); toast("ওনার কন্ট্রোল চালু");
+      } else toast("ভুল PIN");
+    };
     searchBtn.onclick = renderAll; clearBtn.onclick = () => { q.value = ""; renderAll(); }; q.oninput = renderAll;
     sortSelect.onchange = () => { activeSort = sortSelect.value; renderAll(); };
 
     custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custBike.value = profile.bike || "";
-    applyMapLinks(); renderAll();
-    if (location.hash === "#rsg-owner") goTab("control");
+    renderAll();
+    if (location.hash === "#rsg-owner") goTab("control", false);
   </script>
 </body>
 </html>
