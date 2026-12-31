@@ -920,7 +920,6 @@
       return sortRecentFirst(Array.from(map.values()));
     }
 
-    // হিরো ব্যানারে কাস্টমারের নিজস্ব ছবি সেট করার হেল্পার
     async function setCustomerHeroBannerFromFile(file, titleText = "", tagText = "RSG SPECIAL") {
       if (!file) return;
       const dataUrl = await new Promise((res, rej) => {
@@ -1041,7 +1040,6 @@
       safeWrite(SAVED_META_KEY, savedMeta);
     }
 
-    /* Smart Category Capture Search */
     function resolveSmartQuery(raw) {
       const qVal = String(raw || "").trim().toLowerCase();
       if (!qVal) return { expanded: "", cat: "", suggestions: [], didYouMean: "" };
@@ -1080,7 +1078,6 @@
       searchSuggestBar.classList.add("show");
     }
 
-    /* Interactive Discovery Hub */
     function renderDiscoveryHub() {
       const map = {
         "Bike-Stickers": { cat: "স্টিকার", text: "Recommended: Gloss/Matte Bike Vinyl & G2 Skin" },
@@ -1217,6 +1214,8 @@
       safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
       lastSyncHash = "";
       renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderOwnerBannerList(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); renderDiscoveryHub();
+      if (window.RSG_GUARD?.captureCurrentState) window.RSG_GUARD.captureCurrentState();
+      if (window.RSG_CLOUD_ENGINE?.recordAudit) window.RSG_CLOUD_ENGINE.recordAudit("studio_post", { mode: ctx.mode, cat: ctx.cat, id });
     }
 
     function syncPhotoViewerUI() {
@@ -1364,7 +1363,7 @@
       ownerLockBox.style.display = active ? "none" : "block";
       ownerWorkspace.style.display = active ? "block" : "none";
       applyBrandHeader();
-      if (active) { applyWorkTabUI(); applyStudioModeUI(); renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderOwnerBannerList(); renderOwnerComments(); renderLandmarkSection(); renderCustomBoards(); }
+      if (active) { applyWorkTabUI(); applyStudioModeUI(); renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderOwnerBannerList(); renderOwnerComments(); renderLandmarkSection(); renderCustomBoards(); window.RSG_CHAT?.renderOwnerInbox?.(); }
     }
 
     function syncAdminEditors() {
@@ -1550,7 +1549,7 @@
       if (tab === "wishlist") renderWishlist();
       if (tab === "bag") renderBag();
       if (tab === "orders") renderOrders();
-      if (tab === "control" && ownerUnlocked) { applyWorkTabUI(); applyStudioModeUI(); renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderOwnerBannerList(); renderOwnerComments(); renderLandmarkSection(); renderCustomBoards(); }
+      if (tab === "control" && ownerUnlocked) { applyWorkTabUI(); applyStudioModeUI(); renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderOwnerBannerList(); renderOwnerComments(); renderLandmarkSection(); renderCustomBoards(); window.RSG_CHAT?.renderOwnerInbox?.(); }
       if (pushHist) { try { history.pushState({ rsgTab: tab }, "", "#tab-" + tab); } catch (_) {} }
     }
 
@@ -1597,6 +1596,7 @@
       promoBanners = sortRecentFirst((promoBanners || []).map(b => ({ ...b, photo: b.photo ? bust(b.photo) : b.photo })));
       socialPosts = sortRecentFirst((socialPosts || []).map(s => ({ ...s, imageUrl: s.imageUrl ? bust(s.imageUrl) : s.imageUrl })));
       applyBrandHeader(); initRsgMap(); renderCatTabs(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); renderDiscoveryHub(); renderBadges();
+      if (window.RSG_SCALE) { window.RSG_SCALE.items = liveProducts.slice(0, window.RSG_SCALE.pageSize); window.RSG_SCALE.render(); }
     }
 
     async function syncPublicCatalog(manual = false) {
@@ -1656,6 +1656,7 @@
         const url = docUrl(`shops/${encodeURIComponent(fbCfg.shopId)}/public_catalog/items`);
         if (url) { const res = await fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); if (!res.ok) throw new Error("HTTP " + res.status); }
         adminPushMsg.textContent = "✓ Firestore-এ লাইভ আপডেট হয়েছে।";
+        window.RSG_CLOUD_ENGINE?.recordAudit?.("catalog_push", { count: itemsArr.length });
         showToast("লাইভ পুশ সম্পন্ন");
       } catch (e) { adminPushMsg.textContent = "✓ লোকাল ডিসপ্লেতে পোস্ট করা আছে; ক্লাউড: " + e.message; }
     }
@@ -1691,7 +1692,10 @@
       resetPtrUI();
       if (shouldReplace && !ptrBusy) {
         ptrBusy = true; ptrIndicator.classList.add("show", "spinning"); lastSyncHash = "";
-        await syncPublicCatalog(true); forceFullDisplayReplace();
+        await syncPublicCatalog(true);
+        await window.RSG_SCALE?.fetchPage?.({ replaceLatest: true });
+        await window.RSG_CLOUD_ENGINE?.cloudPull?.(true);
+        forceFullDisplayReplace();
         ptrBusy = false; ptrIndicator.classList.remove("spinning", "show");
       }
     }, { passive: true });
@@ -1794,7 +1798,7 @@
     changePinBtn.onclick = () => { const next = prompt("Enter new 4-digit Owner PIN:"); if (next && next.trim().length >= 4) { localStorage.setItem(PIN_KEY, next.trim()); showToast("PIN updated"); } };
     saveConfigBtn.onclick = () => { fbCfg = { projectId: (cfgProjectId.value || DEFAULT_PROJECT).trim(), shopId: (cfgShopId.value || DEFAULT_SHOP_ID).trim(), customerTitle: (cfgCustomerTitle.value || "Rocky Sticker Ghar").trim(), address: (cfgAddress.value || "Shaktipur High School More").trim(), mapUrl: LOCKED_MAPS_URL }; safeWrite(CFG_KEY, fbCfg); applyBrandHeader(); initRsgMap(); renderPosters(); syncPublicCatalog(true); showToast("দোকানের নাম ও ম্যাপ সেভ হয়েছে"); };
     pushCatalogBtn.onclick = pushCatalogToFirestore;
-    copyBackupJsonBtn.onclick = () => { const dump = JSON.stringify({ liveProducts, promoBanners, socialPosts, storySlots, landmarkPhotos, customBoards }, null, 2); navigator.clipboard?.writeText(dump).then(() => showToast("JSON ব্যাকআপ কপি হয়েছে")).catch(() => { adminItemsJson.value = dump; }); };
+    copyBackupJsonBtn.onclick = () => { const dump = window.RSG_HANDOVER ? window.RSG_HANDOVER.exportBundle() : JSON.stringify({ liveProducts, promoBanners, socialPosts, storySlots, landmarkPhotos, customBoards }, null, 2); navigator.clipboard?.writeText(dump).then(() => showToast("JSON ব্যাকআপ কপি হয়েছে")).catch(() => { adminItemsJson.value = dump; }); };
     clearLocalPhotosBtn.onclick = async () => { if (!confirm("লোকাল সব ছবি রিসেট করবেন?")) return; storySlots = []; socialPosts = []; landmarkPhotos = []; postedBoxes = {}; safeWrite(STORY_KEY, []); safeWrite("rsg_social_posts_cache", []); safeWrite(LANDMARK_KEY, []); safeWrite(POSTED_BOX_KEY, {}); try { const db = await openRsgPhotoDB(); db.transaction("photos", "readwrite").objectStore("photos").clear(); } catch (_) {} renderControlBoxes(); renderStories(); renderSocialFeed(); renderLandmarkSection(); showToast("লোকাল ছবি রিসেট হয়েছে"); };
     addCustomBoardBtn.onclick = () => { const title = (customBoardTitle.value || "").trim(); if (!title) return; customBoards.unshift({ icon: (customIconBadge.value || "📌").trim(), title, note: (customBoardNote.value || "").trim(), photos: [] }); safeWrite(CUSTOM_BOARDS_KEY, customBoards); customBoardTitle.value = customIconBadge.value = customBoardNote.value = ""; renderCustomBoards(); showToast("বোর্ড যুক্ত হয়েছে"); };
     resetCustomBoardsBtn.onclick = () => { customBoards = []; safeWrite(CUSTOM_BOARDS_KEY, []); renderCustomBoards(); };
@@ -1886,6 +1890,384 @@
       function checkSecretOwnerHash() { if (location.hash === "#rsg-owner") { goTab("control", false); ownerPinInput.focus(); } }
       window.addEventListener("hashchange", checkSecretOwnerHash); checkSecretOwnerHash();
     })();
+  </script>
+
+  <script>
+  // RSG Unified Add-On Bundle (Additive Only: Guard + Media + Scale + Chat + Cloud + Handover)
+  (() => {
+    if (window.__RSG_UNIFIED_BUNDLE_LOADED__) return;
+    window.__RSG_UNIFIED_BUNDLE_LOADED__ = true;
+
+    const isSafeUrl = (u) => {
+      if (!u || typeof u !== "string") return false;
+      const s = u.trim();
+      return s.startsWith("https://") || s.startsWith("http://") || s.startsWith("data:image/") || s.startsWith("data:video/");
+    };
+
+    const rawSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+      if (key === "rsg_videos_v1") {
+        try {
+          const incoming = JSON.parse(value || "[]");
+          const existing = JSON.parse(localStorage.getItem("rsg_videos_v1") || "[]");
+          if (Array.isArray(incoming) && incoming.length === 0 && Array.isArray(existing) && existing.length > 0) return;
+        } catch (_) {}
+      }
+      rawSetItem(key, value);
+    };
+
+    // ১. Guard & Safe Snapshot
+    window.RSG_GUARD = {
+      appVersion: "2026.12.31",
+      manifestUrl: window.RSG_MANIFEST_URL || "",
+      backupKey: "rsg_safe_snapshot_v1",
+      saveSnapshot(data) {
+        try { rawSetItem(this.backupKey, JSON.stringify({ savedAt: Date.now(), version: this.appVersion, data })); } catch (_) {}
+      },
+      loadSnapshot() {
+        try { return JSON.parse(localStorage.getItem(this.backupKey) || "null"); } catch (_) { return null; }
+      },
+      captureCurrentState() {
+        this.saveSnapshot({
+          videos: JSON.parse(localStorage.getItem("rsg_videos_v1") || "[]"),
+          catalog: JSON.parse(localStorage.getItem("rsg_catalog_cache") || "null"),
+          scaleItems: Array.isArray(window.RSG_SCALE?.items) ? window.RSG_SCALE.items : []
+        });
+      },
+      restoreIfEmpty() {
+        const data = this.loadSnapshot()?.data;
+        if (!data) return false;
+        if (Array.isArray(data.videos) && data.videos.length && !(JSON.parse(localStorage.getItem("rsg_videos_v1") || "[]").length)) {
+          rawSetItem("rsg_videos_v1", JSON.stringify(data.videos));
+        }
+        if (data.catalog && !localStorage.getItem("rsg_catalog_cache")) {
+          rawSetItem("rsg_catalog_cache", JSON.stringify(data.catalog));
+        }
+        if (window.RSG_SCALE && (!window.RSG_SCALE.items || !window.RSG_SCALE.items.length) && Array.isArray(data.scaleItems) && data.scaleItems.length) {
+          window.RSG_SCALE.items = data.scaleItems;
+          window.RSG_SCALE.render();
+        }
+        return true;
+      },
+      async checkRemoteHealth() {
+        if (!this.manifestUrl) return { ok: true, mode: "cloud-ready" };
+        try {
+          const res = await fetch(`${this.manifestUrl}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const info = await res.json();
+          if (info.maintenance) return { ok: false, mode: "maintenance", message: info.message || "আপডেট চলছে।" };
+          if (info.minVersion && info.minVersion !== this.appVersion) return { ok: true, mode: "update-available", latestVersion: info.minVersion };
+          return { ok: true, mode: "live" };
+        } catch (_) {
+          return { ok: false, mode: "fallback", message: "নেটওয়ার্ক সীমিত—স্ন্যাপশট সক্রিয়।" };
+        }
+      },
+      renderNotice(status) {
+        if (!status || (status.ok && status.mode !== "update-available")) return;
+        let bar = document.getElementById("rsgGuardBanner");
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.id = "rsgGuardBanner";
+          bar.style.cssText = "margin:8px;padding:10px 12px;border-radius:12px;background:#fef3c7;color:#78350f;font-weight:800;font-size:0.86rem;border:1px solid #f59e0b;";
+          const anchor = document.querySelector(".mode-strip") || document.body.firstChild;
+          if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+        }
+        bar.textContent = status.mode === "update-available"
+          ? `নতুন ভার্সন (${status.latestVersion}) এসেছে—রিফ্রেশ বা আপডেট করে নিন।`
+          : status.message;
+      }
+    };
+
+    // ২. Cloud Media Uploader
+    window.RSG_MEDIA = {
+      uploadEndpoint: window.RSG_UPLOAD_API || "",
+      maxBytes: 25 * 1024 * 1024,
+      async uploadFile(file) {
+        if (!file) throw new Error("NO_FILE");
+        if (file.size > this.maxBytes) throw new Error("FILE_TOO_LARGE");
+        if (!this.uploadEndpoint) throw new Error("UPLOAD_ENDPOINT_MISSING");
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch(this.uploadEndpoint, { method: "POST", body: fd });
+        if (!res.ok) throw new Error("UPLOAD_HTTP_" + res.status);
+        const data = await res.json();
+        if (!isSafeUrl(data?.url)) throw new Error("INVALID_MEDIA_URL");
+        return { url: data.url, posterUrl: isSafeUrl(data?.posterUrl) ? data.posterUrl : "" };
+      }
+    };
+
+    // ৩. Scale Engine (Cursor Pagination + Video Guard + Retry)
+    window.RSG_SCALE = {
+      pageSize: 15, cursorTs: null, loading: false, hasMore: true, items: [], observer: null,
+      buildFeedUrl(beforeTs = null) {
+        const base = window.RSG_FEED_API || "";
+        if (!base) return "";
+        const u = new URL(base);
+        u.searchParams.set("limit", String(this.pageSize));
+        if (beforeTs) u.searchParams.set("before", String(beforeTs));
+        u.searchParams.set("_t", String(Date.now()));
+        return u.toString();
+      },
+      setupVideoGuard() {
+        if (this.observer) this.observer.disconnect();
+        const videos = document.querySelectorAll("#rsgScaleList video");
+        this.observer = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (!en.isIntersecting && !en.target.paused) en.target.pause(); });
+        }, { threshold: 0.35 });
+        videos.forEach(v => this.observer.observe(v));
+      },
+      render() {
+        let sec = document.getElementById("rsgScaleSection");
+        if (!sec) {
+          const anchor = document.getElementById("socialFeedSection") || document.body;
+          sec = document.createElement("section");
+          sec.id = "rsgScaleSection";
+          sec.className = "section";
+          sec.innerHTML = `<div class="sec-head"><h3>Live Unlimited Stream</h3><button type="button" class="link-btn" id="rsgScaleReplaceBtn">↻ Replace Live</button></div><div id="rsgScaleList" class="social-feed-list"></div><div style="margin-top:10px;text-align:center;"><button type="button" class="btn-sm btn-teal" id="rsgLoadMoreBtn">Load More</button></div>`;
+          anchor.parentNode.insertBefore(sec, anchor);
+          document.getElementById("rsgScaleReplaceBtn").onclick = () => this.fetchPage({ replaceLatest: true });
+          document.getElementById("rsgLoadMoreBtn").onclick = () => this.fetchPage({ replaceLatest: false });
+        }
+        this.items = (this.items || []).map(it => ({
+          ...it,
+          type: it?.type === "video" ? "video" : "image",
+          mediaUrl: isSafeUrl(it?.mediaUrl) ? it.mediaUrl.trim() : "",
+          posterUrl: isSafeUrl(it?.posterUrl) ? it.posterUrl.trim() : "",
+          createdAt: Number(it?.createdAt || Date.now())
+        })).filter(it => it.mediaUrl);
+
+        const list = document.getElementById("rsgScaleList");
+        const moreBtn = document.getElementById("rsgLoadMoreBtn");
+        if (list) {
+          list.innerHTML = this.items.length ? this.items.map(it => `
+            <article class="feed-card">
+              <div class="feed-top"><span class="feed-badge">${it.type === "video" ? "VIDEO" : "PHOTO"}</span><span class="feed-date">${new Date(it.createdAt).toLocaleString()}</span></div>
+              ${it.type === "video"
+                ? `<video class="feed-media" src="${it.mediaUrl}" poster="${it.posterUrl || ""}" controls playsinline preload="none"></video>`
+                : `<img class="feed-media" src="${it.mediaUrl}" loading="lazy" alt="" />`}
+              <div style="font-weight:800;">${String(it.title || "").replace(/</g, "&lt;")}</div>
+            </article>
+          `).join("") : `<div class="empty-state-box"><h4>এখনো লাইভ মিডিয়া আসেনি</h4><p>ক্লাউড ফিড API বা পোস্ট যুক্ত করুন।</p></div>`;
+          this.setupVideoGuard();
+        }
+        if (moreBtn) moreBtn.style.display = this.hasMore ? "inline-block" : "none";
+      },
+      async fetchPage(opts = {}) {
+        const { replaceLatest = false } = opts;
+        if (this.loading) return;
+        this.loading = true;
+        try {
+          for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+              const url = this.buildFeedUrl(replaceLatest ? null : this.cursorTs);
+              let page = [];
+              if (url) {
+                const res = await fetch(url, { cache: "no-store" });
+                if (res.ok) {
+                  const data = await res.json();
+                  page = Array.isArray(data.items) ? data.items : [];
+                  this.hasMore = Boolean(data.hasMore);
+                }
+              } else {
+                const raw = JSON.parse(localStorage.getItem("rsg_videos_v1") || "[]");
+                const sorted = [...raw].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                const start = replaceLatest || !this.cursorTs ? 0 : sorted.findIndex(x => x.createdAt < this.cursorTs);
+                const from = start < 0 ? sorted.length : start;
+                page = sorted.slice(from, from + this.pageSize);
+                this.hasMore = from + this.pageSize < sorted.length;
+              }
+              if (replaceLatest) this.items = page;
+              else {
+                const seen = new Set(this.items.map(x => x.id));
+                for (const it of page) if (!seen.has(it.id)) this.items.push(it);
+              }
+              if (this.items.length) this.cursorTs = this.items[this.items.length - 1].createdAt;
+              this.render();
+              window.RSG_GUARD.captureCurrentState();
+              return;
+            } catch (err) {
+              if (attempt === 2) window.RSG_GUARD.restoreIfEmpty();
+              await new Promise(r => setTimeout(r, 400 * attempt));
+            }
+          }
+        } finally {
+          this.loading = false;
+        }
+      }
+    };
+
+    // ৪. Direct Customer Chat + Owner Inbox
+    window.RSG_CHAT = {
+      storageKey: "rsg_direct_chats_v1",
+      apiUrl: window.RSG_CHAT_API || "",
+      readThreads() { try { return JSON.parse(localStorage.getItem(this.storageKey) || "{}"); } catch { return {}; } },
+      writeThreads(o) { try { rawSetItem(this.storageKey, JSON.stringify(o)); } catch (_) {} },
+      getCustomerId() {
+        const p = (() => { try { return JSON.parse(localStorage.getItem("rsg_profile") || "{}"); } catch { return {}; } })();
+        const ph = String(p.phone || "").replace(/\D/g, "");
+        if (ph) return "cust_" + ph;
+        let cid = localStorage.getItem("rsg_chat_cid");
+        if (!cid) { cid = "cust_" + Date.now().toString(36); rawSetItem("rsg_chat_cid", cid); }
+        return cid;
+      },
+      async sendMessage(threadId, sender, text, customerName = "") {
+        const clean = String(text || "").trim();
+        if (!clean) return;
+        const threads = this.readThreads();
+        if (!threads[threadId]) threads[threadId] = { id: threadId, customerName: customerName || "কাস্টমার", updatedAt: Date.now(), messages: [] };
+        const msg = { id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), sender, text: clean, ts: Date.now() };
+        threads[threadId].messages.push(msg);
+        threads[threadId].updatedAt = msg.ts;
+        if (customerName) threads[threadId].customerName = customerName;
+        this.writeThreads(threads);
+        this.renderCustomerBox();
+        this.renderOwnerInbox();
+        if (window.RSG_CLOUD_ENGINE?.endpoint) await window.RSG_CLOUD_ENGINE.cloudSend(threadId, sender, clean, customerName);
+      },
+      mountCustomerWidget() {
+        if (document.getElementById("rsgChatFab")) return;
+        const fab = document.createElement("button");
+        fab.id = "rsgChatFab"; fab.type = "button"; fab.textContent = "💬 চ্যাট";
+        fab.style.cssText = "position:fixed;right:12px;bottom:84px;z-index:75;padding:11px 14px;border-radius:999px;border:none;background:#10b981;color:#052e16;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,0.22);cursor:pointer;";
+        const win = document.createElement("div");
+        win.id = "rsgChatWin";
+        win.style.cssText = "display:none;position:fixed;right:12px;left:12px;bottom:140px;max-width:420px;margin-left:auto;z-index:90;background:#fff;border:2px solid #10b981;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.28);";
+        win.innerHTML = `<div style="background:#131921;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;"><span>রকি স্টিকার ঘর • ডাইরেক্ট চ্যাট</span><button type="button" id="rsgChatClose" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 9px;font-weight:900;cursor:pointer;">✕</button></div><div id="rsgChatMessages" style="max-height:240px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;background:#f8fafc;"></div><form id="rsgChatForm" style="display:flex;gap:6px;padding:8px;border-top:1px solid #e2e8f0;background:#fff;"><input id="rsgChatInput" type="text" placeholder="আপনার মেসেজ লিখুন..." required style="flex:1;min-height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 10px;" /><button type="submit" style="background:#ff9900;color:#090d16;border:none;border-radius:10px;padding:0 14px;font-weight:900;cursor:pointer;">পাঠান</button></form>`;
+        document.body.appendChild(fab); document.body.appendChild(win);
+        fab.onclick = () => { win.style.display = win.style.display === "none" ? "block" : "none"; this.renderCustomerBox(); };
+        document.getElementById("rsgChatClose").onclick = () => { win.style.display = "none"; };
+        document.getElementById("rsgChatForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("rsgChatInput");
+          const p = (() => { try { return JSON.parse(localStorage.getItem("rsg_profile") || "{}"); } catch { return {}; } })();
+          await this.sendMessage(this.getCustomerId(), "customer", inp.value, p.name || p.phone || "কাস্টমার");
+          inp.value = "";
+        };
+      },
+      renderCustomerBox() {
+        const box = document.getElementById("rsgChatMessages"); if (!box) return;
+        const msgs = this.readThreads()[this.getCustomerId()]?.messages || [];
+        box.innerHTML = msgs.length ? msgs.map(m => `<div style="align-self:${m.sender === "owner" ? "flex-start" : "flex-end"};max-width:84%;padding:8px 11px;border-radius:12px;font-size:0.88rem;font-weight:700;background:${m.sender === "owner" ? "#dcfce7" : "#dbeafe"};color:#0f172a;"><div style="font-size:0.72rem;opacity:0.75;margin-bottom:2px;">${m.sender === "owner" ? "RSG ওনার" : "আপনি"}</div><div>${String(m.text).replace(/</g, "&lt;")}</div></div>`).join("") : `<div style="color:#64748b;font-size:0.86rem;font-weight:700;">স্টিকার, লাইট, চাবি বা পিকআপ নিয়ে সরাসরি মেসেজ করুন।</div>`;
+        box.scrollTop = box.scrollHeight;
+      },
+      renderOwnerInbox() {
+        const host = document.getElementById("ownerWorkspace") || document.getElementById("controlView"); if (!host) return;
+        let box = document.getElementById("rsgOwnerChatInbox");
+        if (!box) { box = document.createElement("div"); box.id = "rsgOwnerChatInbox"; box.style.cssText = "margin-top:14px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1;"; host.appendChild(box); }
+        const threads = Object.values(this.readThreads()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        box.innerHTML = threads.length ? `<strong>কাস্টমার চ্যাট ইনবক্স (${threads.length})</strong>` + threads.map(t => `<div style="margin-top:10px;padding:10px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;"><div style="font-weight:900;margin-bottom:6px;">${String(t.customerName || "কাস্টমার").replace(/</g, "&lt;")} (${t.id})</div><div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px;">${(t.messages || []).slice(-5).map(m => `<div style="font-size:0.84rem;"><strong>${m.sender === "owner" ? "আপনি" : "কাস্টমার"}:</strong> ${String(m.text).replace(/</g, "&lt;")}</div>`).join("")}</div><form data-owner-reply="${t.id}" style="display:flex;gap:6px;"><input type="text" placeholder="উত্তর লিখুন..." required style="flex:1;min-height:36px;border:1px solid #cbd5e1;border-radius:9px;padding:0 9px;" /><button type="submit" style="background:#10b981;color:#052e16;border:none;border-radius:9px;padding:0 12px;font-weight:900;cursor:pointer;">রিপ্লাই</button></form></div>`).join("") : `<strong>কাস্টমার চ্যাট ইনবক্স</strong><p style="font-size:0.85rem;color:#64748b;margin-top:4px;">এখনো কোনো কাস্টমার মেসেজ আসেনি।</p>`;
+        box.querySelectorAll("[data-owner-reply]").forEach(form => {
+          form.onsubmit = async (e) => { e.preventDefault(); const inp = form.querySelector("input"); await this.sendMessage(form.dataset.ownerReply, "owner", inp.value); inp.value = ""; };
+        });
+      }
+    };
+
+    // ৫. Cloud Engine + Audit + Handover
+    window.RSG_CLOUD_ENGINE = {
+      endpoint: window.RSG_CHAT_API || window.RSG_CHAT.apiUrl || "",
+      auditEndpoint: window.RSG_AUDIT_API || "",
+      retryBuffer: [],
+      lastRemoteCursor: 0,
+      headers() {
+        const h = { "Content-Type": "application/json" };
+        if (window.RSG_AUTH_TOKEN) h["Authorization"] = `Bearer ${window.RSG_AUTH_TOKEN}`;
+        if (window.RSG_SHOP_ID) h["X-RSG-Shop"] = String(window.RSG_SHOP_ID);
+        return h;
+      },
+      async recordAudit(action, meta = {}) {
+        const entry = { id: "aud_" + Date.now(), action, actor: "owner", shop: window.RSG_SHOP_ID || "RSG-SHAKTIPUR", at: new Date().toISOString(), meta };
+        if (this.auditEndpoint) {
+          try { await fetch(this.auditEndpoint, { method: "POST", headers: this.headers(), body: JSON.stringify(entry) }); }
+          catch (_) { this.retryBuffer.push({ kind: "audit", payload: entry }); }
+        }
+        return entry;
+      },
+      async cloudSend(threadId, sender, text, customerName = "") {
+        if (!this.endpoint) return false;
+        const payload = { threadId, customerName: customerName || "কাস্টমার", message: { id: "m_" + Date.now(), sender, text, ts: Date.now() } };
+        try {
+          const res = await fetch(`${this.endpoint}/messages`, { method: "POST", headers: this.headers(), body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (sender === "owner") await this.recordAudit("owner_reply", { threadId });
+          await this.cloudPull(true);
+          return true;
+        } catch (_) {
+          this.retryBuffer.push({ kind: "chat", payload });
+          return false;
+        }
+      },
+      async cloudPull(force = false) {
+        if (!this.endpoint) return;
+        try {
+          const res = await fetch(`${this.endpoint}/threads?since=${force ? 0 : this.lastRemoteCursor}&_t=${Date.now()}`, { cache: "no-store", headers: this.headers() });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || typeof data.threads !== "object") return;
+          const cur = window.RSG_CHAT.readThreads();
+          for (const [tid, rt] of Object.entries(data.threads)) {
+            const base = cur[tid] || { id: tid, customerName: rt.customerName || "কাস্টমার", messages: [] };
+            const seen = new Set(base.messages.map(m => m.id));
+            for (const m of (rt.messages || [])) if (!seen.has(m.id)) base.messages.push(m);
+            base.messages.sort((a, b) => a.ts - b.ts);
+            base.updatedAt = Math.max(base.updatedAt || 0, rt.updatedAt || 0);
+            cur[tid] = base;
+            if (base.updatedAt > this.lastRemoteCursor) this.lastRemoteCursor = base.updatedAt;
+          }
+          window.RSG_CHAT.writeThreads(cur);
+          window.RSG_CHAT.renderCustomerBox();
+          window.RSG_CHAT.renderOwnerInbox();
+        } catch (_) {}
+      },
+      async flushRetryBuffer() {
+        if (!this.retryBuffer.length) return;
+        const batch = [...this.retryBuffer]; this.retryBuffer = [];
+        for (const item of batch) {
+          const url = item.kind === "audit" ? this.auditEndpoint : (this.endpoint ? `${this.endpoint}/messages` : "");
+          if (!url) { this.retryBuffer.push(item); continue; }
+          try { const r = await fetch(url, { method: "POST", headers: this.headers(), body: JSON.stringify(item.payload) }); if (!r.ok) this.retryBuffer.push(item); }
+          catch (_) { this.retryBuffer.push(item); }
+        }
+      }
+    };
+
+    window.RSG_HANDOVER = {
+      exportBundle() {
+        return JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          version: window.RSG_GUARD.appVersion,
+          snapshot: window.RSG_GUARD.loadSnapshot(),
+          chats: window.RSG_CHAT.readThreads()
+        }, null, 2);
+      },
+      importBundle(jsonText) {
+        const parsed = JSON.parse(jsonText);
+        if (parsed?.snapshot) rawSetItem(window.RSG_GUARD.backupKey, JSON.stringify(parsed.snapshot));
+        if (parsed?.chats && typeof parsed.chats === "object") window.RSG_CHAT.writeThreads(parsed.chats);
+        window.RSG_CHAT.renderCustomerBox();
+        window.RSG_CHAT.renderOwnerInbox();
+        return true;
+      }
+    };
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      window.RSG_GUARD.restoreIfEmpty();
+      const status = await window.RSG_GUARD.checkRemoteHealth();
+      window.RSG_GUARD.renderNotice(status);
+      window.RSG_CHAT.mountCustomerWidget();
+      window.RSG_CHAT.renderCustomerBox();
+      window.RSG_CHAT.renderOwnerInbox();
+      await window.RSG_SCALE.fetchPage({ replaceLatest: true });
+      await window.RSG_CLOUD_ENGINE.cloudPull(true);
+      setInterval(() => {
+        window.RSG_CLOUD_ENGINE.flushRetryBuffer();
+        window.RSG_CLOUD_ENGINE.cloudPull(false);
+      }, 4000);
+    });
+    window.addEventListener("online", () => {
+      window.RSG_CLOUD_ENGINE.flushRetryBuffer();
+      window.RSG_CLOUD_ENGINE.cloudPull(true);
+    });
+  })();
   </script>
 </body>
 </html>
