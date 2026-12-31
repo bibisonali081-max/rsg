@@ -41,7 +41,7 @@
     .svg-ico { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico.fill { fill: currentColor; stroke: none; }
 
-    /* Pull-to-Replace Spinner (no text banner) */
+    /* Pull-to-Replace Spinner */
     .ptr-indicator { position: fixed; top: 68px; left: 50%; transform: translate(-50%, -70px) rotate(0deg); width: 44px; height: 44px; border-radius: 999px; background: #131921; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; z-index: 95; opacity: 0; transition: opacity .15s ease; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
     .ptr-indicator.show { opacity: 1; }
     .ptr-indicator.spinning { animation: ptrSpin .75s linear infinite; }
@@ -64,9 +64,16 @@
     .chip.install.show { display: inline-flex; }
 
     .search-pill { margin-top: 9px; background: #ffffff; border: 1px solid rgba(15,23,42,0.12); border-radius: 14px; padding: 4px 6px 4px 12px; display: flex; align-items: center; gap: 8px; }
-    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 42px; background: transparent; font-weight: 700; color: #0f172a; }
+    .search-pill input { flex: 1; min-width: 0; border: none; outline: none; min-height: 40px; background: transparent; font-weight: 700; color: #0f172a; }
+    .search-pill .btn-gold, .search-pill .btn-ghost { flex: 0 0 auto; white-space: nowrap; }
     .btn-gold { border: none; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; font-weight: 900; padding: 9px 14px; border-radius: 11px; cursor: pointer; min-height: 42px; }
     .btn-ghost { border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; font-weight: 800; padding: 9px 11px; border-radius: 11px; cursor: pointer; min-height: 42px; }
+
+    /* Smart Search Suggestions */
+    .search-suggest-bar { display: none; margin-top: 7px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,0.96); color: #0f172a; border: 1px solid rgba(255,153,0,0.45); gap: 6px; flex-wrap: wrap; align-items: center; font-size: 0.82rem; font-weight: 800; }
+    .search-suggest-bar.show { display: flex; }
+    .suggest-chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
+    .suggest-chip.main { background: #ff9900; border-color: #e67e00; color: #090d16; }
 
     /* Mode & Filter Bar */
     .mode-strip { margin: 8px 8px 0; padding: 10px 13px; border-radius: 14px; border: 1px solid rgba(5,150,105,0.28); background: #ecfdf5; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 900; }
@@ -98,7 +105,7 @@
 
     /* Hero */
     .hero-rail { display: flex; gap: 11px; overflow-x: auto; padding: 10px 10px 4px; scroll-snap-type: x mandatory; }
-    .hero-card { min-width: 92%; height: 186px; border-radius: var(--r-lg); padding: 16px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #2874f0 0%, #1d4ed8 55%, #f59e0b 140%); background-size: cover; background-position: center; border: none; box-shadow: var(--shadow); cursor: pointer; transform: translateZ(0); }
+    .hero-card { min-width: 92%; height: 176px; border-radius: var(--r-lg); padding: 16px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; scroll-snap-align: start; background: linear-gradient(135deg, #2874f0 0%, #3b82f6 65%, #ff9900 145%); background-size: cover; background-position: center; border: none; box-shadow: var(--shadow); cursor: pointer; transform: translateZ(0); }
     .hero-tag { background: var(--primary); color: #090d16; font-size: 0.8rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; width: fit-content; }
 
     /* Quick Icon Strip */
@@ -122,7 +129,8 @@
     .card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); overflow: hidden; display: flex; flex-direction: column; }
     .card-img-wrap { position: relative; background: #e2e8f0; }
     .card-img-wrap img { width: 100%; height: 172px; object-fit: cover; display: block; cursor: pointer; transform: translateZ(0); backface-visibility: hidden; }
-    .wish-fab { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,23,42,.82); color: var(--primary); display: grid; place-items: center; cursor: pointer; }
+    .wish-fab { position: absolute; top: 8px; right: 8px; height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,23,42,.86); color: #ff6b81; display: inline-flex; align-items: center; gap: 4px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
+    .wish-fab.loved { background: #e11d48; color: #ffffff; border-color: #e11d48; }
     .cmp-fab { position: absolute; bottom: 8px; right: 8px; border: none; border-radius: 999px; background: rgba(15,23,42,.85); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 9px; cursor: pointer; }
     .cmp-fab.active { background: var(--accent); }
     .ribbon { position: absolute; top: 8px; left: 8px; background: rgba(9,13,22,.88); color: var(--primary); font-size: 0.74rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -131,6 +139,14 @@
     .meta-row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.76rem; font-weight: 800; align-items: center; }
     .pill-cat { color: var(--muted); background: rgba(148, 163, 184, 0.18); padding: 2px 8px; border-radius: 999px; }
     .pill-match { color: #1d4ed8; background: rgba(40, 116, 240, 0.14); padding: 2px 8px; border-radius: 999px; }
+    .rating-badge { background: #15803d; color: #ffffff; padding: 2px 7px; border-radius: 7px; font-size: 0.76rem; font-weight: 900; }
+    .love-badge { background: #ffe4e6; color: #be123c; padding: 2px 7px; border-radius: 7px; font-size: 0.76rem; font-weight: 900; }
+    .quick-rate-row { display: flex; gap: 3px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+    .mini-star { border: 1px solid #cbd5e1; background: #ffffff; color: #475569; border-radius: 7px; padding: 3px 6px; font-size: 0.72rem; font-weight: 900; cursor: pointer; }
+    .mini-star.active { background: #ff9900; color: #090d16; border-color: #d97706; }
+
+    /* Saved / Bag / Token Thumbnails */
+    .list-thumb { width: 58px; height: 58px; border-radius: 11px; object-fit: cover; flex: 0 0 58px; border: 1px solid var(--line); background: #e2e8f0; }
 
     /* Combo Builder */
     .combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -142,6 +158,8 @@
     .map-box { margin-top: 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; position: relative; cursor: pointer; }
     .map-box iframe { width: 100%; height: 230px; border: 0; display: block; }
     .map-box::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+    #landmarkStage.empty-lm { background: #f8fafc !important; border: 1px dashed #cbd5e1; min-height: 120px !important; display: flex; align-items: center; justify-content: center; }
+    #landmarkStage.empty-lm img { display: none !important; }
 
     /* Compare Bar */
     .compare-bar { position: fixed; left: 8px; right: 8px; bottom: 74px; z-index: 65; background: #131921; color: #fff; border: 2px solid var(--primary); border-radius: 16px; padding: 10px 12px; display: none; align-items: center; justify-content: space-between; gap: 8px; box-shadow: var(--shadow); }
@@ -196,6 +214,10 @@
     .row:last-child { border-bottom: none; }
     .qty-box { display: inline-flex; align-items: center; gap: 8px; }
     .qty-btn { min-width: 40px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #f1f5f9; font-weight: 900; cursor: pointer; padding: 0 10px; }
+
+    /* Safe Collapsible Stock Box */
+    details.stock-vault { border: 1px solid #cbd5e1; border-radius: 14px; background: #f8fafc; padding: 10px 12px; margin-top: 8px; }
+    details.stock-vault summary { cursor: pointer; font-weight: 900; color: #0f172a; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 
     /* PDP Modal */
     .pdp-modal { display: none; position: fixed; inset: 0; z-index: 120; background: #f8fafc; color: #0f172a; flex-direction: column; }
@@ -282,6 +304,7 @@
       <button class="btn-gold" id="searchBtn" type="button">Search</button>
       <button class="btn-ghost" id="clearBtn" type="button">Clear</button>
     </div>
+    <div class="search-suggest-bar" id="searchSuggestBar"></div>
   </header>
 
   <div class="mode-strip" id="modeStrip">
@@ -299,6 +322,8 @@
     <button class="filter-pill" data-filter="garage" data-i18n="fGarage">My Garage</button>
     <select id="sortSelect" class="filter-pill" style="margin-left:auto;">
       <option value="default">Sort: Featured</option>
+      <option value="top_rated">Sort: Top Rated ★</option>
+      <option value="most_loved">Sort: Most Loved ♥</option>
       <option value="az">Sort: A → Z</option>
       <option value="recent">Sort: Latest</option>
     </select>
@@ -355,7 +380,7 @@
           <button type="button" class="filter-pill" data-angle="side">Landmark</button>
         </div>
       </div>
-      <div id="landmarkStage" style="position:relative;border-radius:14px;overflow:hidden;background:#0f172a;min-height:220px;">
+      <div id="landmarkStage" style="position:relative;border-radius:14px;overflow:hidden;background:#f8fafc;min-height:120px;">
         <img id="landmarkImg" src="" alt="" style="width:100%;height:240px;object-fit:cover;display:block;cursor:pointer;" />
         <div id="landmarkCaption" style="position:absolute;left:10px;bottom:10px;background:rgba(9,13,22,0.85);color:#fff;padding:6px 12px;border-radius:10px;font-size:0.84rem;font-weight:800;"></div>
       </div>
@@ -432,7 +457,6 @@
         <button class="btn-sm btn-buy" id="pushCatalogBtn">🚀 লাইভ পুশ করুন</button>
       </div>
 
-      <!-- 5 Separate Social-Style Composer Tabs -->
       <div class="studio-tabs" id="studioTabs">
         <button type="button" class="studio-tab active" data-studio="card">📦 Catalog Card</button>
         <button type="button" class="studio-tab" data-studio="story">⭕ Story</button>
@@ -474,8 +498,18 @@
       <div class="rsg-box-grid" id="rsgLandmarkBoxes"></div>
       <div id="ownerLandmarkList" style="margin-top:8px;"></div>
 
-      <h4 style="margin-top:16px;color:#059669;">৩. সরাসরি ডিলিট ও স্টক কন্ট্রোল</h4>
-      <div id="ownerStockListBox" style="margin-top:6px;"></div>
+      <h4 style="margin-top:16px;color:#059669;">৩. পুরোনো স্টক লিস্ট (ভুল ডিলিট এড়াতে লক করা)</h4>
+      <details class="stock-vault" id="ownerStockVault">
+        <summary>
+          <span id="ownerStockVaultSummary">পুরোনো পোস্ট করা স্টক দেখুন / লুকান</span>
+          <span>▼</span>
+        </summary>
+        <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-sm btn-bag" id="toggleDeleteLockBtn" style="min-height:36px;">🔒 ডিলিট লক চালু</button>
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:800;">নতুন মাল পোস্ট করলে লিস্ট খোলা থাকবে না</span>
+        </div>
+        <div id="ownerStockListBox" style="margin-top:8px;"></div>
+      </details>
 
       <h4 style="margin-top:14px;color:#059669;">৪. পার্সোনাল বোর্ড ও মেনু</h4>
       <div class="grid-2">
@@ -602,6 +636,7 @@
     const POSTED_BOX_KEY = "rsg_posted_boxes_v1";
     const STORY_KEY = "rsg_story_slots_v1";
     const BILLING_KEY = "rsg_billing_items_v1";
+    const SAVED_META_KEY = "rsg_saved_meta_v1";
 
     const CATEGORY_ORDER = ["গাড়ির ডিজাইন", "স্টিকার", "হেডলাইট ও লাইট", "হেলমেট", "নম্বর প্লেট", "চাবি ও প্রিন্ট"];
     const CAT_EN = { "সব": "All", "গাড়ির ডিজাইন": "Car Wraps & Styling", "স্টিকার": "Bike Stickers & Skins", "হেডলাইট ও লাইট": "LED & Fog Lights", "হেলমেট": "Helmets & Seat Covers", "নম্বর প্লেট": "Number Plates", "চাবি ও প্রিন্ট": "Keys, Mugs & Print" };
@@ -610,6 +645,16 @@
       en: { toggle: "বাংলা", searchPh: "Search wraps, stickers, keys, plates, mugs...", search: "Search", clear: "Clear", pickup: "পছন্দ হলে চলে আসুন শক্তিপুর হাই স্কুল মোড়ে, রকি স্টিকার ঘরে!", navHome: "Home & Live Catalog", navSaved: "Saved Designs", navTokens: "Orders & Pickup Tokens", navProfile: "My Profile & Garage", fAll: "All Styles", fNew: "New Arrivals", fFit: "Shop Fitting", fCustom: "Custom Print", fGarage: "My Garage", comboTitle: "Build Your Ride Combo", comboBtn: "Add Combo to Bag", recentTitle: "Recently Viewed", feedTitle: "Live Feed, Likes & Comments", savedTitle: "Saved Designs", bagTitle: "Bag & Shop Pickup Token", tokensTitle: "My Pickup Tokens & Alerts", profileTitle: "My Profile & Garage", bHome: "Home", bSaved: "Saved", bBag: "Bag", bTokens: "Tokens", bProfile: "Profile", viewAll: "View All", garageMatch: "Garage Match" },
       bn: { toggle: "EN", searchPh: "গাড়ির ডিজাইন, স্টিকার, চাবি, নম্বর প্লেট খুঁজুন...", search: "খুঁজুন", clear: "সাফ", pickup: "পছন্দ হলে চলে আসুন শক্তিপুর হাই স্কুল মোড়ে, রকি স্টিকার ঘরে!", navHome: "হোম ও লাইভ স্টক", navSaved: "সেভড ডিজাইন", navTokens: "অর্ডার ও পিকআপ টোকেন", navProfile: "প্রোফাইল ও গ্যারেজ", fAll: "সব স্টাইল", fNew: "নতুন স্টক", fFit: "শপ ফিটিং", fCustom: "কাস্টম প্রিন্ট", fGarage: "আমার গ্যারেজ", comboTitle: "নিজের রাইড কম্বো বানান", comboBtn: "কম্বো ব্যাগে দিন", recentTitle: "সম্প্রতি দেখেছেন", feedTitle: "লাইভ পোস্ট, লাইক ও মন্তব্য", savedTitle: "সেভড ডিজাইন", bagTitle: "ব্যাগ ও পিকআপ টোকেন", tokensTitle: "আমার টোকেন ও অ্যালার্ট", profileTitle: "প্রোফাইল ও গ্যারেজ", bHome: "হোম", bSaved: "সেভড", bBag: "ব্যাগ", bTokens: "টোকেন", bProfile: "প্রোফাইল", viewAll: "সব দেখুন", garageMatch: "গ্যারেজ ম্যাচ" }
     };
+
+    const SEARCH_ALIASES = [
+      { keys: ["helmet", "helmat", "helmets", "halmet", "হেলমেট", "হেলমেত", "topi", "টুপি"], term: "হেলমেট", label: "Helmet / হেলমেট" },
+      { keys: ["sticker", "stikar", "stickar", "স্টিকার", "স্টিকার্স", "decal", "wrap", "র‍্যাপ"], term: "স্টিকার", label: "Sticker / স্টিকার" },
+      { keys: ["key", "chabi", "chabi cutting", "চাবি", "চাবি কাটিং"], term: "চাবি", label: "Key Cutting / চাবি" },
+      { keys: ["plate", "number", "number plate", "নম্বর প্লেট", "নাম্বার প্লেট", "punch"], term: "প্লেট", label: "Number Plate / নম্বর প্লেট" },
+      { keys: ["mug", "mog", "cup", "মগ", "কাপ", "tee", "tshirt", "গেঞ্জি"], term: "মগ", label: "Mug & Tee / মগ ও গেঞ্জি" },
+      { keys: ["light", "led", "fog", "লাইট", "হেডলাইট", "ফগ"], term: "লাইট", label: "LED & Fog / লাইট" },
+      { keys: ["car", "gadi", "গাড়ি", "গাড়ির ডিজাইন"], term: "গাড়ি", label: "Car Wrap / গাড়ির ডিজাইন" }
+    ];
 
     const RSG_SECTION_BOXES = [
       { logo: "🖼️", name: "হিরো ব্যানার", dest: "→ যাবে: ব্যানার স্লাইডার", cat: "গাড়ির ডিজাইন", ribbon: "ব্যানার", isBanner: true },
@@ -640,13 +685,13 @@
       side: { en: "Landmark", bn: "পাশের ল্যান্ডমার্ক" }
     };
 
-    const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#1e3a8a'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='28' y='28' width='160' height='38' rx='10' fill='#ff9900'/><text x='108' y='53' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='320' y='195' fill='#ffffff' font-size='32' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
+    const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#f8fafc'/><stop offset='100%' stop-color='#e2e8f0'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='28' y='28' width='120' height='36' rx='10' fill='#ff9900'/><text x='88' y='52' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='320' y='192' fill='#0f172a' font-size='30' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
     const FALLBACK_IMG = makeThumb("RSG", "Rocky Sticker Ghar");
     const STARTER_PRODUCTS = [
-      { id: "rsg-car-1", name: "Custom Car Wrap & Styling", cat: "গাড়ির ডিজাইন", ribbon: "New", desc: "Live shop fitting available.", photos: [makeThumb("WRAP", "Car Styling")], inStock: true },
-      { id: "rsg-light-1", name: "LED Headlight & Fog Lamps", cat: "হেডলাইট ও লাইট", ribbon: "Fitting", desc: "Fitted at Shaktipur High School More.", photos: [makeThumb("LED", "Fog Lights")], inStock: true },
-      { id: "rsg-decal-1", name: "Bike Vinyl Stickers & Skins", cat: "স্টিকার", ribbon: "Custom", desc: "Precision vinyl & skin cutting.", photos: [makeThumb("DECAL", "Bike Stickers")], inStock: true },
-      { id: "rsg-key-1", name: "Bike Keys, Mugs & Tee Print", cat: "চাবি ও প্রিন্ট", ribbon: "Pickup", desc: "Key cutting & custom sublimation.", photos: [makeThumb("PRINT", "Mugs & Keys")], inStock: true }
+      { id: "rsg-car-1", name: "Custom Car Wrap & Styling", cat: "গাড়ির ডিজাইন", ribbon: "New", desc: "Live shop fitting available.", photos: [makeThumb("WRAP", "Car Styling")], inStock: true, baseRating: 4.8, baseVotes: 24, baseLoves: 19 },
+      { id: "rsg-light-1", name: "LED Headlight & Fog Lamps", cat: "হেডলাইট ও লাইট", ribbon: "Fitting", desc: "Fitted at Shaktipur High School More.", photos: [makeThumb("LED", "Fog Lights")], inStock: true, baseRating: 4.7, baseVotes: 18, baseLoves: 14 },
+      { id: "rsg-decal-1", name: "Bike Vinyl Stickers & Skins", cat: "স্টিকার", ribbon: "Custom", desc: "Precision vinyl & skin cutting.", photos: [makeThumb("DECAL", "Bike Stickers")], inStock: true, baseRating: 4.9, baseVotes: 31, baseLoves: 27 },
+      { id: "rsg-key-1", name: "Bike Keys, Mugs & Tee Print", cat: "চাবি ও প্রিন্ট", ribbon: "Pickup", desc: "Key cutting & custom sublimation.", photos: [makeThumb("PRINT", "Mugs & Keys")], inStock: true, baseRating: 4.6, baseVotes: 15, baseLoves: 12 }
     ];
 
     const safeRead = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
@@ -702,10 +747,11 @@
     let liveProducts = [], promoBanners = [], socialPosts = safeRead("rsg_social_posts_cache", []), storySlots = safeRead(STORY_KEY, []), compareIds = [];
     let landmarkPhotos = safeRead(LANDMARK_KEY, []);
     let postedBoxes = safeRead(POSTED_BOX_KEY, {});
-    let activeAngle = "front", activeLandmarkIdx = 0, activeStudioMode = "card";
+    let activeAngle = "front", activeLandmarkIdx = 0, activeStudioMode = "card", deleteLockEnabled = true;
     let activeCat = "সব", activeFilter = "all", activeSort = "default", activePdpItem = null, selectedFit = "Shop Fitting", ownerUnlocked = false, deferredInstallPrompt = null;
     let activeViewerPhoto = null;
     let saved = safeRead("rsg_saved", []);
+    let savedMeta = safeRead(SAVED_META_KEY, {});
     let bag = safeRead("rsg_cart", []);
     let orders = safeRead("rsg_orders", []);
     let alerts = safeRead(ALERT_KEY, []);
@@ -809,6 +855,72 @@
     const readLoves = () => safeRead(LOVE_KEY, {});
     const readComments = () => safeRead(COMMENT_KEY, {});
     const readRatings = () => safeRead(RATE_KEY, {});
+
+    function getItemRatingStats(item) {
+      const ratings = readRatings();
+      const userRate = Number(ratings[String(item?.id || "")]?.score || 0);
+      const baseVotes = Number(item?.baseVotes || 12);
+      const baseSum = Number(item?.baseRating || 4.6) * baseVotes;
+      const totalVotes = baseVotes + (userRate ? 1 : 0);
+      const avg = totalVotes ? ((baseSum + userRate) / totalVotes).toFixed(1) : "0.0";
+      return { avg: Number(avg), avgText: avg, votes: totalVotes, userRate };
+    }
+
+    function getItemLoveStats(item) {
+      const loves = readLoves();
+      const isLoved = Boolean(loves[String(item?.id || "")]);
+      const count = Number(item?.baseLoves || 8) + (isLoved ? 1 : 0);
+      return { isLoved, count };
+    }
+
+    function recordSavedMeta(item) {
+      if (!item || !item.id) return;
+      savedMeta[String(item.id)] = {
+        id: String(item.id),
+        name: item.name || "RSG Item",
+        cat: normalizeCategory(item.cat),
+        photo: normalizeImage((item.photos && item.photos[0]) || item.photo)
+      };
+      safeWrite(SAVED_META_KEY, savedMeta);
+    }
+
+    /* Smart Fuzzy Search */
+    function resolveSmartQuery(raw) {
+      const qVal = String(raw || "").trim().toLowerCase();
+      if (!qVal) return { expanded: "", suggestions: [], didYouMean: "" };
+      const matchedAliases = SEARCH_ALIASES.filter(a =>
+        a.keys.some(k => qVal.includes(k) || k.includes(qVal) || levenshtein(qVal, k) <= 1)
+      );
+      const expanded = matchedAliases.length ? matchedAliases[0].term : qVal;
+      const didYouMean = matchedAliases.length && expanded !== qVal ? matchedAliases[0].label : "";
+      const suggestions = matchedAliases.slice(0, 4).map(a => a.label);
+      if (!suggestions.length) {
+        suggestions.push("Helmet / হেলমেট", "Sticker / স্টিকার", "Key / চাবি", "Number Plate / নম্বর প্লেট");
+      }
+      return { expanded, suggestions, didYouMean };
+    }
+    function levenshtein(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[a.length][b.length];
+    }
+    function renderSearchSuggestions() {
+      const raw = q.value.trim();
+      if (!raw) { searchSuggestBar.classList.remove("show"); searchSuggestBar.innerHTML = ""; return; }
+      const info = resolveSmartQuery(raw);
+      searchSuggestBar.innerHTML = `
+        ${info.didYouMean ? `<span>Did you mean:</span><button type="button" class="suggest-chip main" data-suggest-term="${escAttr(info.expanded)}">${escapeHtml(info.didYouMean)}</button>` : ""}
+        ${info.suggestions.map(s => `<button type="button" class="suggest-chip" data-suggest-term="${escAttr(s.split("/")[0].trim())}">${escapeHtml(s)}</button>`).join("")}
+      `;
+      searchSuggestBar.classList.add("show");
+    }
 
     function syncPhotoViewerUI() {
       if (!activeViewerPhoto) return;
@@ -915,6 +1027,7 @@
 
     function renderLandmarkSection() {
       const lang = currentLang === "bn" ? "bn" : "en";
+      const stage = document.getElementById("landmarkStage");
       document.querySelectorAll("#landmarkAngleTabs [data-angle]").forEach(btn => {
         const a = btn.dataset.angle;
         btn.classList.toggle("active", a === activeAngle);
@@ -923,11 +1036,19 @@
       const filtered = landmarkPhotos.filter(p => p.angle === activeAngle);
       const list = filtered.length ? filtered : landmarkPhotos;
       if (!list.length) {
-        landmarkImg.src = FALLBACK_IMG;
-        landmarkCaption.textContent = lang === "bn" ? "কন্ট্রোল প্যানেল থেকে ৪ দিকের ছবি দিন" : "Upload 4-angle shop photos in Owner Control";
+        stage.classList.add("empty-lm");
+        landmarkImg.removeAttribute("src");
+        landmarkCaption.style.position = "static";
+        landmarkCaption.style.background = "transparent";
+        landmarkCaption.style.color = "#475569";
+        landmarkCaption.textContent = lang === "bn" ? "শক্তিপুর হাই স্কুল মোড় • রকি স্টিকার ঘর" : "Shaktipur High School More • Pickup Only";
         landmarkThumbs.innerHTML = "";
         return;
       }
+      stage.classList.remove("empty-lm");
+      landmarkCaption.style.position = "absolute";
+      landmarkCaption.style.background = "rgba(9,13,22,0.82)";
+      landmarkCaption.style.color = "#fff";
       if (activeLandmarkIdx >= list.length) activeLandmarkIdx = 0;
       const cur = list[activeLandmarkIdx];
       landmarkImg.src = cur.photo;
@@ -968,9 +1089,11 @@
 
     function renderOwnerStockList() {
       const list = (liveProducts.length ? liveProducts : STARTER_PRODUCTS);
+      ownerStockVaultSummary.textContent = `পুরোনো স্টক লিস্ট (${list.length}টি আইটেম — লক করা)`;
+      toggleDeleteLockBtn.textContent = deleteLockEnabled ? "🔒 ডিলিট লক চালু" : "🔓 ডিলিট আনলক";
       ownerStockListBox.innerHTML = list.map((p, idx) => {
         const active = p.inStock !== false;
-        return `<div class="feed-comment-item"><div><strong>${escapeHtml(p.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(normalizeCategory(p.cat))})</span></div><div style="display:flex;gap:6px;"><button type="button" class="qty-btn" style="color:${active ? "#059669" : "#dc2626"};" data-toggle-stock="${idx}">${active ? "দেখাচ্ছে" : "লুকানো"}</button><button type="button" class="qty-btn" style="color:#dc2626;" data-del-stock="${idx}">🗑️ মুছুন</button></div></div>`;
+        return `<div class="feed-comment-item"><div><strong>${escapeHtml(p.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(normalizeCategory(p.cat))})</span></div><div style="display:flex;gap:6px;"><button type="button" class="qty-btn" style="color:${active ? "#059669" : "#dc2626"};" data-toggle-stock="${idx}">${active ? "দেখাচ্ছে" : "লুকানো"}</button><button type="button" class="qty-btn" style="color:${deleteLockEnabled ? "#94a3b8" : "#dc2626"};" data-del-stock="${idx}">${deleteLockEnabled ? "🔒" : "🗑️ মুছুন"}</button></div></div>`;
       }).join("");
     }
 
@@ -1018,20 +1141,23 @@
       const list = promoBanners.filter(b => b && b.active !== false);
       const use = list.length ? list : [{ tag: "PICKUP ONLY", title: fbCfg.customerTitle, desc: `${fbCfg.address} • Live Catalog`, targetCategory: "সব" }];
       posterRail.innerHTML = use.map(b => {
-        const bg = b.photo ? `background-image:linear-gradient(rgba(2,6,23,.45),rgba(2,6,23,.85)),url('${escAttr(normalizeImage(b.photo))}')` : "";
+        const bg = b.photo ? `background-image:linear-gradient(rgba(2,6,23,.38),rgba(2,6,23,.78)),url('${escAttr(normalizeImage(b.photo))}')` : "";
         return `<div class="hero-card" style="${bg}" data-cat="${escAttr(normalizeCategory(b.targetCategory || "সব"))}"><span class="hero-tag">${escapeHtml(b.tag || "RSG")}</span><div><div style="font-size:1.22rem;font-weight:900;">${escapeHtml(b.title || "")}</div><div style="font-size:0.9rem;opacity:.92;">${escapeHtml(b.desc || "")}</div></div></div>`;
       }).join("");
     }
 
     const pdpLookup = {};
     function renderProducts() {
-      const t = I18N[currentLang], qVal = q.value.trim().toLowerCase(), bikeKey = String(profile.bike || "").trim().toLowerCase();
+      renderSearchSuggestions();
+      const t = I18N[currentLang], rawQ = q.value.trim().toLowerCase(), bikeKey = String(profile.bike || "").trim().toLowerCase();
+      const smart = resolveSmartQuery(rawQ);
+      const qVal = smart.expanded || rawQ;
       const src = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
       let list = src.filter(p => {
         const cat = normalizeCategory(p.cat);
         if (!qVal && activeCat !== "সব" && cat !== activeCat) return false;
         const hay = `${p.name || ""} ${cat} ${CAT_EN[cat] || ""} ${p.desc || ""} ${p.ribbon || ""}`.toLowerCase();
-        if (qVal && !hay.includes(qVal)) return false;
+        if (qVal && !hay.includes(qVal) && !hay.includes(rawQ)) return false;
         const rib = String(p.ribbon || "").toLowerCase();
         return (
           activeFilter === "all" ||
@@ -1043,6 +1169,8 @@
       });
       if (activeSort === "az") list = [...list].sort((a, b) => String(a.name).localeCompare(String(b.name)));
       if (activeSort === "recent") list = [...list].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      if (activeSort === "top_rated") list = [...list].sort((a, b) => getItemRatingStats(b).avg - getItemRatingStats(a).avg);
+      if (activeSort === "most_loved") list = [...list].sort((a, b) => getItemLoveStats(b).count - getItemLoveStats(a).count);
 
       if (!list.length) {
         categorySectionsContainer.innerHTML = `<section class="section"><div class="empty-state-box"><h4>${currentLang === "bn" ? "এই নামে বা ক্যাটাগরিতে কোনো মাল পাওয়া যায়নি" : "No matching item found"}</h4><p>${currentLang === "bn" ? `"${escapeHtml(q.value || catLabel(activeCat))}" এখন লিস্টে নেই। অন্য ক্যাটাগরি দেখুন বা সব দেখুন।` : `No match for "${escapeHtml(q.value || catLabel(activeCat))}".`}</p><button type="button" class="btn-sm btn-buy" id="resetEmptyFilterBtn">${currentLang === "bn" ? "সব দেখুন" : "Show All"}</button></div></section>`;
@@ -1061,7 +1189,8 @@
       const cats = [...CATEGORY_ORDER.filter(c => grouped[c]?.length), ...Object.keys(grouped).filter(c => !CATEGORY_ORDER.includes(c))];
       categorySectionsContainer.innerHTML = cats.map(cat => `<section class="section"><div class="sec-head"><h3>${escapeHtml(catLabel(cat))}</h3><button class="link-btn" data-cat="${escAttr(cat)}">${grouped[cat].length} • ${t.viewAll}</button></div><div class="prod-grid">${grouped[cat].map(({ p, key }) => {
         const img = normalizeImage((p.photos && p.photos[0]) || p.photo), isSaved = saved.includes(String(p.id)), isCmp = compareIds.includes(String(p.id)), isMatch = bikeKey && `${p.name} ${p.desc || ""}`.toLowerCase().includes(bikeKey);
-        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(img)}" alt="" loading="lazy" data-open-pdp="${escAttr(key)}" /><button class="wish-fab" data-wish-id="${escAttr(p.id)}"><svg class="svg-ico ${isSaved ? "fill" : ""}" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-9.2-9.2C1.2 7.8 3.6 4.5 7.2 4.5c2.1 0 3.7 1.1 4.8 2.5 1.1-1.4 2.7-2.5 4.8-2.5 3.6 0 6 3.3 4.4 6.8-2.2 4.7-9.2 9.2-9.2 9.2z"/></svg></button><button class="cmp-fab ${isCmp ? "active" : ""}" data-cmp-id="${escAttr(p.id)}">${isCmp ? "✓ CMP" : "+ CMP"}</button></div><div class="card-body"><div class="card-title" data-open-pdp="${escAttr(key)}">${escapeHtml(p.name)}</div><div class="meta-row">${isMatch ? `<span class="pill-match">${t.garageMatch}</span>` : `<span class="pill-cat">${escapeHtml(catLabel(cat))}</span>`}</div></div></div>`;
+        const rStat = getItemRatingStats(p), lStat = getItemLoveStats(p);
+        return `<div class="card"><div class="card-img-wrap">${p.ribbon ? `<span class="ribbon">${escapeHtml(p.ribbon)}</span>` : ""}<img src="${escAttr(img)}" alt="" loading="lazy" data-open-pdp="${escAttr(key)}" /><button class="wish-fab ${lStat.isLoved ? "loved" : ""}" data-love-id="${escAttr(p.id)}">♥ ${lStat.count}</button><button class="cmp-fab ${isCmp ? "active" : ""}" data-cmp-id="${escAttr(p.id)}">${isCmp ? "✓ CMP" : "+ CMP"}</button></div><div class="card-body"><div class="card-title" data-open-pdp="${escAttr(key)}">${escapeHtml(p.name)}</div><div class="meta-row"><span class="rating-badge">★ ${rStat.avgText} (${rStat.votes})</span><span class="love-badge">♥ ${lStat.count}</span>${isMatch ? `<span class="pill-match">${t.garageMatch}</span>` : `<span class="pill-cat">${escapeHtml(catLabel(cat))}</span>`}</div><div class="quick-rate-row">${[1,2,3,4,5].map(n => `<button type="button" class="mini-star ${rStat.userRate >= n ? "active" : ""}" data-card-rate="${escAttr(p.id)}__${n}">${n}★</button>`).join("")}<button type="button" class="mini-star" data-wish-id="${escAttr(p.id)}">${isSaved ? "Saved ✓" : "Save"}</button></div></div></div>`;
       }).join("")}</div></section>`).join("");
       categorySectionsContainer.querySelectorAll("img").forEach(setFallbackImg);
       renderComboBuilder();
@@ -1075,20 +1204,21 @@
     }
 
     function renderSocialFeed() {
-      const likesMap = readLikes(), commentsMap = readComments(), qVal = q.value.trim().toLowerCase();
+      const likesMap = readLikes(), commentsMap = readComments(), rawQ = q.value.trim().toLowerCase();
+      const qVal = resolveSmartQuery(rawQ).expanded || rawQ;
       const stockItems = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
       const autoPosts = stockItems.map(item => ({ id: "stock_" + item.id, category: normalizeCategory(item.cat), caption: currentLang === "en" ? `${item.name} — Shop Pickup` : `${item.name} — দোকানে পিকআপ`, imageUrl: normalizeImage((item.photos && item.photos[0]) || item.photo), likes: Number(item.likes || 0) }));
       const combined = [...socialPosts, ...autoPosts].filter(p => {
         const cat = normalizeCategory(p.category);
         const catOk = qVal ? true : (activeCat === "সব" || cat === activeCat);
         const hay = `${p.caption || ""} ${cat} ${CAT_EN[cat] || ""}`.toLowerCase();
-        const qOk = !qVal || hay.includes(qVal);
+        const qOk = !qVal || hay.includes(qVal) || hay.includes(rawQ);
         return catOk && qOk;
       });
       socialFeedCount.textContent = currentLang === "bn" ? `পোস্ট করা আছে: ${combined.length}` : `Posted: ${combined.length}`;
       socialFeedList.innerHTML = combined.map(p => {
         const pid = String(p.id), liked = Boolean(likesMap[pid]), count = Number(p.likes || 0) + (liked ? 1 : 0), cs = commentsMap[pid] || [], cat = normalizeCategory(p.category);
-        return `<article class="feed-card"><div class="feed-top"><span class="feed-badge">${escapeHtml(catLabel(cat))}</span><span class="feed-date">✓ পোস্ট করা আছে</span></div><img class="feed-media" src="${escAttr(normalizeImage(p.imageUrl))}" alt="" loading="lazy" data-view-photo="${escAttr(normalizeImage(p.imageUrl))}" data-like-id="${escAttr(pid)}" data-base-likes="${count - (liked ? 1 : 0)}" /><div style="font-weight:800;">${escapeHtml(p.caption)}</div><div class="feed-actions"><button type="button" class="feed-btn ${liked ? "liked" : ""}" data-feed-like="${escAttr(pid)}">♥ ${count}</button><button type="button" class="feed-btn primary" data-feed-token="${escAttr(p.caption)}">${currentLang === "en" ? "Pickup Token" : "পিকআপ টোকেন"}</button></div><div class="feed-comments">${cs.slice(-3).map(c => `<div class="feed-comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`).join("")}<form class="feed-comment-form" data-comment-form="${escAttr(pid)}"><input type="text" placeholder="${currentLang === "en" ? "Write a comment..." : "মন্তব্য লিখুন..."}" required /><button type="submit" class="btn-sm btn-bag" style="min-height:36px;">${currentLang === "en" ? "Post" : "পাঠান"}</button></form></div></article>`;
+        return `<article class="feed-card"><div class="feed-top"><span class="feed-badge">${escapeHtml(catLabel(cat))}</span><span class="feed-date">✓ পোস্ট করা আছে</span></div><img class="feed-media" src="${escAttr(normalizeImage(p.imageUrl))}" alt="" loading="lazy" data-view-photo="${escAttr(normalizeImage(p.imageUrl))}" data-like-id="${escAttr(pid)}" data-base-likes="${count - (liked ? 1 : 0)}" /><div style="font-weight:800;">${escapeHtml(p.caption)}</div><div class="feed-actions"><button type="button" class="feed-btn ${liked ? "liked" : ""}" data-feed-like="${escAttr(pid)}">♥ ${count}</button><button type="button" class="feed-btn primary" data-feed-token="${escAttr(p.caption)}" data-feed-photo="${escAttr(normalizeImage(p.imageUrl))}">${currentLang === "en" ? "Pickup Token" : "পিকআপ টোকেন"}</button></div><div class="feed-comments">${cs.slice(-3).map(c => `<div class="feed-comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`).join("")}<form class="feed-comment-form" data-comment-form="${escAttr(pid)}"><input type="text" placeholder="${currentLang === "en" ? "Write a comment..." : "মন্তব্য লিখুন..."}" required /><button type="submit" class="btn-sm btn-bag" style="min-height:36px;">${currentLang === "en" ? "Post" : "পাঠান"}</button></form></div></article>`;
       }).join("");
       socialFeedList.querySelectorAll("img").forEach(setFallbackImg);
     }
@@ -1107,25 +1237,38 @@
     }
 
     function renderWishlist() {
-      const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS, items = src.filter(p => saved.includes(String(p.id)));
-      wishlistBox.innerHTML = items.length ? items.map(p => `<div class="row"><strong>${escapeHtml(p.name)}</strong><button class="btn-sm btn-bag" data-add-id="${escAttr(p.id)}">Add to Bag</button></div>`).join("") : "No saved designs yet.";
+      const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
+      const items = saved.map(id => src.find(p => String(p.id) === String(id)) || savedMeta[String(id)] || { id, name: "Saved Design", cat: "স্টিকার", photo: FALLBACK_IMG });
+      wishlistBox.innerHTML = items.length ? items.map(p => {
+        const img = normalizeImage((p.photos && p.photos[0]) || p.photo);
+        return `<div class="row"><div style="display:flex;align-items:center;gap:10px;"><img class="list-thumb" src="${escAttr(img)}" alt="" /><div><strong>${escapeHtml(p.name)}</strong><div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(catLabel(normalizeCategory(p.cat)))}</div></div></div><button class="btn-sm btn-bag" data-add-id="${escAttr(p.id)}">Add to Bag</button></div>`;
+      }).join("") : "No saved designs yet.";
+      wishlistBox.querySelectorAll("img").forEach(setFallbackImg);
     }
 
     function addBag(item, fit = "Shop Fitting") {
       if (!item) return;
+      const photo = normalizeImage(item.photo || (item.photos && item.photos[0]));
       const key = item.id + "__" + fit, ex = bag.find(x => x.key === key);
-      if (ex) ex.qty += 1; else bag.push({ key, id: item.id, name: item.name, fit, qty: 1 });
+      if (ex) { ex.qty += 1; if (!ex.photo) ex.photo = photo; }
+      else bag.push({ key, id: item.id, name: item.name, fit, qty: 1, photo });
       safeWrite("rsg_cart", bag); renderBadges(); showToast(currentLang === "en" ? "Added to Bag" : "ব্যাগে যুক্ত হয়েছে");
     }
 
     function renderBag() {
       if (!bag.length) { bagBox.innerHTML = "Your bag is empty."; checkoutForm.style.display = "none"; return; }
-      bagBox.innerHTML = bag.map(x => `<div class="row"><div><strong>${escapeHtml(x.name)}</strong><div style="font-size:0.85rem;color:var(--muted);">${escapeHtml(x.fit)}</div></div><div class="qty-box"><button class="qty-btn" data-qty="${escAttr(x.key)}" data-d="-1">-</button><strong>${x.qty}</strong><button class="qty-btn" data-qty="${escAttr(x.key)}" data-d="1">+</button></div></div>`).join("");
+      bagBox.innerHTML = bag.map(x => `<div class="row"><div style="display:flex;align-items:center;gap:10px;"><img class="list-thumb" src="${escAttr(normalizeImage(x.photo))}" alt="" /><div><strong>${escapeHtml(x.name)}</strong><div style="font-size:0.85rem;color:var(--muted);">${escapeHtml(x.fit)}</div></div></div><div class="qty-box"><button class="qty-btn" data-qty="${escAttr(x.key)}" data-d="-1">-</button><strong>${x.qty}</strong><button class="qty-btn" data-qty="${escAttr(x.key)}" data-d="1">+</button></div></div>`).join("");
+      bagBox.querySelectorAll("img").forEach(setFallbackImg);
       checkoutForm.style.display = "block"; chkName.value = profile.name || ""; chkPhone.value = profile.phone || "";
     }
 
     function renderOrders() {
-      ordersBox.innerHTML = orders.length ? orders.map(o => `<div class="row"><div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.84rem;color:var(--ok);">${escapeHtml(o.token)} • Pickup Ready</div></div></div>`).join("") : "No pickup tokens yet.";
+      ordersBox.innerHTML = orders.length ? orders.map(o => {
+        const snap = Array.isArray(o.itemsSnapshot) ? o.itemsSnapshot : [];
+        const thumbs = snap.slice(0, 3).map(it => `<img class="list-thumb" src="${escAttr(normalizeImage(it.photo))}" alt="" />`).join("");
+        return `<div class="row"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${thumbs}<div><strong>${escapeHtml(o.name)}</strong><div style="font-size:0.84rem;color:var(--ok);">${escapeHtml(o.token)} • Pickup Ready</div></div></div></div>`;
+      }).join("") : "No pickup tokens yet.";
+      ordersBox.querySelectorAll("img").forEach(setFallbackImg);
       alertsBox.innerHTML = alerts.length ? alerts.map(a => `<div class="row"><span>${escapeHtml(a)}</span><span class="pill-match">Alert On</span></div>`).join("") : "No alerts set.";
     }
 
@@ -1242,7 +1385,7 @@
           customBoards[Number(boardIdx)].photos.unshift(img);
           safeWrite(CUSTOM_BOARDS_KEY, customBoards);
         } else {
-          liveProducts = [{ id, name: label, cat, ribbon: ribbon || "নতুন", desc: `${label} — Shop Pickup`, photos: [img], inStock: true, createdAt: Date.now() }, ...(liveProducts.length ? liveProducts : STARTER_PRODUCTS)];
+          liveProducts = [{ id, name: label, cat, ribbon: ribbon || "নতুন", desc: `${label} — Shop Pickup`, photos: [img], inStock: true, createdAt: Date.now(), baseRating: 4.8, baseVotes: 5, baseLoves: 4 }, ...(liveProducts.length ? liveProducts : STARTER_PRODUCTS)];
         }
       }
       safeWrite(POSTED_BOX_KEY, postedBoxes);
@@ -1264,7 +1407,7 @@
       if (ownerUnlocked) { syncAdminEditors(); renderOwnerStockList(); }
     });
 
-    /* Pull-to-Replace Gesture (passive listeners, no text banner) */
+    /* Pull-to-Replace Gesture */
     let ptrStartY = 0, ptrStartX = 0, ptrActive = false, ptrReady = false, ptrBusy = false;
     function getScrollTopNow() { return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
     function resetPtrUI() { ptrActive = false; ptrReady = false; if (!ptrBusy) { ptrIndicator.classList.remove("show"); ptrIndicator.style.transform = "translate(-50%, -70px) rotate(0deg)"; } }
@@ -1355,12 +1498,18 @@
       }
     });
 
+    toggleDeleteLockBtn.onclick = () => {
+      deleteLockEnabled = !deleteLockEnabled;
+      renderOwnerStockList();
+      showToast(deleteLockEnabled ? "ডিলিট লক চালু হয়েছে" : "ডিলিট আনলক হয়েছে");
+    };
+
     comboSticker.onchange = comboLight.onchange = comboExtra.onchange = syncComboTags;
     rsgMapBox.addEventListener("click", e => { if (e.target.closest("a")) return; window.open(LOCKED_MAPS_URL, "_blank", "noopener"); });
 
     function toggleLang() { currentLang = currentLang === "en" ? "bn" : "en"; localStorage.setItem(LANG_KEY, currentLang); applyLanguageUI(); applyBrandHeader(); renderCatTabs(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); }
     langToggleBtn.onclick = profileLangBtn.onclick = toggleLang;
-    comboTokenBtn.onclick = () => { syncComboTags(); addBag({ id: "combo_" + Date.now(), name: `Combo: ${comboSticker.value} + ${comboLight.value} + ${comboExtra.value}` }, profile.bike || "Shop Fitting"); goTab("bag"); renderBag(); };
+    comboTokenBtn.onclick = () => { syncComboTags(); addBag({ id: "combo_" + Date.now(), name: `Combo: ${comboSticker.value} + ${comboLight.value} + ${comboExtra.value}`, photo: FALLBACK_IMG }, profile.bike || "Shop Fitting"); goTab("bag"); renderBag(); };
     openCompareBtn.onclick = () => { const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS; alert("Compare:\n" + compareIds.map(id => src.find(p => String(p.id) === String(id))).filter(Boolean).map(p => `• ${p.name}`).join("\n")); };
     clearCompareBtn.onclick = () => { compareIds = []; compareBar.classList.remove("show"); renderProducts(); };
     drawerOpenBtn.onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
@@ -1376,6 +1525,7 @@
       navigator.clipboard?.writeText(dump).then(() => showToast("JSON ব্যাকআপ কপি হয়েছে")).catch(() => { adminItemsJson.value = dump; showToast("নিচের বক্সে ব্যাকআপ দেওয়া হয়েছে"); });
     };
     clearLocalPhotosBtn.onclick = async () => {
+      if (!confirm("লোকাল সব ছবি রিসেট করবেন?")) return;
       storySlots = []; socialPosts = []; landmarkPhotos = []; postedBoxes = {};
       safeWrite(STORY_KEY, []); safeWrite("rsg_social_posts_cache", []); safeWrite(LANDMARK_KEY, []); safeWrite(POSTED_BOX_KEY, {});
       try { const db = await openRsgPhotoDB(); db.transaction("photos", "readwrite").objectStore("photos").clear(); } catch (_) {}
@@ -1399,15 +1549,26 @@
     sortSelect.onchange = () => { activeSort = sortSelect.value; renderProducts(); };
     fontBtn.onclick = () => document.documentElement.classList.toggle("ultra-font");
     saveProfileBtn.onclick = () => { profile = { name: custName.value.trim(), phone: custPhone.value.trim(), bike: custBike.value.trim(), city: custCity.value.trim() }; safeWrite("rsg_profile", profile); renderProducts(); showToast("Profile & Garage saved"); };
-    checkoutBtn.onclick = () => { if (!bag.length) return; const token = "RSG-" + String(Date.now()).slice(-6); orders.unshift({ token, name: bag.map(x => `${x.name} x${x.qty}`).join(", ") }); safeWrite("rsg_orders", orders); bag = []; safeWrite("rsg_cart", []); renderBadges(); goTab("orders"); renderOrders(); showToast(`Token ${token}`); };
-    reqSubmitBtn.onclick = () => { if (!reqNote.value.trim()) return; const token = "REQ-" + String(Date.now()).slice(-6); orders.unshift({ token, name: "Custom: " + reqNote.value.trim().slice(0, 45) }); safeWrite("rsg_orders", orders); reqNote.value = ""; reqMsg.textContent = `Token: ${token}`; renderOrders(); };
+    checkoutBtn.onclick = () => {
+      if (!bag.length) return;
+      const token = "RSG-" + String(Date.now()).slice(-6);
+      const snap = bag.map(x => ({ name: x.name, qty: x.qty, photo: normalizeImage(x.photo) }));
+      orders.unshift({ token, name: bag.map(x => `${x.name} x${x.qty}`).join(", "), itemsSnapshot: snap });
+      safeWrite("rsg_orders", orders); bag = []; safeWrite("rsg_cart", []); renderBadges(); goTab("orders"); renderOrders(); showToast(`Token ${token}`);
+    };
+    reqSubmitBtn.onclick = () => {
+      if (!reqNote.value.trim()) return;
+      const token = "REQ-" + String(Date.now()).slice(-6);
+      orders.unshift({ token, name: "Custom: " + reqNote.value.trim().slice(0, 45), itemsSnapshot: [{ name: reqNote.value.trim(), photo: FALLBACK_IMG }] });
+      safeWrite("rsg_orders", orders); reqNote.value = ""; reqMsg.textContent = `Token: ${token}`; renderOrders();
+    };
     pdpCloseBtn.onclick = () => pdpModal.classList.remove("open");
     pdpSlide.onclick = () => { if (activePdpItem?.photos?.[0]) openFullscreenPhoto(activePdpItem.photos[0], "pdp_" + activePdpItem.id, 0); };
     pvCloseBtn.onclick = () => photoViewer.classList.remove("open");
     pvLikeBtn.onclick = () => { if (!activeViewerPhoto) return; const m = readLikes(); m[activeViewerPhoto.likeId] = !m[activeViewerPhoto.likeId]; safeWrite(LIKE_KEY, m); syncPhotoViewerUI(); renderSocialFeed(); };
-    pvLoveBtn.onclick = () => { if (!activeViewerPhoto) return; const m = readLoves(); m[activeViewerPhoto.likeId] = !m[activeViewerPhoto.likeId]; safeWrite(LOVE_KEY, m); syncPhotoViewerUI(); };
+    pvLoveBtn.onclick = () => { if (!activeViewerPhoto) return; const m = readLoves(); m[activeViewerPhoto.likeId] = !m[activeViewerPhoto.likeId]; safeWrite(LOVE_KEY, m); syncPhotoViewerUI(); renderProducts(); };
     document.querySelectorAll("#pvRatingGroup [data-pv-rate]").forEach(btn => {
-      btn.onclick = () => { if (!activeViewerPhoto) return; const m = readRatings(); m[activeViewerPhoto.likeId] = { score: Number(btn.dataset.pvRate) }; safeWrite(RATE_KEY, m); syncPhotoViewerUI(); showToast(`★ ${btn.dataset.pvRate}/5`); };
+      btn.onclick = () => { if (!activeViewerPhoto) return; const m = readRatings(); m[activeViewerPhoto.likeId] = { score: Number(btn.dataset.pvRate) }; safeWrite(RATE_KEY, m); syncPhotoViewerUI(); renderProducts(); showToast(`★ ${btn.dataset.pvRate}/5`); };
     });
     pdpShareBtn.onclick = async () => { if (!activePdpItem) return; const txt = `${activePdpItem.name} — ${fbCfg.customerTitle}`; if (navigator.share) { try { await navigator.share({ title: activePdpItem.name, text: txt, url: location.href }); } catch (_) {} } else { navigator.clipboard?.writeText(txt); showToast("Copied"); } };
     pdpAlertBtn.onclick = () => { if (!activePdpItem) return; if (!alerts.includes(activePdpItem.name)) { alerts.unshift(activePdpItem.name); safeWrite(ALERT_KEY, alerts); } showToast("Shop alert saved"); };
@@ -1424,25 +1585,48 @@
     });
 
     document.addEventListener("click", e => {
+      const sug = e.target.closest("[data-suggest-term]"); if (sug) { q.value = sug.dataset.suggestTerm; runSearchNow(); return; }
       const openPdpEl = e.target.closest("[data-open-pdp]"); if (openPdpEl) { const item = pdpLookup[openPdpEl.dataset.openPdp]; if (item) openPdp(item); return; }
       const pv = e.target.closest("[data-view-photo]"); if (pv) { openFullscreenPhoto(pv.dataset.viewPhoto, pv.dataset.likeId || "photo", pv.dataset.baseLikes || 0, pv.dataset.baseLoves || 0); return; }
-      const rate = e.target.closest("[data-rate]"); if (rate && activePdpItem) { const m = readRatings(); m[String(activePdpItem.id)] = { score: Number(rate.dataset.rate) }; safeWrite(RATE_KEY, m); renderPdpRating(activePdpItem.id); showToast(`★ ${rate.dataset.rate}/5`); return; }
+      const cardRate = e.target.closest("[data-card-rate]"); if (cardRate) { const [pid, n] = cardRate.dataset.cardRate.split("__"); const m = readRatings(); m[String(pid)] = { score: Number(n) }; safeWrite(RATE_KEY, m); renderProducts(); showToast(`★ ${n}/5 রেটিং দেওয়া হয়েছে`); return; }
+      const loveBtn = e.target.closest("[data-love-id]"); if (loveBtn) { const id = String(loveBtn.dataset.loveId); const m = readLoves(); m[id] = !m[id]; safeWrite(LOVE_KEY, m); renderProducts(); showToast(m[id] ? "♥ লাভ দেওয়া হয়েছে" : "লাভ সরানো হয়েছে"); return; }
+      const rate = e.target.closest("[data-rate]"); if (rate && activePdpItem) { const m = readRatings(); m[String(activePdpItem.id)] = { score: Number(rate.dataset.rate) }; safeWrite(RATE_KEY, m); renderPdpRating(activePdpItem.id); renderProducts(); showToast(`★ ${rate.dataset.rate}/5`); return; }
       const ang = e.target.closest("#landmarkAngleTabs [data-angle]"); if (ang) { activeAngle = ang.dataset.angle; activeLandmarkIdx = 0; renderLandmarkSection(); return; }
       const lmTh = e.target.closest("[data-lm-idx]"); if (lmTh) { activeLandmarkIdx = Number(lmTh.dataset.lmIdx); renderLandmarkSection(); return; }
-      const delLm = e.target.closest("[data-del-lm]"); if (delLm) { landmarkPhotos.splice(Number(delLm.dataset.delLm), 1); safeWrite(LANDMARK_KEY, landmarkPhotos); renderLandmarkSection(); return; }
-      const delB = e.target.closest("[data-del-board]"); if (delB) { customBoards.splice(Number(delB.dataset.delBoard), 1); safeWrite(CUSTOM_BOARDS_KEY, customBoards); renderCustomBoards(); return; }
+      const delLm = e.target.closest("[data-del-lm]"); if (delLm) { if (!confirm("এই ছবিটি মুছবেন?")) return; landmarkPhotos.splice(Number(delLm.dataset.delLm), 1); safeWrite(LANDMARK_KEY, landmarkPhotos); renderLandmarkSection(); return; }
+      const delB = e.target.closest("[data-del-board]"); if (delB) { if (!confirm("এই বোর্ডটি মুছবেন?")) return; customBoards.splice(Number(delB.dataset.delBoard), 1); safeWrite(CUSTOM_BOARDS_KEY, customBoards); renderCustomBoards(); return; }
       const flt = e.target.closest("[data-filter]"); if (flt) { activeFilter = flt.dataset.filter; document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === flt)); renderProducts(); return; }
       const cmp = e.target.closest("[data-cmp-id]"); if (cmp) { const id = String(cmp.dataset.cmpId); if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id); else if (compareIds.length < 3) compareIds.push(id); else return showToast("Max 3 items"); compareCount.textContent = `Compare (${compareIds.length}/3)`; compareBar.classList.toggle("show", compareIds.length >= 2); renderProducts(); return; }
       const tab = e.target.closest("[data-tab]"); if (tab) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); goTab(tab.dataset.tab); return; }
       const cat = e.target.closest("[data-cat]"); if (cat) { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); activeCat = normalizeCategory(cat.dataset.cat); goTab("home"); renderCatTabs(); renderPosters(); renderProducts(); renderSocialFeed(); return; }
-      const wish = e.target.closest("[data-wish-id]"); if (wish) { const id = String(wish.dataset.wishId); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; safeWrite("rsg_saved", saved); renderBadges(); renderProducts(); return; }
+      const wish = e.target.closest("[data-wish-id]"); if (wish) {
+        const id = String(wish.dataset.wishId);
+        const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
+        const found = src.find(x => String(x.id) === id);
+        if (found) recordSavedMeta(found);
+        saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
+        safeWrite("rsg_saved", saved); renderBadges(); renderProducts();
+        showToast(saved.includes(id) ? "Saved ✓" : "Removed");
+        return;
+      }
       const fit = e.target.closest("[data-fit]"); if (fit) { selectedFit = fit.dataset.fit; document.querySelectorAll("#fitChips .choice-chip").forEach(x => x.classList.toggle("active", x === fit)); return; }
       const like = e.target.closest("[data-feed-like]"); if (like) { const m = readLikes(), id = like.dataset.feedLike; m[id] = !m[id]; safeWrite(LIKE_KEY, m); renderSocialFeed(); return; }
-      const tok = e.target.closest("[data-feed-token]"); if (tok) { addBag({ id: "feed_" + Date.now(), name: tok.dataset.feedToken }); goTab("bag"); renderBag(); return; }
-      const addId = e.target.closest("[data-add-id]"); if (addId) { const p = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).find(x => String(x.id) === String(addId.dataset.addId)); if (p) { addBag(p); goTab("bag"); renderBag(); } return; }
+      const tok = e.target.closest("[data-feed-token]"); if (tok) { addBag({ id: "feed_" + Date.now(), name: tok.dataset.feedToken, photo: tok.dataset.feedPhoto || FALLBACK_IMG }); goTab("bag"); renderBag(); return; }
+      const addId = e.target.closest("[data-add-id]"); if (addId) {
+        const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
+        const p = src.find(x => String(x.id) === String(addId.dataset.addId)) || savedMeta[String(addId.dataset.addId)];
+        if (p) { addBag(p); goTab("bag"); renderBag(); }
+        return;
+      }
       const qty = e.target.closest("[data-qty]"); if (qty) { bag = bag.map(x => x.key === qty.dataset.qty ? { ...x, qty: x.qty + Number(qty.dataset.d) } : x).filter(x => x.qty > 0); safeWrite("rsg_cart", bag); renderBadges(); renderBag(); return; }
       const togS = e.target.closest("[data-toggle-stock]"); if (togS) { const idx = Number(togS.dataset.toggleStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); if (base[idx]) { base[idx].inStock = !(base[idx].inStock !== false); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); } return; }
-      const delS = e.target.closest("[data-del-stock]"); if (delS) { const idx = Number(delS.dataset.delStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); base.splice(idx, 1); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); return; }
+      const delS = e.target.closest("[data-del-stock]"); if (delS) {
+        if (deleteLockEnabled) { showToast("আগে 🔓 ডিলিট আনলক করুন"); return; }
+        const idx = Number(delS.dataset.delStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem);
+        if (!base[idx] || !confirm(`"${base[idx].name}" সত্যিই মুছবেন?`)) return;
+        base.splice(idx, 1); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed();
+        return;
+      }
       const delC = e.target.closest("[data-del-comment]"); if (delC) { const [pid, idx] = delC.dataset.delComment.split("__"), m = readComments(); if (m[pid]) { m[pid].splice(Number(idx), 1); safeWrite(COMMENT_KEY, m); renderSocialFeed(); renderOwnerComments(); } }
     });
 
