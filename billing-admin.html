@@ -38,8 +38,8 @@
       <div class="status" id="statusMsg">রেডি • আনলিমিটেড আইটেম ও লাইভ প্রিভিউ</div>
     </div>
     <div class="bar-actions">
-      <button class="btn-teal" id="exportJsonBtn">JSON কপি</button>
-      <button class="btn-ok" id="pushLiveBtn">লাইভ পুশ করুন</button>
+      <button class="btn-teal" id="exportJsonBtn" type="button">JSON কপি</button>
+      <button class="btn-ok" id="pushLiveBtn" type="button">লাইভ পুশ করুন</button>
     </div>
   </header>
 
@@ -85,8 +85,8 @@
         <textarea id="pDesc" rows="2" placeholder="শক্তিপুর হাই স্কুল মোড়ে ফিটিং ও পিকআপ তথ্য"></textarea>
       </div>
       <div class="bar-actions">
-        <button class="btn-ok" id="addItemBtn">+ লিস্টে যোগ করুন (আনলিমিটেড)</button>
-        <button id="clearFormBtn">ফর্ম খালি করুন</button>
+        <button class="btn-ok" id="addItemBtn" type="button">+ লিস্টে যোগ করুন (আনলিমিটেড)</button>
+        <button id="clearFormBtn" type="button">ফর্ম খালি করুন</button>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
@@ -99,7 +99,7 @@
     <section class="pane">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="font-size:17px;">কাস্টমার অ্যাপ লাইভ স্ক্রিন</h2>
-        <button id="reloadFrameBtn">স্ক্রিন রিফ্রেশ</button>
+        <button id="reloadFrameBtn" type="button">স্ক্রিন রিফ্রেশ</button>
       </div>
       <iframe id="liveFrame" class="preview-frame" src="./index.html"></iframe>
     </section>
@@ -114,21 +114,51 @@
 
     const $ = id => document.getElementById(id);
     const setStatus = t => { $("statusMsg").textContent = t; };
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    async function compressFile(file, maxW = 480, quality = 0.55) {
+      const raw = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+      const img = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = raw;
+      });
+      const scale = Math.min(1, maxW / Math.max(img.width || maxW, img.height || maxW));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+      canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    function saveItemsLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {
+        setStatus("লোকাল স্টোরেজ ভরে গেছে — পুরোনো ছবি কমান");
+      }
+    }
 
     function renderList() {
       const q = $("filterInput").value.trim().toLowerCase();
       const filtered = items.filter(x => !q || (x.name || "").toLowerCase().includes(q) || (x.cat || "").toLowerCase().includes(q));
       $("itemCount").textContent = String(items.length);
-      $("itemList").innerHTML = filtered.length ? filtered.map((x, i) => `
+      $("itemList").innerHTML = filtered.length ? filtered.map(x => `
         <div class="item-row">
           <div style="display:flex;gap:10px;align-items:center;min-width:0;">
-            <img class="thumb" src="${x.photos?.[0] || ""}" alt="" />
+            <img class="thumb" src="${esc(x.photos?.[0] || "")}" alt="" />
             <div style="min-width:0;">
-              <div style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${x.name}</div>
-              <div style="font-size:12px;color:#94a3b8;">${x.cat} • ${x.ribbon || "স্টক"}</div>
+              <div style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(x.name)}</div>
+              <div style="font-size:12px;color:#94a3b8;">${esc(x.cat)} • ${esc(x.ribbon || "স্টক")}</div>
             </div>
           </div>
-          <button class="btn-danger" data-del="${i}">মুছুন</button>
+          <button class="btn-danger" type="button" data-del-id="${esc(x.id)}">মুছুন</button>
         </div>
       `).join("") : `<div style="padding:14px;color:#94a3b8;">কোনো আইটেম নেই। বাম পাশ থেকে যোগ করুন।</div>`;
     }
@@ -136,18 +166,23 @@
     function sendToPreview() {
       const frame = $("liveFrame");
       const payload = { items, promoBanners: [], lookbook: [], shopGallery360: [] };
-      localStorage.setItem("rsg_catalog_cache", JSON.stringify({
-        liveProducts: items, gallery360: [], promoBanners: [], lookbook: [], vipOffers: {}
-      }));
+      try {
+        localStorage.setItem("rsg_catalog_cache", JSON.stringify({
+          liveProducts: items, gallery360: [], promoBanners: [], lookbook: [], vipOffers: {}
+        }));
+      } catch (_) {}
       frame.contentWindow?.postMessage({ type: "RSG_BILLING_SYNC", payload }, "*");
     }
 
-    $("pFile").addEventListener("change", e => {
+    $("pFile").addEventListener("change", async e => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { uploadedDataUrl = String(reader.result || ""); setStatus("ছবি ফর্মের সাথে যুক্ত হয়েছে"); };
-      reader.readAsDataURL(file);
+      try {
+        uploadedDataUrl = await compressFile(file);
+        setStatus("ছবি কম্প্রেস হয়ে ফর্মের সাথে যুক্ত হয়েছে");
+      } catch (_) {
+        setStatus("ছবি লোড করা যায়নি");
+      }
     });
 
     $("addItemBtn").onclick = () => {
@@ -162,38 +197,59 @@
         desc: $("pDesc").value.trim() || "শক্তিপুর হাই স্কুল মোড়ে সরাসরি ফিটিং ও পিকআপ।",
         photos: photo ? [photo] : [],
         fitOptions: $("pFits").value.split(",").map(s => s.trim()).filter(Boolean),
-        inStock: true
+        inStock: true,
+        createdAt: Date.now()
       };
       items.unshift(item);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      saveItemsLocal();
       renderList();
       sendToPreview();
       setStatus(`"${name}" যোগ হয়েছে (${items.length}টি আইটেম)`);
     };
 
-    $("clearFormBtn").onclick = () => { $("pName").value = $("pRibbon").value = $("pPhotoUrl").value = $("pDesc").value = ""; $("pFile").value = ""; uploadedDataUrl = ""; };
+    $("clearFormBtn").onclick = () => {
+      $("pName").value = $("pRibbon").value = $("pPhotoUrl").value = $("pDesc").value = "";
+      $("pFile").value = "";
+      uploadedDataUrl = "";
+    };
+
     $("filterInput").oninput = renderList;
+
     $("itemList").onclick = e => {
-      const btn = e.target.closest("[data-del]");
+      const btn = e.target.closest("[data-del-id]");
       if (!btn) return;
-      items.splice(Number(btn.dataset.del), 1);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      const targetId = btn.dataset.delId;
+      items = items.filter(x => String(x.id) !== String(targetId));
+      saveItemsLocal();
       renderList();
       sendToPreview();
+      setStatus("আইটেম মুছে ফেলা হয়েছে");
     };
 
     $("reloadFrameBtn").onclick = () => { $("liveFrame").src = "./index.html?t=" + Date.now(); };
-    $("exportJsonBtn").onclick = () => { navigator.clipboard?.writeText(JSON.stringify(items, null, 2)); setStatus("JSON ক্লিপবোর্ডে কপি হয়েছে"); };
+    $("exportJsonBtn").onclick = () => {
+      navigator.clipboard?.writeText(JSON.stringify(items, null, 2));
+      setStatus("JSON ক্লিপবোর্ডে কপি হয়েছে");
+    };
 
     $("pushLiveBtn").onclick = async () => {
       sendToPreview();
       setStatus("Firestore-এ লাইভ পুশ হচ্ছে...");
       try {
+        const cloudItems = items.map(x => ({
+          ...x,
+          photos: (x.photos || []).filter(u => typeof u === "string" && u.startsWith("http")).slice(0, 2)
+        }));
         const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/shops/${encodeURIComponent(SHOP_ID)}/public_catalog/items`;
         const res = await fetch(url, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: { itemsJson: { stringValue: JSON.stringify(items) }, updatedAt: { stringValue: new Date().toISOString() } } })
+          body: JSON.stringify({
+            fields: {
+              itemsJson: { stringValue: JSON.stringify(cloudItems) },
+              updatedAt: { stringValue: new Date().toISOString() }
+            }
+          })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         setStatus("লাইভ আপডেট সফল হয়েছে!");
