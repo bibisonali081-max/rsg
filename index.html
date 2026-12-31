@@ -601,6 +601,7 @@
     const CUSTOM_BOARDS_KEY = "rsg_custom_boards_v1";
     const POSTED_BOX_KEY = "rsg_posted_boxes_v1";
     const STORY_KEY = "rsg_story_slots_v1";
+    const BILLING_KEY = "rsg_billing_items_v1";
 
     const CATEGORY_ORDER = ["গাড়ির ডিজাইন", "স্টিকার", "হেডলাইট ও লাইট", "হেলমেট", "নম্বর প্লেট", "চাবি ও প্রিন্ট"];
     const CAT_EN = { "সব": "All", "গাড়ির ডিজাইন": "Car Wraps & Styling", "স্টিকার": "Bike Stickers & Skins", "হেডলাইট ও লাইট": "LED & Fog Lights", "হেলমেট": "Helmets & Seat Covers", "নম্বর প্লেট": "Number Plates", "চাবি ও প্রিন্ট": "Keys, Mugs & Print" };
@@ -721,6 +722,19 @@
     const setFallbackImg = img => { img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; }; };
     const catLabel = c => currentLang === "en" ? (CAT_EN[c] || c) : c;
     function showToast(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 2200); }
+
+    function mergeCatalogPreserveExisting(primaryList, secondaryList) {
+      const map = new Map();
+      (secondaryList || []).forEach(x => { if (x && x.id) map.set(String(x.id), stripPriceItem(x)); });
+      (primaryList || []).forEach(x => {
+        if (!x || !x.id) return;
+        const prev = map.get(String(x.id));
+        const next = stripPriceItem(x);
+        if (prev && (!next.photos || !next.photos.length) && prev.photos?.length) next.photos = prev.photos;
+        map.set(String(x.id), next);
+      });
+      return Array.from(map.values());
+    }
 
     async function compressImageToDataUrl(file, maxW = 420, quality = 0.48) {
       const bitmap = await createImageBitmap(file).catch(() => null);
@@ -1133,7 +1147,10 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const f = (await res.json()).fields || {};
         const items = JSON.parse(f.itemsJson?.stringValue || "[]").map(stripPriceItem);
-        if (items.length) liveProducts = items;
+        const billingLocal = safeRead(BILLING_KEY, []);
+        const cached = safeRead("rsg_catalog_cache", null);
+        const mergedLocal = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || liveProducts);
+        liveProducts = items.length ? mergeCatalogPreserveExisting(mergedLocal, items) : mergedLocal;
         const banners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
         if (banners.length) promoBanners = banners;
         if (f.landmarkPhotosJson?.stringValue) { const lm = JSON.parse(f.landmarkPhotosJson.stringValue || "[]"); if (lm.length) { landmarkPhotos = lm; safeWrite(LANDMARK_KEY, landmarkPhotos); } }
@@ -1154,7 +1171,9 @@
         if (manual) showToast("ডিসপ্লে রিফ্রেশ সম্পন্ন");
       } catch (_) {
         const cached = safeRead("rsg_catalog_cache", null);
-        if (cached?.liveProducts?.length) liveProducts = cached.liveProducts;
+        const billingLocal = safeRead(BILLING_KEY, []);
+        const merged = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || liveProducts);
+        if (merged.length) liveProducts = merged;
         if (cached?.promoBanners?.length) promoBanners = cached.promoBanners;
         await hydratePhotosFromIDB();
         syncStatus.textContent = "Local Sync"; syncStatus.className = "chip warn";
@@ -1233,6 +1252,17 @@
       renderControlBoxes(); syncAdminEditors(); renderOwnerStockList(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection();
       showToast("লোকাল ডিসপ্লেতে পোস্ট হয়েছে");
     }
+
+    /* Live sync bridge from billing-admin.html iframe */
+    window.addEventListener("message", e => {
+      const d = e?.data;
+      if (!d || d.type !== "RSG_BILLING_SYNC" || !d.payload) return;
+      const incoming = Array.isArray(d.payload.items) ? d.payload.items : [];
+      liveProducts = mergeCatalogPreserveExisting(incoming, liveProducts);
+      safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
+      renderProducts(); renderSocialFeed(); renderComboBuilder();
+      if (ownerUnlocked) { syncAdminEditors(); renderOwnerStockList(); }
+    });
 
     /* Pull-to-Replace Gesture (passive listeners, no text banner) */
     let ptrStartY = 0, ptrStartX = 0, ptrActive = false, ptrReady = false, ptrBusy = false;
@@ -1411,14 +1441,16 @@
       const tok = e.target.closest("[data-feed-token]"); if (tok) { addBag({ id: "feed_" + Date.now(), name: tok.dataset.feedToken }); goTab("bag"); renderBag(); return; }
       const addId = e.target.closest("[data-add-id]"); if (addId) { const p = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).find(x => String(x.id) === String(addId.dataset.addId)); if (p) { addBag(p); goTab("bag"); renderBag(); } return; }
       const qty = e.target.closest("[data-qty]"); if (qty) { bag = bag.map(x => x.key === qty.dataset.qty ? { ...x, qty: x.qty + Number(qty.dataset.d) } : x).filter(x => x.qty > 0); safeWrite("rsg_cart", bag); renderBadges(); renderBag(); return; }
-      const togS = e.target.closest("[data-toggle-stock]"); if (togS) { const idx = Number(togS.dataset.toggleStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); if (base[idx]) { base[idx].inStock = !(base[idx].inStock !== false); liveProducts = base; syncAdminEditors(); renderOwnerStockList(); } return; }
-      const delS = e.target.closest("[data-del-stock]"); if (delS) { const idx = Number(delS.dataset.delStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); base.splice(idx, 1); liveProducts = base; syncAdminEditors(); renderOwnerStockList(); return; }
+      const togS = e.target.closest("[data-toggle-stock]"); if (togS) { const idx = Number(togS.dataset.toggleStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); if (base[idx]) { base[idx].inStock = !(base[idx].inStock !== false); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); } return; }
+      const delS = e.target.closest("[data-del-stock]"); if (delS) { const idx = Number(delS.dataset.delStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); base.splice(idx, 1); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); return; }
       const delC = e.target.closest("[data-del-comment]"); if (delC) { const [pid, idx] = delC.dataset.delComment.split("__"), m = readComments(); if (m[pid]) { m[pid].splice(Number(idx), 1); safeWrite(COMMENT_KEY, m); renderSocialFeed(); renderOwnerComments(); } }
     });
 
     (async () => {
       const cached = safeRead("rsg_catalog_cache", null);
-      if (cached?.liveProducts?.length) liveProducts = cached.liveProducts;
+      const billingLocal = safeRead(BILLING_KEY, []);
+      const mergedInitial = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || []);
+      if (mergedInitial.length) liveProducts = mergedInitial;
       if (cached?.promoBanners?.length) promoBanners = cached.promoBanners;
       await hydratePhotosFromIDB();
       custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custBike.value = profile.bike || ""; custCity.value = profile.city || "";
