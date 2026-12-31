@@ -113,7 +113,7 @@
     .q-tile { border: 1px solid var(--line); background: #f8fafc; border-radius: 13px; padding: 11px 6px; text-align: center; cursor: pointer; font-weight: 900; font-size: 0.84rem; display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .q-tile span.ico { font-size: 1.5rem; }
 
-    /* Interactive Discovery Hub (Lookbook Quiz + Before/After Slider) */
+    /* Interactive Discovery Hub */
     .discovery-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 820px) { .discovery-grid { grid-template-columns: 1.15fr 1fr; } }
     .quiz-box, .ba-box { border: 1px solid var(--line); background: var(--card); border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
@@ -340,11 +340,11 @@
     <button class="filter-pill" data-filter="custom" data-i18n="fCustom">Custom Print</button>
     <button class="filter-pill" data-filter="garage" data-i18n="fGarage">My Garage</button>
     <select id="sortSelect" class="filter-pill" style="margin-left:auto;">
+      <option value="recent" selected>Sort: Latest (Recent First)</option>
       <option value="default">Sort: Featured</option>
       <option value="top_rated">Sort: Top Rated ★</option>
       <option value="most_loved">Sort: Most Loved ♥</option>
       <option value="az">Sort: A → Z</option>
-      <option value="recent">Sort: Latest</option>
     </select>
   </div>
 
@@ -585,6 +585,10 @@
           <input class="field" id="newBannerTitle" placeholder="ব্যানার শিরোনাম" />
         </div>
         <input class="field" id="newBannerDesc" placeholder="ব্যানার বিবরণ" />
+        <label class="btn-sm btn-bag" style="display:grid;place-items:center;cursor:pointer;margin-top:8px;">
+          🖼️ কাস্টমার হিরো ব্যানার ছবি সেট করুন (সরাসরি ব্যানারে বসবে)
+          <input type="file" accept="image/*" id="customerBannerFileInput" style="display:none;" />
+        </label>
         <div class="grid-2">
           <button class="btn-sm btn-ok" id="saveBannerSlotBtn">নতুন ব্যানার সেভ করুন</button>
           <button class="btn-sm btn-teal" id="saveConfigBtn">দোকানের নাম ও ম্যাপ সেভ</button>
@@ -806,10 +810,10 @@
     const makeThumb = (tag, title) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#f8fafc'/><stop offset='100%' stop-color='#e2e8f0'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='28' y='28' width='130' height='38' rx='10' fill='#ff9900'/><text x='93' y='53' fill='#090d16' font-size='18' font-weight='900' font-family='sans-serif' text-anchor='middle'>${tag}</text><text x='320' y='250' fill='#0f172a' font-size='32' font-weight='800' font-family='sans-serif' text-anchor='middle'>${title}</text></svg>`);
     const FALLBACK_IMG = makeThumb("RSG", "Rocky Sticker Ghar");
     const STARTER_PRODUCTS = [
-      { id: "rsg-car-1", name: "Custom Car Wrap & Styling", cat: "গাড়ির ডিজাইন", ribbon: "New", desc: "Live shop fitting available.", photos: [makeThumb("WRAP", "Car Styling")], inStock: true, baseRating: 4.8, baseVotes: 24, baseLoves: 19 },
-      { id: "rsg-light-1", name: "LED Headlight & Fog Lamps", cat: "হেডলাইট ও লাইট", ribbon: "Fitting", desc: "Fitted at Shaktipur High School More.", photos: [makeThumb("LED", "Fog Lights")], inStock: true, baseRating: 4.7, baseVotes: 18, baseLoves: 14 },
-      { id: "rsg-decal-1", name: "Bike Vinyl Stickers & Skins", cat: "স্টিকার", ribbon: "Custom", desc: "Precision vinyl & skin cutting.", photos: [makeThumb("DECAL", "Bike Stickers")], inStock: true, baseRating: 4.9, baseVotes: 31, baseLoves: 27 },
-      { id: "rsg-key-1", name: "Bike Keys, Mugs & Tee Print", cat: "চাবি ও প্রিন্ট", ribbon: "Pickup", desc: "Key cutting & custom sublimation.", photos: [makeThumb("PRINT", "Mugs & Keys")], inStock: true, baseRating: 4.6, baseVotes: 15, baseLoves: 12 }
+      { id: "rsg-car-1", name: "Custom Car Wrap & Styling", cat: "গাড়ির ডিজাইন", ribbon: "New", desc: "Live shop fitting available.", photos: [makeThumb("WRAP", "Car Styling")], inStock: true, createdAt: 4, baseRating: 4.8, baseVotes: 24, baseLoves: 19 },
+      { id: "rsg-light-1", name: "LED Headlight & Fog Lamps", cat: "হেডলাইট ও লাইট", ribbon: "Fitting", desc: "Fitted at Shaktipur High School More.", photos: [makeThumb("LED", "Fog Lights")], inStock: true, createdAt: 3, baseRating: 4.7, baseVotes: 18, baseLoves: 14 },
+      { id: "rsg-decal-1", name: "Bike Vinyl Stickers & Skins", cat: "স্টিকার", ribbon: "Custom", desc: "Precision vinyl & skin cutting.", photos: [makeThumb("DECAL", "Bike Stickers")], inStock: true, createdAt: 2, baseRating: 4.9, baseVotes: 31, baseLoves: 27 },
+      { id: "rsg-key-1", name: "Bike Keys, Mugs & Tee Print", cat: "চাবি ও প্রিন্ট", ribbon: "Pickup", desc: "Key cutting & custom sublimation.", photos: [makeThumb("PRINT", "Mugs & Keys")], inStock: true, createdAt: 1, baseRating: 4.6, baseVotes: 15, baseLoves: 12 }
     ];
 
     const safeRead = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
@@ -866,7 +870,7 @@
     let landmarkPhotos = safeRead(LANDMARK_KEY, []);
     let postedBoxes = safeRead(POSTED_BOX_KEY, {});
     let activeAngle = "front", activeLandmarkIdx = 0, activeStudioMode = "card", activeWorkTab = "post", deleteLockEnabled = true;
-    let activeCat = "সব", activeFilter = "all", activeSort = "default", activePdpItem = null, selectedFit = "Shop Fitting", ownerUnlocked = false, deferredInstallPrompt = null;
+    let activeCat = "সব", activeFilter = "all", activeSort = "recent", activePdpItem = null, selectedFit = "Shop Fitting", ownerUnlocked = false, deferredInstallPrompt = null;
     let activeViewerPhoto = null, quizRide = "Bike", quizGoal = "Stickers";
     let saved = safeRead("rsg_saved", []);
     let savedMeta = safeRead(SAVED_META_KEY, {});
@@ -898,6 +902,10 @@
     const catLabel = c => currentLang === "en" ? (CAT_EN[c] || c) : c;
     function showToast(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => toast.classList.remove("show"), 2200); }
 
+    function sortRecentFirst(arr) {
+      return [...(arr || [])].sort((a, b) => Number(b?.createdAt || b?.id || 0) - Number(a?.createdAt || a?.id || 0));
+    }
+
     function mergeCatalogPreserveExisting(primaryList, secondaryList) {
       const map = new Map();
       (secondaryList || []).forEach(x => { if (x && x.id) map.set(String(x.id), stripPriceItem(x)); });
@@ -906,9 +914,53 @@
         const prev = map.get(String(x.id));
         const next = stripPriceItem(x);
         if (prev && (!next.photos || !next.photos.length) && prev.photos?.length) next.photos = prev.photos;
+        if (prev?.createdAt && !x.createdAt) next.createdAt = prev.createdAt;
         map.set(String(x.id), next);
       });
-      return Array.from(map.values());
+      return sortRecentFirst(Array.from(map.values()));
+    }
+
+    // হিরো ব্যানারে কাস্টমারের নিজস্ব ছবি সেট করার হেল্পার
+    async function setCustomerHeroBannerFromFile(file, titleText = "", tagText = "RSG SPECIAL") {
+      if (!file) return;
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+      const img = await new Promise((res, rej) => {
+        const i = new Image();
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = dataUrl;
+      });
+      const canvas = document.createElement("canvas");
+      const maxW = 960;
+      const scale = Math.min(1, maxW / (img.width || maxW));
+      canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+      canvas.height = Math.max(1, Math.round((img.height || 540) * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL("image/jpeg", 0.76);
+      const bannerId = "banner_" + Date.now();
+      await savePhotoLocal(bannerId, compressed);
+
+      const bannerObj = {
+        id: bannerId,
+        tag: tagText || "RSG SPECIAL",
+        title: titleText || (fbCfg?.customerTitle || "Rocky Sticker Ghar"),
+        desc: fbCfg?.address || "Shaktipur High School More",
+        photo: compressed,
+        targetCategory: "সব",
+        active: true,
+        createdAt: Date.now()
+      };
+      promoBanners = [bannerObj, ...(promoBanners || []).filter(b => b && b.title !== bannerObj.title)];
+      safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
+      renderPosters();
+      renderOwnerBannerList();
+      syncAdminEditors();
+      showToast("কাস্টমার ব্যানার ছবি সেট হয়েছে");
     }
 
     function initRsgMap() {
@@ -951,7 +1003,7 @@
 
     function stripPriceItem(x) {
       if (!x || typeof x !== "object") return x;
-      const copy = { ...x, cat: normalizeCategory(x.cat), inStock: x.inStock !== false, createdAt: x.createdAt || Date.now() };
+      const copy = { ...x, cat: normalizeCategory(x.cat), inStock: x.inStock !== false, createdAt: Number(x.createdAt || Date.now()) };
       delete copy.price; delete copy.mrp; delete copy.offerPrice; delete copy.cost;
       return copy;
     }
@@ -1045,7 +1097,7 @@
       quizResultBox.textContent = res.text;
       quizResultBox.dataset.targetCat = res.cat;
 
-      const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
+      const src = sortRecentFirst(liveProducts.length ? liveProducts : STARTER_PRODUCTS);
       const afterImg = normalizeImage((src[0]?.photos && src[0].photos[0]) || FALLBACK_IMG);
       const beforeImg = makeThumb("BEFORE", "Stock Look");
       baAfterImg.src = afterImg; setFallbackImg(baAfterImg);
@@ -1131,24 +1183,25 @@
     };
 
     async function saveCroppedToDestination(img, ctx) {
-      const id = "rsg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const now = Date.now();
+      const id = "rsg_" + now + "_" + Math.random().toString(36).slice(2, 6);
       await savePhotoLocal(id, img);
       const label = ctx.customTitle || ctx.cat || "RSG Post";
       if (ctx.boxIdx !== undefined && ctx.boxIdx !== null) {
         postedBoxes["sec_" + ctx.boxIdx] = Number(postedBoxes["sec_" + ctx.boxIdx] || 0) + 1;
       }
       if (ctx.mode === "story") {
-        storySlots = [{ id, name: label, photo: img, cat: ctx.cat }, ...storySlots];
+        storySlots.unshift({ id, name: label, photo: img, cat: ctx.cat, createdAt: now });
         safeWrite(STORY_KEY, storySlots);
       } else if (ctx.mode === "feed") {
-        socialPosts = [{ id, category: ctx.cat, caption: `${label} — পোস্ট করা আছে`, imageUrl: img, likes: 0 }, ...socialPosts];
+        socialPosts.unshift({ id, category: ctx.cat, caption: `${label} — পোস্ট করা আছে`, imageUrl: img, likes: 0, createdAt: now });
         safeWrite("rsg_social_posts_cache", socialPosts);
       } else if (ctx.mode === "banner") {
-        promoBanners = [{ tag: "RSG", title: label, desc: fbCfg.address, photo: img, targetCategory: ctx.cat, active: true }, ...promoBanners];
+        promoBanners.unshift({ id, tag: "RSG", title: label, desc: fbCfg.address, photo: img, targetCategory: ctx.cat, active: true, createdAt: now });
       } else if (ctx.mode === "landmark") {
-        const lmId = "lm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+        const lmId = "lm_" + now + "_" + Math.random().toString(36).slice(2, 5);
         await savePhotoLocal(lmId, img);
-        landmarkPhotos.unshift({ id: lmId, angle: ctx.angle || "front", photo: img });
+        landmarkPhotos.unshift({ id: lmId, angle: ctx.angle || "front", photo: img, createdAt: now });
         postedBoxes["lm_" + (ctx.angle || "front")] = Number(postedBoxes["lm_" + (ctx.angle || "front")] || 0) + 1;
         safeWrite(LANDMARK_KEY, landmarkPhotos);
       } else if (ctx.boardIdx !== "" && customBoards[Number(ctx.boardIdx)]) {
@@ -1156,7 +1209,9 @@
         customBoards[Number(ctx.boardIdx)].photos.unshift(img);
         safeWrite(CUSTOM_BOARDS_KEY, customBoards);
       } else {
-        liveProducts = [{ id, name: label, cat: ctx.cat, ribbon: ctx.ribbon || "নতুন", desc: `${label} — Shop Pickup`, photos: [img], inStock: true, createdAt: Date.now(), baseRating: 4.8, baseVotes: 5, baseLoves: 4 }, ...(liveProducts.length ? liveProducts : STARTER_PRODUCTS)];
+        const base = liveProducts.length ? liveProducts : STARTER_PRODUCTS;
+        base.unshift({ id, name: label, cat: ctx.cat, ribbon: ctx.ribbon || "নতুন", desc: `${label} — Shop Pickup`, photos: [img], inStock: true, createdAt: now, baseRating: 4.8, baseVotes: 5, baseLoves: 4 });
+        liveProducts = sortRecentFirst(base);
       }
       safeWrite(POSTED_BOX_KEY, postedBoxes);
       safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
@@ -1289,10 +1344,14 @@
     function renderOwnerBannerList() {
       ownerBannerList.innerHTML = promoBanners.length ? promoBanners.map((b, i) => `
         <div class="feed-comment-item">
-          <div><strong>${escapeHtml(b.tag || "RSG")}</strong> — ${escapeHtml(b.title || "")} <span style="color:var(--muted);">(${escapeHtml(b.targetCategory || "সব")})</span></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${b.photo ? `<img class="list-thumb" src="${escAttr(normalizeImage(b.photo))}" alt="" />` : ""}
+            <div><strong>${escapeHtml(b.tag || "RSG")}</strong> — ${escapeHtml(b.title || "")} <span style="color:var(--muted);">(${escapeHtml(b.targetCategory || "সব")})</span></div>
+          </div>
           <button type="button" class="qty-btn" style="color:#dc2626;" data-del-banner="${i}">✕</button>
         </div>
       `).join("") : `<div style="color:var(--muted);font-size:0.84rem;">কোনো অতিরিক্ত ব্যানার নেই।</div>`;
+      ownerBannerList.querySelectorAll("img").forEach(setFallbackImg);
     }
 
     function setOwnerMode(active) {
@@ -1324,7 +1383,7 @@
     }
 
     function renderOwnerStockList() {
-      const full = (liveProducts.length ? liveProducts : STARTER_PRODUCTS);
+      const full = sortRecentFirst(liveProducts.length ? liveProducts : STARTER_PRODUCTS);
       const qAud = (auditSearchInput.value || "").trim().toLowerCase();
       const catAud = auditCatFilter.value || "সব";
       const withPhoto = full.filter(p => Boolean((p.photos && p.photos[0]) || p.photo)).length;
@@ -1368,7 +1427,7 @@
     }
 
     function renderStories() {
-      const src = storySlots.length ? storySlots : (liveProducts.length ? liveProducts : STARTER_PRODUCTS).slice(0, 8);
+      const src = storySlots.length ? sortRecentFirst(storySlots) : sortRecentFirst(liveProducts.length ? liveProducts : STARTER_PRODUCTS).slice(0, 8);
       storyRail.innerHTML = src.slice(0, 12).map((p, i) => {
         const img = normalizeImage(p.photo || (p.photos && p.photos[0]));
         return `<div class="story-chip" data-view-photo="${escAttr(img)}" data-like-id="story_${escAttr(p.id || i)}"><div class="story-ring"><img src="${escAttr(img)}" alt="" /></div><div class="story-lbl">${escapeHtml(p.name || p.title || ("RSG " + (i + 1)))}</div></div>`;
@@ -1383,7 +1442,7 @@
     }
 
     function renderComboBuilder() {
-      const src = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
+      const src = sortRecentFirst((liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false));
       const fill = (sel, items) => { const list = items.length ? items : src; sel.innerHTML = list.map(p => `<option value="${escAttr(p.name)}">${escapeHtml(p.name)}</option>`).join(""); };
       fill(comboSticker, src.filter(p => ["স্টিকার", "গাড়ির ডিজাইন"].includes(normalizeCategory(p.cat))));
       fill(comboLight, src.filter(p => normalizeCategory(p.cat) === "হেডলাইট ও লাইট"));
@@ -1392,7 +1451,7 @@
     }
 
     function renderPosters() {
-      const list = promoBanners.filter(b => b && b.active !== false);
+      const list = sortRecentFirst(promoBanners.filter(b => b && b.active !== false));
       const use = list.length ? list : [{ tag: "PICKUP ONLY", title: fbCfg.customerTitle, desc: `${fbCfg.address} • Live Catalog`, targetCategory: "সব" }];
       posterRail.innerHTML = use.map(b => {
         const bg = b.photo ? `background-image:linear-gradient(rgba(2,6,23,.38),rgba(2,6,23,.78)),url('${escAttr(normalizeImage(b.photo))}')` : "";
@@ -1426,9 +1485,9 @@
         );
       });
       if (activeSort === "az") list = [...list].sort((a, b) => String(a.name).localeCompare(String(b.name)));
-      if (activeSort === "recent") list = [...list].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-      if (activeSort === "top_rated") list = [...list].sort((a, b) => getItemRatingStats(b).avg - getItemRatingStats(a).avg);
-      if (activeSort === "most_loved") list = [...list].sort((a, b) => getItemLoveStats(b).count - getItemLoveStats(a).count);
+      else if (activeSort === "top_rated") list = [...list].sort((a, b) => getItemRatingStats(b).avg - getItemRatingStats(a).avg);
+      else if (activeSort === "most_loved") list = [...list].sort((a, b) => getItemLoveStats(b).count - getItemLoveStats(a).count);
+      else if (activeSort === "recent" || activeSort === "default") list = sortRecentFirst(list);
 
       if (!list.length) {
         categorySectionsContainer.innerHTML = `<section class="section"><div class="empty-state-box"><h4>${currentLang === "bn" ? "এই নামে বা ক্যাটাগরিতে কোনো মাল পাওয়া যায়নি" : "No matching item found"}</h4><p>${currentLang === "bn" ? `"${escapeHtml(q.value || catLabel(activeCat))}" এখন লিস্টে নেই। অন্য ক্যাটাগরি দেখুন বা সব দেখুন।` : `No match for "${escapeHtml(q.value || catLabel(activeCat))}".`}</p><button type="button" class="btn-sm btn-buy" id="resetEmptyFilterBtn">${currentLang === "bn" ? "সব দেখুন" : "Show All"}</button></div></section>`;
@@ -1465,9 +1524,9 @@
       const likesMap = readLikes(), commentsMap = readComments(), rawQ = q.value.trim().toLowerCase();
       const smart = resolveSmartQuery(rawQ);
       const qVal = smart.expanded || rawQ;
-      const stockItems = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false);
-      const autoPosts = stockItems.map(item => ({ id: "stock_" + item.id, category: normalizeCategory(item.cat), caption: currentLang === "en" ? `${item.name} — Shop Pickup` : `${item.name} — দোকানে পিকআপ`, imageUrl: normalizeImage((item.photos && item.photos[0]) || item.photo), likes: Number(item.likes || 0) }));
-      const combined = [...socialPosts, ...autoPosts].filter(p => {
+      const stockItems = sortRecentFirst((liveProducts.length ? liveProducts : STARTER_PRODUCTS).filter(p => p && p.inStock !== false));
+      const autoPosts = stockItems.map(item => ({ id: "stock_" + item.id, category: normalizeCategory(item.cat), caption: currentLang === "en" ? `${item.name} — Shop Pickup` : `${item.name} — দোকানে পিকআপ`, imageUrl: normalizeImage((item.photos && item.photos[0]) || item.photo), likes: Number(item.likes || 0), createdAt: Number(item.createdAt || 0) }));
+      const combined = sortRecentFirst([...socialPosts, ...autoPosts]).filter(p => {
         const cat = normalizeCategory(p.category);
         if (smart.cat) return cat === smart.cat;
         const catOk = qVal ? true : (activeCat === "সব" || cat === activeCat);
@@ -1534,9 +1593,9 @@
     function forceFullDisplayReplace() {
       const cacheBust = Date.now();
       const bust = src => (!src || src.startsWith("data:") || src.startsWith("blob:")) ? src : (src + (src.includes("?") ? "&" : "?") + "v=" + cacheBust);
-      liveProducts = (liveProducts || []).map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos.map(bust) : p.photos, photo: p.photo ? bust(p.photo) : p.photo }));
-      promoBanners = (promoBanners || []).map(b => ({ ...b, photo: b.photo ? bust(b.photo) : b.photo }));
-      socialPosts = (socialPosts || []).map(s => ({ ...s, imageUrl: s.imageUrl ? bust(s.imageUrl) : s.imageUrl }));
+      liveProducts = sortRecentFirst((liveProducts || []).map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos.map(bust) : p.photos, photo: p.photo ? bust(p.photo) : p.photo })));
+      promoBanners = sortRecentFirst((promoBanners || []).map(b => ({ ...b, photo: b.photo ? bust(b.photo) : b.photo })));
+      socialPosts = sortRecentFirst((socialPosts || []).map(s => ({ ...s, imageUrl: s.imageUrl ? bust(s.imageUrl) : s.imageUrl })));
       applyBrandHeader(); initRsgMap(); renderCatTabs(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); renderDiscoveryHub(); renderBadges();
     }
 
@@ -1554,8 +1613,8 @@
         const mergedLocal = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || liveProducts);
         liveProducts = items.length ? mergeCatalogPreserveExisting(mergedLocal, items) : mergedLocal;
         const banners = JSON.parse(f.promoBannersJson?.stringValue || "[]");
-        if (banners.length) promoBanners = banners;
-        if (f.landmarkPhotosJson?.stringValue) { const lm = JSON.parse(f.landmarkPhotosJson.stringValue || "[]"); if (lm.length) { landmarkPhotos = lm; safeWrite(LANDMARK_KEY, landmarkPhotos); } }
+        if (banners.length) promoBanners = sortRecentFirst(banners);
+        if (f.landmarkPhotosJson?.stringValue) { const lm = JSON.parse(f.landmarkPhotosJson.stringValue || "[]"); if (lm.length) { landmarkPhotos = sortRecentFirst(lm); safeWrite(LANDMARK_KEY, landmarkPhotos); } }
         if (f.customBoardsJson?.stringValue) { const cb = JSON.parse(f.customBoardsJson.stringValue || "[]"); if (cb.length) { customBoards = cb; safeWrite(CUSTOM_BOARDS_KEY, customBoards); } }
         if (f.customerTitle?.stringValue) fbCfg.customerTitle = f.customerTitle.stringValue;
         if (f.address?.stringValue) fbCfg.address = f.address.stringValue;
@@ -1576,7 +1635,7 @@
         const billingLocal = safeRead(BILLING_KEY, []);
         const merged = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || liveProducts);
         if (merged.length) liveProducts = merged;
-        if (cached?.promoBanners?.length) promoBanners = cached.promoBanners;
+        if (cached?.promoBanners?.length) promoBanners = sortRecentFirst(cached.promoBanners);
         await hydratePhotosFromIDB();
         syncStatus.textContent = "Local Sync"; syncStatus.className = "chip warn";
       } finally {
@@ -1586,8 +1645,8 @@
 
     async function pushCatalogToFirestore() {
       try {
-        const itemsArr = JSON.parse(adminItemsJson.value || "[]").map(stripPriceItem);
-        const bannersArr = JSON.parse(adminBannersJson.value || "[]");
+        const itemsArr = sortRecentFirst(JSON.parse(adminItemsJson.value || "[]").map(stripPriceItem));
+        const bannersArr = sortRecentFirst(JSON.parse(adminBannersJson.value || "[]"));
         liveProducts = itemsArr; promoBanners = bannersArr;
         safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
         const slimItems = itemsArr.map(p => ({ ...p, photos: (p.photos || []).filter(u => typeof u === "string" && u.startsWith("http")).slice(0, 2) }));
@@ -1663,6 +1722,13 @@
       studioFileInput.value = "";
     });
 
+    customerBannerFileInput.addEventListener("change", async () => {
+      const file = customerBannerFileInput.files?.[0];
+      if (!file) return;
+      await setCustomerHeroBannerFromFile(file, (newBannerTitle.value || "").trim(), (newBannerTag.value || "RSG SPECIAL").trim());
+      customerBannerFileInput.value = "";
+    });
+
     document.addEventListener("change", e => {
       const secInp = e.target.closest("[data-sec-box]");
       if (secInp) {
@@ -1688,7 +1754,7 @@
     saveBannerSlotBtn.onclick = () => {
       const title = (newBannerTitle.value || "").trim();
       if (!title) return showToast("ব্যানার শিরোনাম দিন");
-      promoBanners.unshift({ tag: (newBannerTag.value || "RSG").trim(), title, desc: (newBannerDesc.value || fbCfg.address).trim(), targetCategory: "সব", active: true });
+      promoBanners.unshift({ id: "banner_" + Date.now(), tag: (newBannerTag.value || "RSG").trim(), title, desc: (newBannerDesc.value || fbCfg.address).trim(), targetCategory: "সব", active: true, createdAt: Date.now() });
       safeWrite("rsg_catalog_cache", { liveProducts, promoBanners });
       newBannerTag.value = newBannerTitle.value = newBannerDesc.value = "";
       renderOwnerBannerList(); renderPosters(); syncAdminEditors();
@@ -1792,11 +1858,11 @@
       const tok = e.target.closest("[data-feed-token]"); if (tok) { addBag({ id: "feed_" + Date.now(), name: tok.dataset.feedToken, photo: tok.dataset.feedPhoto || FALLBACK_IMG }); goTab("bag"); renderBag(); return; }
       const addId = e.target.closest("[data-add-id]"); if (addId) { const src = liveProducts.length ? liveProducts : STARTER_PRODUCTS; const p = src.find(x => String(x.id) === String(addId.dataset.addId)) || savedMeta[String(addId.dataset.addId)]; if (p) { addBag(p); goTab("bag"); renderBag(); } return; }
       const qty = e.target.closest("[data-qty]"); if (qty) { bag = bag.map(x => x.key === qty.dataset.qty ? { ...x, qty: x.qty + Number(qty.dataset.d) } : x).filter(x => x.qty > 0); safeWrite("rsg_cart", bag); renderBadges(); renderBag(); return; }
-      const togS = e.target.closest("[data-toggle-stock]"); if (togS) { const idx = Number(togS.dataset.toggleStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem); if (base[idx]) { base[idx].inStock = !(base[idx].inStock !== false); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); } return; }
+      const togS = e.target.closest("[data-toggle-stock]"); if (togS) { const idx = Number(togS.dataset.toggleStock), base = sortRecentFirst((liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem)); if (base[idx]) { base[idx].inStock = !(base[idx].inStock !== false); liveProducts = base; safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed(); } return; }
       const delS = e.target.closest("[data-del-stock]"); if (delS) {
         if (deleteLockEnabled) { showToast("আগে 🔓 ডিলিট আনলক করুন"); return; }
         if ((deleteConfirmInput.value || "").trim() !== "DELETE") { showToast('ডিলিট করতে পাশে "DELETE" লিখুন'); return; }
-        const idx = Number(delS.dataset.delStock), base = (liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem);
+        const idx = Number(delS.dataset.delStock), base = sortRecentFirst((liveProducts.length ? liveProducts : STARTER_PRODUCTS).map(stripPriceItem));
         if (!base[idx] || !confirm(`"${base[idx].name}" সত্যিই মুছবেন?`)) return;
         base.splice(idx, 1); liveProducts = base; deleteConfirmInput.value = "";
         safeWrite("rsg_catalog_cache", { liveProducts, promoBanners }); syncAdminEditors(); renderOwnerStockList(); renderProducts(); renderSocialFeed();
@@ -1811,7 +1877,7 @@
       const billingLocal = safeRead(BILLING_KEY, []);
       const mergedInitial = mergeCatalogPreserveExisting(billingLocal, cached?.liveProducts || []);
       if (mergedInitial.length) liveProducts = mergedInitial;
-      if (cached?.promoBanners?.length) promoBanners = cached.promoBanners;
+      if (cached?.promoBanners?.length) promoBanners = sortRecentFirst(cached.promoBanners);
       await hydratePhotosFromIDB();
       custName.value = profile.name || ""; custPhone.value = profile.phone || ""; custBike.value = profile.bike || ""; custCity.value = profile.city || "";
       applyLanguageUI(); applyBrandHeader(); initRsgMap(); renderCatTabs(); renderCustomBoards(); renderStories(); renderPosters(); renderProducts(); renderSocialFeed(); renderLandmarkSection(); renderDiscoveryHub(); renderBadges();
